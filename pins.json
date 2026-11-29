@@ -295,6 +295,14 @@
       "faction": null,
       "lat": -62.8125,
       "lng": 111.2479680749617
+    },
+    {
+      "id": 42,
+      "name": "Nax Ascendent",
+      "notes": "A local pub",
+      "faction": null,
+      "lat": -87.515625,
+      "lng": 155.93589520635112
     }
   ],
   "factions": {
