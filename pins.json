@@ -287,6 +287,14 @@
       "faction": null,
       "lat": -119.96875,
       "lng": 21.620509018533976
+    },
+    {
+      "id": 41,
+      "name": "Viceroyal Club",
+      "notes": "Frequented by Abel Ragrich",
+      "faction": null,
+      "lat": -62.8125,
+      "lng": 111.2479680749617
     }
   ],
   "factions": {
