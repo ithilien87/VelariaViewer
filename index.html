@@ -56,6 +56,12 @@
     gap: 12px;
     pointer-events: none;
   }
+  .map-link { pointer-events:auto; text-decoration:none; white-space:nowrap; font-family:'Cinzel',serif; font-size:13px; letter-spacing:.04em;
+    color:var(--parchment); background:rgba(20,23,31,.92); border:1px solid var(--brass); border-radius:8px; padding:8px 12px; }
+  .map-link:hover { background:var(--brass); color:var(--ink); }
+  .popup-link { margin-top:8px; display:inline-block; padding:5px 10px; border-radius:6px; background:var(--brass); color:var(--ink); text-decoration:none; font-weight:600; font-size:13px; }
+  .brand { display:flex; align-items:center; gap:10px; }
+  .brand-arms { height:34px; width:auto; display:block; }
   .brand {
     font-family: 'Cinzel', serif;
     font-weight: 700;
@@ -565,7 +571,8 @@
 <div id="map"></div>
 
 <div class="topbar">
-  <div class="brand">⚔ Velaria</div>
+  <div class="brand" id="brand">⚔ Velaria</div>
+  <a class="map-link" id="mapLink" href="?map=region">Region map</a>
   <div class="search-wrap">
     <input id="searchInput" type="text" placeholder="Search pins…" autocomplete="off">
     <div id="searchResults" class="search-results" style="display:none;"></div>
@@ -606,7 +613,7 @@
   <div id="pinList" class="pin-list tab-panel"></div>
   <div id="territoryPanel" class="pin-list tab-panel"></div>
   <div class="sidebar-footer edit-only">
-    <button id="publishBtn">Publish pins.json</button>
+    <button id="publishBtn">Publish pins</button>
     <button id="importBtn">Load file</button>
     <input id="importFile" type="file" accept="application/json" style="display:none;">
   </div>
@@ -662,16 +669,39 @@
    - MAX_NATIVE_ZOOM: the highest zoom folder gdal2tiles created
      (e.g. if it made folders 0,1,2,3,4,5 then this is 5)
    ================================================================ */
-  const TILE_URL        = "tiles/{z}/{x}/{y}.png";
-  const IMAGE_WIDTH      = 14108;   // px — replace with your map's width
-  const IMAGE_HEIGHT     = 9893;   // px — replace with your map's height
-  const MAX_NATIVE_ZOOM  = 6;      // replace with your tiler's max zoom folder
+  // MAPS: one entry per map page. index.html shows the city; index.html?map=region shows the region.
+  // The region's tile values are PLACEHOLDERS until the final photo is tiled — see the delivery notes.
+  const MAPS = {
+    city: {
+      title: "Velaria", brand: "⚔ Velaria", arms: "logos/velaria-arms.png",
+      tiles: "tiles/{z}/{x}/{y}.png", width: 14108, height: 9893, maxNativeZoom: 6,
+      pins: "pins.json", storage: "citymap",
+      link: { href: "?map=region", label: '<svg width="27" height="22" style="vertical-align:-6px;margin-right:6px" viewBox="0 0 104.0 84.9"><defs><clipPath id="cb"><path clip-rule="evenodd" d="M2.0 6.0 L2.0 6.6 L3.0 8.5 L4.0 9.3 L5.9 10.2 L7.7 10.4 L10.3 11.5 L11.8 11.6 L13.2 11.2 L15.3 11.6 L16.0 12.4 L16.5 13.9 L16.4 14.2 L15.3 14.9 L13.0 15.4 L10.4 15.6 L9.0 15.5 L7.5 15.7 L4.8 15.2 L3.9 17.4 L4.5 18.3 L5.5 18.7 L7.5 18.5 L10.7 19.5 L15.0 19.2 L16.6 19.7 L18.2 19.9 L19.6 20.6 L21.1 20.9 L19.8 22.2 L18.2 23.2 L15.0 23.9 L13.2 23.4 L10.6 24.2 L10.5 24.9 L11.7 26.6 L14.4 27.5 L14.8 28.0 L14.9 28.6 L14.1 29.2 L11.2 30.3 L9.1 30.1 L8.7 30.4 L9.0 31.6 L9.7 32.1 L13.9 33.0 L16.0 32.7 L17.8 33.6 L18.7 33.8 L23.1 33.6 L24.4 34.9 L26.1 35.9 L26.5 38.3 L26.4 38.7 L24.1 40.2 L22.5 40.7 L21.8 41.8 L20.5 42.2 L20.0 43.0 L15.5 43.6 L15.3 43.8 L15.5 44.2 L16.3 44.7 L18.9 44.9 L21.1 44.5 L24.2 45.0 L27.5 44.6 L29.7 45.7 L31.0 47.6 L31.0 48.7 L30.4 49.4 L29.4 49.5 L27.0 48.7 L24.8 49.4 L24.3 49.9 L23.4 52.4 L18.3 53.9 L18.0 54.1 L18.1 54.4 L18.7 54.6 L20.6 54.5 L22.3 55.1 L24.0 55.2 L25.9 55.7 L27.7 55.5 L29.4 56.2 L30.8 58.1 L32.6 59.0 L33.7 59.3 L35.4 59.1 L37.7 58.5 L38.5 58.8 L39.6 59.7 L41.3 60.0 L41.8 60.5 L41.9 61.7 L42.4 63.0 L43.6 65.0 L45.1 65.0 L47.7 64.0 L48.3 64.0 L48.8 64.5 L49.1 66.4 L50.0 68.1 L51.0 68.5 L52.1 69.3 L54.3 69.6 L57.3 70.7 L62.3 73.8 L65.0 73.0 L66.0 72.0 L67.5 71.1 L69.4 70.9 L72.7 70.1 L74.6 70.6 L76.0 70.7 L78.2 72.6 L80.8 75.8 L81.4 77.2 L81.3 78.6 L79.4 81.5 L79.3 82.5 L79.6 82.9 L81.2 82.6 L81.7 82.2 L83.1 79.3 L85.2 76.0 L85.3 73.8 L85.9 72.9 L86.3 70.2 L86.1 69.7 L85.2 69.2 L86.3 69.4 L86.6 70.5 L87.3 70.8 L86.6 71.3 L87.2 71.6 L86.3 72.1 L86.6 72.9 L90.1 74.2 L90.3 73.9 L90.1 73.4 L91.0 72.8 L91.6 72.7 L91.7 73.1 L91.1 73.1 L90.7 73.5 L90.7 74.3 L93.2 74.3 L93.5 74.0 L94.0 74.8 L95.8 76.0 L96.6 77.9 L96.1 79.5 L96.5 80.3 L96.4 81.8 L97.3 80.2 L98.5 79.6 L98.7 79.0 L98.6 77.2 L98.2 75.8 L97.2 74.0 L96.7 71.5 L95.2 70.2 L93.9 69.8 L93.0 69.9 L95.0 72.4 L96.5 72.9 L95.4 73.8 L95.4 73.0 L93.2 70.6 L90.5 69.4 L89.0 64.3 L89.5 62.8 L90.7 62.0 L92.7 61.4 L93.8 60.4 L93.9 59.6 L92.7 57.7 L92.3 56.5 L92.3 54.0 L92.8 53.7 L95.5 54.0 L96.4 53.4 L96.5 52.6 L95.8 51.2 L95.6 48.7 L95.2 47.2 L95.7 45.0 L96.9 42.7 L97.3 41.4 L98.7 39.7 L99.9 37.2 L101.8 35.7 L102.0 34.8 L101.2 34.2 L95.5 32.7 L92.8 29.4 L92.4 27.9 L91.6 27.1 L89.6 26.4 L88.2 27.7 L85.4 29.0 L85.8 31.6 L86.4 32.3 L86.0 32.8 L86.1 34.5 L87.2 37.3 L87.1 39.4 L85.5 45.1 L83.3 47.4 L81.7 48.4 L79.3 48.8 L75.2 50.3 L72.6 52.0 L72.2 51.8 L72.0 50.8 L71.5 51.0 L71.3 50.9 L70.7 48.7 L69.9 48.5 L69.3 47.9 L66.1 48.2 L64.0 48.8 L63.1 49.3 L62.2 48.6 L60.5 49.1 L60.1 48.8 L60.4 47.9 L59.2 47.4 L58.9 46.3 L57.7 47.2 L56.2 47.5 L54.7 48.6 L52.0 48.8 L51.0 48.2 L51.4 47.6 L53.3 46.3 L55.4 46.1 L57.4 45.0 L59.3 46.2 L59.5 47.2 L60.7 47.7 L60.6 48.8 L62.2 48.3 L63.1 49.0 L64.0 48.4 L67.5 47.4 L69.9 47.7 L70.3 47.0 L70.3 45.8 L69.0 43.4 L69.7 41.0 L69.7 39.5 L69.4 39.0 L69.0 39.0 L68.2 40.1 L66.3 41.5 L62.9 42.6 L61.6 42.6 L61.4 42.2 L62.9 42.4 L66.0 41.3 L68.1 39.8 L69.0 38.5 L69.5 36.8 L71.4 34.4 L72.1 32.0 L73.3 31.7 L76.5 29.6 L79.3 28.9 L81.0 28.1 L83.6 27.9 L86.4 26.9 L86.6 26.3 L86.3 26.0 L83.6 25.1 L82.6 25.5 L80.3 25.6 L76.6 24.2 L74.5 22.7 L72.5 22.1 L70.6 22.3 L65.2 21.8 L64.5 21.5 L63.8 20.7 L64.6 21.0 L65.9 20.4 L68.9 20.3 L73.4 19.0 L76.0 19.7 L79.5 19.2 L83.9 19.8 L86.5 20.9 L88.3 20.7 L88.6 18.6 L88.5 17.6 L85.6 13.9 L84.8 13.6 L85.6 13.3 L86.0 12.1 L87.5 11.2 L87.7 10.3 L87.4 9.8 L85.1 9.3 L83.5 10.7 L82.1 10.7 L80.1 11.3 L79.1 11.4 L77.5 12.3 L75.6 12.6 L73.7 11.7 L71.8 11.9 L70.8 11.7 L69.5 10.9 L69.0 10.2 L69.0 8.8 L70.0 7.1 L73.2 5.3 L78.3 5.6 L83.3 7.3 L83.6 7.0 L83.7 6.1 L82.9 4.7 L81.6 4.4 L79.2 2.8 L74.7 2.0 L70.0 2.8 L68.8 2.7 L65.3 4.2 L64.2 4.2 L62.9 3.6 L61.3 3.4 L59.7 4.1 L56.6 4.1 L55.0 4.6 L51.9 7.6 L49.3 8.6 L48.8 9.3 L47.9 8.2 L47.6 5.4 L46.1 3.2 L45.4 3.2 L44.2 3.8 L42.4 3.8 L39.0 3.0 L38.7 3.2 L35.9 7.4 L32.8 8.8 L30.9 10.1 L29.1 9.5 L26.4 7.6 L24.4 5.4 L22.5 4.6 L21.0 4.9 L18.1 5.8 L15.5 5.6 L12.8 6.9 L11.5 6.4 L9.7 6.4 L6.2 7.1 L4.4 6.8 L2.6 6.0Z"/></clipPath></defs><path fill-rule="evenodd" d="M2.0 6.0 L2.0 6.6 L3.0 8.5 L4.0 9.3 L5.9 10.2 L7.7 10.4 L10.3 11.5 L11.8 11.6 L13.2 11.2 L15.3 11.6 L16.0 12.4 L16.5 13.9 L16.4 14.2 L15.3 14.9 L13.0 15.4 L10.4 15.6 L9.0 15.5 L7.5 15.7 L4.8 15.2 L3.9 17.4 L4.5 18.3 L5.5 18.7 L7.5 18.5 L10.7 19.5 L15.0 19.2 L16.6 19.7 L18.2 19.9 L19.6 20.6 L21.1 20.9 L19.8 22.2 L18.2 23.2 L15.0 23.9 L13.2 23.4 L10.6 24.2 L10.5 24.9 L11.7 26.6 L14.4 27.5 L14.8 28.0 L14.9 28.6 L14.1 29.2 L11.2 30.3 L9.1 30.1 L8.7 30.4 L9.0 31.6 L9.7 32.1 L13.9 33.0 L16.0 32.7 L17.8 33.6 L18.7 33.8 L23.1 33.6 L24.4 34.9 L26.1 35.9 L26.5 38.3 L26.4 38.7 L24.1 40.2 L22.5 40.7 L21.8 41.8 L20.5 42.2 L20.0 43.0 L15.5 43.6 L15.3 43.8 L15.5 44.2 L16.3 44.7 L18.9 44.9 L21.1 44.5 L24.2 45.0 L27.5 44.6 L29.7 45.7 L31.0 47.6 L31.0 48.7 L30.4 49.4 L29.4 49.5 L27.0 48.7 L24.8 49.4 L24.3 49.9 L23.4 52.4 L18.3 53.9 L18.0 54.1 L18.1 54.4 L18.7 54.6 L20.6 54.5 L22.3 55.1 L24.0 55.2 L25.9 55.7 L27.7 55.5 L29.4 56.2 L30.8 58.1 L32.6 59.0 L33.7 59.3 L35.4 59.1 L37.7 58.5 L38.5 58.8 L39.6 59.7 L41.3 60.0 L41.8 60.5 L41.9 61.7 L42.4 63.0 L43.6 65.0 L45.1 65.0 L47.7 64.0 L48.3 64.0 L48.8 64.5 L49.1 66.4 L50.0 68.1 L51.0 68.5 L52.1 69.3 L54.3 69.6 L57.3 70.7 L62.3 73.8 L65.0 73.0 L66.0 72.0 L67.5 71.1 L69.4 70.9 L72.7 70.1 L74.6 70.6 L76.0 70.7 L78.2 72.6 L80.8 75.8 L81.4 77.2 L81.3 78.6 L79.4 81.5 L79.3 82.5 L79.6 82.9 L81.2 82.6 L81.7 82.2 L83.1 79.3 L85.2 76.0 L85.3 73.8 L85.9 72.9 L86.3 70.2 L86.1 69.7 L85.2 69.2 L86.3 69.4 L86.6 70.5 L87.3 70.8 L86.6 71.3 L87.2 71.6 L86.3 72.1 L86.6 72.9 L90.1 74.2 L90.3 73.9 L90.1 73.4 L91.0 72.8 L91.6 72.7 L91.7 73.1 L91.1 73.1 L90.7 73.5 L90.7 74.3 L93.2 74.3 L93.5 74.0 L94.0 74.8 L95.8 76.0 L96.6 77.9 L96.1 79.5 L96.5 80.3 L96.4 81.8 L97.3 80.2 L98.5 79.6 L98.7 79.0 L98.6 77.2 L98.2 75.8 L97.2 74.0 L96.7 71.5 L95.2 70.2 L93.9 69.8 L93.0 69.9 L95.0 72.4 L96.5 72.9 L95.4 73.8 L95.4 73.0 L93.2 70.6 L90.5 69.4 L89.0 64.3 L89.5 62.8 L90.7 62.0 L92.7 61.4 L93.8 60.4 L93.9 59.6 L92.7 57.7 L92.3 56.5 L92.3 54.0 L92.8 53.7 L95.5 54.0 L96.4 53.4 L96.5 52.6 L95.8 51.2 L95.6 48.7 L95.2 47.2 L95.7 45.0 L96.9 42.7 L97.3 41.4 L98.7 39.7 L99.9 37.2 L101.8 35.7 L102.0 34.8 L101.2 34.2 L95.5 32.7 L92.8 29.4 L92.4 27.9 L91.6 27.1 L89.6 26.4 L88.2 27.7 L85.4 29.0 L85.8 31.6 L86.4 32.3 L86.0 32.8 L86.1 34.5 L87.2 37.3 L87.1 39.4 L85.5 45.1 L83.3 47.4 L81.7 48.4 L79.3 48.8 L75.2 50.3 L72.6 52.0 L72.2 51.8 L72.0 50.8 L71.5 51.0 L71.3 50.9 L70.7 48.7 L69.9 48.5 L69.3 47.9 L66.1 48.2 L64.0 48.8 L63.1 49.3 L62.2 48.6 L60.5 49.1 L60.1 48.8 L60.4 47.9 L59.2 47.4 L58.9 46.3 L57.7 47.2 L56.2 47.5 L54.7 48.6 L52.0 48.8 L51.0 48.2 L51.4 47.6 L53.3 46.3 L55.4 46.1 L57.4 45.0 L59.3 46.2 L59.5 47.2 L60.7 47.7 L60.6 48.8 L62.2 48.3 L63.1 49.0 L64.0 48.4 L67.5 47.4 L69.9 47.7 L70.3 47.0 L70.3 45.8 L69.0 43.4 L69.7 41.0 L69.7 39.5 L69.4 39.0 L69.0 39.0 L68.2 40.1 L66.3 41.5 L62.9 42.6 L61.6 42.6 L61.4 42.2 L62.9 42.4 L66.0 41.3 L68.1 39.8 L69.0 38.5 L69.5 36.8 L71.4 34.4 L72.1 32.0 L73.3 31.7 L76.5 29.6 L79.3 28.9 L81.0 28.1 L83.6 27.9 L86.4 26.9 L86.6 26.3 L86.3 26.0 L83.6 25.1 L82.6 25.5 L80.3 25.6 L76.6 24.2 L74.5 22.7 L72.5 22.1 L70.6 22.3 L65.2 21.8 L64.5 21.5 L63.8 20.7 L64.6 21.0 L65.9 20.4 L68.9 20.3 L73.4 19.0 L76.0 19.7 L79.5 19.2 L83.9 19.8 L86.5 20.9 L88.3 20.7 L88.6 18.6 L88.5 17.6 L85.6 13.9 L84.8 13.6 L85.6 13.3 L86.0 12.1 L87.5 11.2 L87.7 10.3 L87.4 9.8 L85.1 9.3 L83.5 10.7 L82.1 10.7 L80.1 11.3 L79.1 11.4 L77.5 12.3 L75.6 12.6 L73.7 11.7 L71.8 11.9 L70.8 11.7 L69.5 10.9 L69.0 10.2 L69.0 8.8 L70.0 7.1 L73.2 5.3 L78.3 5.6 L83.3 7.3 L83.6 7.0 L83.7 6.1 L82.9 4.7 L81.6 4.4 L79.2 2.8 L74.7 2.0 L70.0 2.8 L68.8 2.7 L65.3 4.2 L64.2 4.2 L62.9 3.6 L61.3 3.4 L59.7 4.1 L56.6 4.1 L55.0 4.6 L51.9 7.6 L49.3 8.6 L48.8 9.3 L47.9 8.2 L47.6 5.4 L46.1 3.2 L45.4 3.2 L44.2 3.8 L42.4 3.8 L39.0 3.0 L38.7 3.2 L35.9 7.4 L32.8 8.8 L30.9 10.1 L29.1 9.5 L26.4 7.6 L24.4 5.4 L22.5 4.6 L21.0 4.9 L18.1 5.8 L15.5 5.6 L12.8 6.9 L11.5 6.4 L9.7 6.4 L6.2 7.1 L4.4 6.8 L2.6 6.0Z" fill="currentColor" fill-opacity=".3" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M80.2 25.9 L87.1 24.4 L103.0 30.4 L103.0 83.2 L77.9 83.2 L76.4 76.0 L81.7 68.4 L80.2 60.8 L77.2 54.7 L74.1 51.0 L84.0 44.1 L85.5 35.0 L85.5 28.2Z" fill="currentColor" clip-path="url(#cb)"/></svg>Region map', html: true },
+    },
+    region: {
+      title: "The Storm Coast", brand: "⚔ The Storm Coast", brandHtml: '<svg width="44" height="36" style="vertical-align:-6px;margin-right:6px" viewBox="0 0 104.0 84.9"><defs><clipPath id="c"><path clip-rule="evenodd" d="M2.0 6.0 L2.0 6.6 L3.0 8.5 L4.0 9.3 L5.9 10.2 L7.7 10.4 L10.3 11.5 L11.8 11.6 L13.2 11.2 L15.3 11.6 L16.0 12.4 L16.5 13.9 L16.4 14.2 L15.3 14.9 L13.0 15.4 L10.4 15.6 L9.0 15.5 L7.5 15.7 L4.8 15.2 L3.9 17.4 L4.5 18.3 L5.5 18.7 L7.5 18.5 L10.7 19.5 L15.0 19.2 L16.6 19.7 L18.2 19.9 L19.6 20.6 L21.1 20.9 L19.8 22.2 L18.2 23.2 L15.0 23.9 L13.2 23.4 L10.6 24.2 L10.5 24.9 L11.7 26.6 L14.4 27.5 L14.8 28.0 L14.9 28.6 L14.1 29.2 L11.2 30.3 L9.1 30.1 L8.7 30.4 L9.0 31.6 L9.7 32.1 L13.9 33.0 L16.0 32.7 L17.8 33.6 L18.7 33.8 L23.1 33.6 L24.4 34.9 L26.1 35.9 L26.5 38.3 L26.4 38.7 L24.1 40.2 L22.5 40.7 L21.8 41.8 L20.5 42.2 L20.0 43.0 L15.5 43.6 L15.3 43.8 L15.5 44.2 L16.3 44.7 L18.9 44.9 L21.1 44.5 L24.2 45.0 L27.5 44.6 L29.7 45.7 L31.0 47.6 L31.0 48.7 L30.4 49.4 L29.4 49.5 L27.0 48.7 L24.8 49.4 L24.3 49.9 L23.4 52.4 L18.3 53.9 L18.0 54.1 L18.1 54.4 L18.7 54.6 L20.6 54.5 L22.3 55.1 L24.0 55.2 L25.9 55.7 L27.7 55.5 L29.4 56.2 L30.8 58.1 L32.6 59.0 L33.7 59.3 L35.4 59.1 L37.7 58.5 L38.5 58.8 L39.6 59.7 L41.3 60.0 L41.8 60.5 L41.9 61.7 L42.4 63.0 L43.6 65.0 L45.1 65.0 L47.7 64.0 L48.3 64.0 L48.8 64.5 L49.1 66.4 L50.0 68.1 L51.0 68.5 L52.1 69.3 L54.3 69.6 L57.3 70.7 L62.3 73.8 L65.0 73.0 L66.0 72.0 L67.5 71.1 L69.4 70.9 L72.7 70.1 L74.6 70.6 L76.0 70.7 L78.2 72.6 L80.8 75.8 L81.4 77.2 L81.3 78.6 L79.4 81.5 L79.3 82.5 L79.6 82.9 L81.2 82.6 L81.7 82.2 L83.1 79.3 L85.2 76.0 L85.3 73.8 L85.9 72.9 L86.3 70.2 L86.1 69.7 L85.2 69.2 L86.3 69.4 L86.6 70.5 L87.3 70.8 L86.6 71.3 L87.2 71.6 L86.3 72.1 L86.6 72.9 L90.1 74.2 L90.3 73.9 L90.1 73.4 L91.0 72.8 L91.6 72.7 L91.7 73.1 L91.1 73.1 L90.7 73.5 L90.7 74.3 L93.2 74.3 L93.5 74.0 L94.0 74.8 L95.8 76.0 L96.6 77.9 L96.1 79.5 L96.5 80.3 L96.4 81.8 L97.3 80.2 L98.5 79.6 L98.7 79.0 L98.6 77.2 L98.2 75.8 L97.2 74.0 L96.7 71.5 L95.2 70.2 L93.9 69.8 L93.0 69.9 L95.0 72.4 L96.5 72.9 L95.4 73.8 L95.4 73.0 L93.2 70.6 L90.5 69.4 L89.0 64.3 L89.5 62.8 L90.7 62.0 L92.7 61.4 L93.8 60.4 L93.9 59.6 L92.7 57.7 L92.3 56.5 L92.3 54.0 L92.8 53.7 L95.5 54.0 L96.4 53.4 L96.5 52.6 L95.8 51.2 L95.6 48.7 L95.2 47.2 L95.7 45.0 L96.9 42.7 L97.3 41.4 L98.7 39.7 L99.9 37.2 L101.8 35.7 L102.0 34.8 L101.2 34.2 L95.5 32.7 L92.8 29.4 L92.4 27.9 L91.6 27.1 L89.6 26.4 L88.2 27.7 L85.4 29.0 L85.8 31.6 L86.4 32.3 L86.0 32.8 L86.1 34.5 L87.2 37.3 L87.1 39.4 L85.5 45.1 L83.3 47.4 L81.7 48.4 L79.3 48.8 L75.2 50.3 L72.6 52.0 L72.2 51.8 L72.0 50.8 L71.5 51.0 L71.3 50.9 L70.7 48.7 L69.9 48.5 L69.3 47.9 L66.1 48.2 L64.0 48.8 L63.1 49.3 L62.2 48.6 L60.5 49.1 L60.1 48.8 L60.4 47.9 L59.2 47.4 L58.9 46.3 L57.7 47.2 L56.2 47.5 L54.7 48.6 L52.0 48.8 L51.0 48.2 L51.4 47.6 L53.3 46.3 L55.4 46.1 L57.4 45.0 L59.3 46.2 L59.5 47.2 L60.7 47.7 L60.6 48.8 L62.2 48.3 L63.1 49.0 L64.0 48.4 L67.5 47.4 L69.9 47.7 L70.3 47.0 L70.3 45.8 L69.0 43.4 L69.7 41.0 L69.7 39.5 L69.4 39.0 L69.0 39.0 L68.2 40.1 L66.3 41.5 L62.9 42.6 L61.6 42.6 L61.4 42.2 L62.9 42.4 L66.0 41.3 L68.1 39.8 L69.0 38.5 L69.5 36.8 L71.4 34.4 L72.1 32.0 L73.3 31.7 L76.5 29.6 L79.3 28.9 L81.0 28.1 L83.6 27.9 L86.4 26.9 L86.6 26.3 L86.3 26.0 L83.6 25.1 L82.6 25.5 L80.3 25.6 L76.6 24.2 L74.5 22.7 L72.5 22.1 L70.6 22.3 L65.2 21.8 L64.5 21.5 L63.8 20.7 L64.6 21.0 L65.9 20.4 L68.9 20.3 L73.4 19.0 L76.0 19.7 L79.5 19.2 L83.9 19.8 L86.5 20.9 L88.3 20.7 L88.6 18.6 L88.5 17.6 L85.6 13.9 L84.8 13.6 L85.6 13.3 L86.0 12.1 L87.5 11.2 L87.7 10.3 L87.4 9.8 L85.1 9.3 L83.5 10.7 L82.1 10.7 L80.1 11.3 L79.1 11.4 L77.5 12.3 L75.6 12.6 L73.7 11.7 L71.8 11.9 L70.8 11.7 L69.5 10.9 L69.0 10.2 L69.0 8.8 L70.0 7.1 L73.2 5.3 L78.3 5.6 L83.3 7.3 L83.6 7.0 L83.7 6.1 L82.9 4.7 L81.6 4.4 L79.2 2.8 L74.7 2.0 L70.0 2.8 L68.8 2.7 L65.3 4.2 L64.2 4.2 L62.9 3.6 L61.3 3.4 L59.7 4.1 L56.6 4.1 L55.0 4.6 L51.9 7.6 L49.3 8.6 L48.8 9.3 L47.9 8.2 L47.6 5.4 L46.1 3.2 L45.4 3.2 L44.2 3.8 L42.4 3.8 L39.0 3.0 L38.7 3.2 L35.9 7.4 L32.8 8.8 L30.9 10.1 L29.1 9.5 L26.4 7.6 L24.4 5.4 L22.5 4.6 L21.0 4.9 L18.1 5.8 L15.5 5.6 L12.8 6.9 L11.5 6.4 L9.7 6.4 L6.2 7.1 L4.4 6.8 L2.6 6.0Z"/></clipPath></defs><path fill-rule="evenodd" d="M2.0 6.0 L2.0 6.6 L3.0 8.5 L4.0 9.3 L5.9 10.2 L7.7 10.4 L10.3 11.5 L11.8 11.6 L13.2 11.2 L15.3 11.6 L16.0 12.4 L16.5 13.9 L16.4 14.2 L15.3 14.9 L13.0 15.4 L10.4 15.6 L9.0 15.5 L7.5 15.7 L4.8 15.2 L3.9 17.4 L4.5 18.3 L5.5 18.7 L7.5 18.5 L10.7 19.5 L15.0 19.2 L16.6 19.7 L18.2 19.9 L19.6 20.6 L21.1 20.9 L19.8 22.2 L18.2 23.2 L15.0 23.9 L13.2 23.4 L10.6 24.2 L10.5 24.9 L11.7 26.6 L14.4 27.5 L14.8 28.0 L14.9 28.6 L14.1 29.2 L11.2 30.3 L9.1 30.1 L8.7 30.4 L9.0 31.6 L9.7 32.1 L13.9 33.0 L16.0 32.7 L17.8 33.6 L18.7 33.8 L23.1 33.6 L24.4 34.9 L26.1 35.9 L26.5 38.3 L26.4 38.7 L24.1 40.2 L22.5 40.7 L21.8 41.8 L20.5 42.2 L20.0 43.0 L15.5 43.6 L15.3 43.8 L15.5 44.2 L16.3 44.7 L18.9 44.9 L21.1 44.5 L24.2 45.0 L27.5 44.6 L29.7 45.7 L31.0 47.6 L31.0 48.7 L30.4 49.4 L29.4 49.5 L27.0 48.7 L24.8 49.4 L24.3 49.9 L23.4 52.4 L18.3 53.9 L18.0 54.1 L18.1 54.4 L18.7 54.6 L20.6 54.5 L22.3 55.1 L24.0 55.2 L25.9 55.7 L27.7 55.5 L29.4 56.2 L30.8 58.1 L32.6 59.0 L33.7 59.3 L35.4 59.1 L37.7 58.5 L38.5 58.8 L39.6 59.7 L41.3 60.0 L41.8 60.5 L41.9 61.7 L42.4 63.0 L43.6 65.0 L45.1 65.0 L47.7 64.0 L48.3 64.0 L48.8 64.5 L49.1 66.4 L50.0 68.1 L51.0 68.5 L52.1 69.3 L54.3 69.6 L57.3 70.7 L62.3 73.8 L65.0 73.0 L66.0 72.0 L67.5 71.1 L69.4 70.9 L72.7 70.1 L74.6 70.6 L76.0 70.7 L78.2 72.6 L80.8 75.8 L81.4 77.2 L81.3 78.6 L79.4 81.5 L79.3 82.5 L79.6 82.9 L81.2 82.6 L81.7 82.2 L83.1 79.3 L85.2 76.0 L85.3 73.8 L85.9 72.9 L86.3 70.2 L86.1 69.7 L85.2 69.2 L86.3 69.4 L86.6 70.5 L87.3 70.8 L86.6 71.3 L87.2 71.6 L86.3 72.1 L86.6 72.9 L90.1 74.2 L90.3 73.9 L90.1 73.4 L91.0 72.8 L91.6 72.7 L91.7 73.1 L91.1 73.1 L90.7 73.5 L90.7 74.3 L93.2 74.3 L93.5 74.0 L94.0 74.8 L95.8 76.0 L96.6 77.9 L96.1 79.5 L96.5 80.3 L96.4 81.8 L97.3 80.2 L98.5 79.6 L98.7 79.0 L98.6 77.2 L98.2 75.8 L97.2 74.0 L96.7 71.5 L95.2 70.2 L93.9 69.8 L93.0 69.9 L95.0 72.4 L96.5 72.9 L95.4 73.8 L95.4 73.0 L93.2 70.6 L90.5 69.4 L89.0 64.3 L89.5 62.8 L90.7 62.0 L92.7 61.4 L93.8 60.4 L93.9 59.6 L92.7 57.7 L92.3 56.5 L92.3 54.0 L92.8 53.7 L95.5 54.0 L96.4 53.4 L96.5 52.6 L95.8 51.2 L95.6 48.7 L95.2 47.2 L95.7 45.0 L96.9 42.7 L97.3 41.4 L98.7 39.7 L99.9 37.2 L101.8 35.7 L102.0 34.8 L101.2 34.2 L95.5 32.7 L92.8 29.4 L92.4 27.9 L91.6 27.1 L89.6 26.4 L88.2 27.7 L85.4 29.0 L85.8 31.6 L86.4 32.3 L86.0 32.8 L86.1 34.5 L87.2 37.3 L87.1 39.4 L85.5 45.1 L83.3 47.4 L81.7 48.4 L79.3 48.8 L75.2 50.3 L72.6 52.0 L72.2 51.8 L72.0 50.8 L71.5 51.0 L71.3 50.9 L70.7 48.7 L69.9 48.5 L69.3 47.9 L66.1 48.2 L64.0 48.8 L63.1 49.3 L62.2 48.6 L60.5 49.1 L60.1 48.8 L60.4 47.9 L59.2 47.4 L58.9 46.3 L57.7 47.2 L56.2 47.5 L54.7 48.6 L52.0 48.8 L51.0 48.2 L51.4 47.6 L53.3 46.3 L55.4 46.1 L57.4 45.0 L59.3 46.2 L59.5 47.2 L60.7 47.7 L60.6 48.8 L62.2 48.3 L63.1 49.0 L64.0 48.4 L67.5 47.4 L69.9 47.7 L70.3 47.0 L70.3 45.8 L69.0 43.4 L69.7 41.0 L69.7 39.5 L69.4 39.0 L69.0 39.0 L68.2 40.1 L66.3 41.5 L62.9 42.6 L61.6 42.6 L61.4 42.2 L62.9 42.4 L66.0 41.3 L68.1 39.8 L69.0 38.5 L69.5 36.8 L71.4 34.4 L72.1 32.0 L73.3 31.7 L76.5 29.6 L79.3 28.9 L81.0 28.1 L83.6 27.9 L86.4 26.9 L86.6 26.3 L86.3 26.0 L83.6 25.1 L82.6 25.5 L80.3 25.6 L76.6 24.2 L74.5 22.7 L72.5 22.1 L70.6 22.3 L65.2 21.8 L64.5 21.5 L63.8 20.7 L64.6 21.0 L65.9 20.4 L68.9 20.3 L73.4 19.0 L76.0 19.7 L79.5 19.2 L83.9 19.8 L86.5 20.9 L88.3 20.7 L88.6 18.6 L88.5 17.6 L85.6 13.9 L84.8 13.6 L85.6 13.3 L86.0 12.1 L87.5 11.2 L87.7 10.3 L87.4 9.8 L85.1 9.3 L83.5 10.7 L82.1 10.7 L80.1 11.3 L79.1 11.4 L77.5 12.3 L75.6 12.6 L73.7 11.7 L71.8 11.9 L70.8 11.7 L69.5 10.9 L69.0 10.2 L69.0 8.8 L70.0 7.1 L73.2 5.3 L78.3 5.6 L83.3 7.3 L83.6 7.0 L83.7 6.1 L82.9 4.7 L81.6 4.4 L79.2 2.8 L74.7 2.0 L70.0 2.8 L68.8 2.7 L65.3 4.2 L64.2 4.2 L62.9 3.6 L61.3 3.4 L59.7 4.1 L56.6 4.1 L55.0 4.6 L51.9 7.6 L49.3 8.6 L48.8 9.3 L47.9 8.2 L47.6 5.4 L46.1 3.2 L45.4 3.2 L44.2 3.8 L42.4 3.8 L39.0 3.0 L38.7 3.2 L35.9 7.4 L32.8 8.8 L30.9 10.1 L29.1 9.5 L26.4 7.6 L24.4 5.4 L22.5 4.6 L21.0 4.9 L18.1 5.8 L15.5 5.6 L12.8 6.9 L11.5 6.4 L9.7 6.4 L6.2 7.1 L4.4 6.8 L2.6 6.0Z" fill="currentColor" fill-opacity=".35" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M80.2 25.9 L87.1 24.4 L103.0 30.4 L103.0 83.2 L77.9 83.2 L76.4 76.0 L81.7 68.4 L80.2 60.8 L77.2 54.7 L74.1 51.0 L84.0 44.1 L85.5 35.0 L85.5 28.2Z" fill="currentColor" clip-path="url(#c)"/></svg><span>The Storm Coast</span>',
+      tiles: "region-tiles/{z}/{x}/{y}.jpg", width: 2961, height: 7291, maxNativeZoom: 5,
+      pins: "region-pins.json", storage: "regionmap",
+      link: { href: "index.html", label: '<img src="logos/velaria-arms.png" alt="" style="height:18px;width:auto;vertical-align:-4px;margin-right:6px">Velaria city', html: true },
+    },
+  };
+  const MAP_ID = (new URLSearchParams(location.search).get('map') === 'region') ? 'region' : 'city';
+  const MAPCFG = MAPS[MAP_ID];
+  document.title = MAPCFG.title;
+  if (MAPCFG.arms) { document.getElementById('brand').innerHTML = '<img class="brand-arms" src="' + MAPCFG.arms + '" alt="Velaria"><span>Velaria</span>'; }
+  else if (MAPCFG.brandHtml) document.getElementById('brand').innerHTML = MAPCFG.brandHtml;
+  else document.getElementById('brand').textContent = MAPCFG.brand;
+  { const ml = document.getElementById('mapLink'); ml.href = MAPCFG.link.href; if (MAPCFG.link.html) ml.innerHTML = MAPCFG.link.label; else ml.textContent = MAPCFG.link.label; }
+  const TILE_URL        = MAPCFG.tiles;
+  const IMAGE_WIDTH      = MAPCFG.width;
+  const IMAGE_HEIGHT     = MAPCFG.height;
+  const MAX_NATIVE_ZOOM  = MAPCFG.maxNativeZoom;
   const MIN_ZOOM         = 0;
   const MAX_ZOOM         = MAX_NATIVE_ZOOM + 2; // allow a bit of over-zoom
 
   // PINS_URL: a JSON file sitting next to this page that everyone's
   // browser fetches on load — this is the shared, public pin layer.
-  const PINS_URL = "pins.json";
+  const PINS_URL = MAPCFG.pins;
   // EDIT_PASSPHRASE: hides the editing controls from casual visitors.
   // NOTE: this is a convenience, not real security — anyone can view
   // this file's source and read the passphrase. Real access control
@@ -696,7 +726,7 @@
   // or recolour a faction, just edit this list — the name is what's
   // stored on each pin, so renaming a key here will "orphan" any pin
   // already tagged with the old name (it'll show as unassigned).
-  const FACTIONS_DEFAULT = {
+  const FACTIONS_CITY = {
     "Poldergeists": "#043004",
     "Underlane Bank": "#2a30d1",
     "Bronze Crows": "#393e6e",
@@ -748,6 +778,17 @@
     "Scriveners": "#b53457",
     "Kirkmuir Mechanistic": "#d0384d",
   };
+  const FACTIONS_REGION = {
+    "Purple Lotus Guild": "#9336ad", "Ostral Song": "#4034b5", "Noble College of Bankers": "#38bbd0",
+    "Guild of St Gregor": "#2cbeaa", "Star Sea Trading Company": "#383fd0", "Blackwater Sirens": "#080b0d",
+    "Church of Alastor": "#3892d0", "Republic of Velaria": "#c0392b", "Garicco": "#a67c00",
+    "Barony of Evenstorm": "#5d6d7e", "Amaranta": "#d81b60", "Newlinn Protectorate": "#2e8b57",
+    "Gionotti League": "#f06292", "Druids of Athela": "#6b8e23", "Kingdom of Culcain": "#5d4037",
+    "Calefar Republic": "#1e6091", "Duchy of Duskvale": "#e07a5f", "Crown Canton": "#ffd54a",
+    "Shield Canton": "#9e9e9e", "Palatinate Canton": "#cddc39", "Ardil Canton": "#43a047",
+    "Port Cyrus": "#ef6c00", "Barla Territories": "#a1887f", "Penitence": "#eceff1",
+  };
+  const FACTIONS_DEFAULT = MAP_ID === 'region' ? FACTIONS_REGION : FACTIONS_CITY;
   const NO_FACTION_COLOR = "#8a93a6"; // marker colour for pins with no faction tagged
 
   // factionColors is the live, editable copy — starts from the defaults
@@ -844,14 +885,14 @@
    doesn't lose unpublished work) until you click "Publish pins.json"
    and replace that file on your host.
    ================================================================ */
-  const DRAFT_KEY = "citymap.draft.v1";
-  const FILTER_KEY = "citymap.filters.v1"; // per-browser faction visibility choices
+  const DRAFT_KEY = MAPCFG.storage + ".draft.v1";
+  const FILTER_KEY = MAPCFG.storage + ".filters.v1"; // per-browser faction visibility choices
   // Layer visibility is deliberately NOT remembered between visits: every load starts with
   // pins off and territories on, so the map opens uncluttered for everyone.
-  const FAV_KEY = "citymap.favs.v1"; // per-browser favourite tweaks: { add: [...], remove: [...] }
+  const FAV_KEY = MAPCFG.storage + ".favs.v1"; // per-browser favourite tweaks: { add: [...], remove: [...] }
   // Factions pinned to the top of the Faction filter for everybody. pins.json can carry its own
   // "favourites" list, which wins over this one (this is only the fallback until you publish one).
-  const FAVOURITES_FALLBACK = ["Poldergeists", "Underlane Bank", "Loopers", "Velarian Army",
+  const FAVOURITES_FALLBACK = MAP_ID === 'region' ? [] : ["Poldergeists", "Underlane Bank", "Loopers", "Velarian Army",
     "Oxbow Holdings", "Dusty Gals", "Musician's Guild", "Blackwater Sirens"];
   // Factions were renamed to drop a leading "The". Anything saved under an old name (pins.json, drafts,
   // favourites, filter ticks) is translated on load, so older files keep working untouched.
@@ -876,7 +917,7 @@
   let defaultFavs = FAVOURITES_FALLBACK.slice();
   // How the non-favourite factions are grouped in the Faction filter. Names must match FACTIONS_DEFAULT
   // exactly; anything not listed here (e.g. a faction you add later) lands in an "Other" group at the bottom.
-  const FACTION_GROUPS = [
+  const FACTION_GROUPS = MAP_ID === 'region' ? [] : [
     ["Underworld Factions", ["Poldergeists", "Underlane Bank", "Loopers", "Blackwater Sirens", "Dusty Gals",
       "Bronze Crows", "Rippy Joe's Slicers", "Baron Sand", "Deadman's Doors", "Dock 3 Lads", "Mudbay Stags",
       "Crystal Cutters", "Maskers", "Backyard Briscoes", "Westend Skinners", "Gimlets",
@@ -1086,6 +1127,7 @@
     return `<div class="popup-title">${escapeHtml(pin.name)}</div>
             <div class="popup-cat">${pin.faction ? `${logoImg(pin.faction, 'popup-logo')}<span class="dot" style="background:${color};"></span> ${escapeHtml(pin.faction)}` : 'No faction'}</div>
             ${pin.notes ? `<div class="popup-notes">${escapeHtml(pin.notes)}</div>` : ''}
+            ${pin.link ? `<a class="popup-link" href="${escapeHtml(pin.link)}">${pin.link.indexOf('region') >= 0 ? 'Open region map →' : 'Open city map →'}</a>` : ''}
             ${editMode ? `<div class="popup-actions">
               <button class="popup-edit" data-id="${pin.id}">Edit</button>
               <button class="popup-del" data-id="${pin.id}">Delete</button>
@@ -1202,6 +1244,12 @@
           <option value="">— No faction —</option>
           ${factionOptions}
         </select>
+        <label>Links to another map <span style="color:var(--parchment-dim);font-weight:400;">(optional)</span></label>
+        <select id="pinLink">
+          <option value="">— None —</option>
+          <option value="index.html">City map (Velaria)</option>
+          <option value="index.html?map=region">Region map</option>
+        </select>
         <label>Notes</label>
         <textarea id="pinNotes" placeholder="Optional details, hooks, contacts…"></textarea>
         <div class="modal-actions">
@@ -1218,6 +1266,7 @@
       nameInput.value = existingPin.name;
       factionSelect.value = existingPin.faction || '';
       notesInput.value = existingPin.notes || '';
+      backdrop.querySelector('#pinLink').value = existingPin.link || '';
     }
 
     backdrop.querySelector('#cancelBtn').onclick = () => backdrop.remove();
@@ -1225,18 +1274,20 @@
       const name = nameInput.value.trim() || 'Unnamed Pin';
       const notes = notesInput.value.trim();
       const faction = factionSelect.value || null;
+      const link = backdrop.querySelector('#pinLink').value || null;
 
       if (existingPin) {
         existingPin.name = name;
         existingPin.notes = notes;
         existingPin.faction = faction;
+        existingPin.link = link;
         map.closePopup();
         save();
         renderAll();
       } else {
         const pin = {
           id: nextId++,
-          name, notes, faction,
+          name, notes, faction, link,
           lat: pendingLatLng.lat, lng: pendingLatLng.lng,
         };
         pins.push(pin);
@@ -1571,7 +1622,7 @@
       if (inGroup.length) { heading(title, '', inGroup); inGroup.forEach(buildRow); }
     });
     const leftover = otherRows.filter(r => r.editableColor && !grouped.has(r.key)).sort(byName);
-    if (leftover.length) { heading('Other', '', leftover); leftover.forEach(buildRow); }
+    if (leftover.length) { heading(FACTION_GROUPS.length ? 'Other' : 'Factions', '', leftover); leftover.forEach(buildRow); }
     factionListEl.scrollTop = keepScroll;
 
     document.getElementById('showAllFactions').onclick = () => {
@@ -1604,11 +1655,12 @@
   // as pins.json. Replace the file of the same name on your host
   // (GitHub repo / Netlify folder) to make these visible to everyone
   // else who opens the map.
+  document.getElementById('publishBtn').textContent = 'Publish ' + MAPCFG.pins;
   document.getElementById('publishBtn').onclick = () => {
     const blob = new Blob([JSON.stringify({ pins, factions: factionColors, territories, favourites: defaultFavs }, null, 2)], { type: 'application/json' });
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
-    a.download = 'pins.json';
+    a.download = MAPCFG.pins;
     a.click();
   };
   document.getElementById('importFile').onchange = (e) => {
