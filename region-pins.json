@@ -86,7 +86,7 @@
       "name": "Luta ---->",
       "notes": "Protectorate of Velaria, famed for its diamond mines. Lies far to the east in the Star Sea.",
       "faction": "Republic of Velaria",
-      "link": null,
+      "link": "?map=redalia",
       "lat": -189.6875,
       "lng": 91.47839935544874
     },
@@ -139,7 +139,7 @@
       "id": 19,
       "name": "The Cantons of Alastria",
       "notes": "",
-      "faction": null,
+      "faction": "Alastria",
       "link": "?map=alastria",
       "lat": -3.5,
       "lng": 29.24575309361365
@@ -242,6 +242,159 @@
       "link": "?map=aldstrom",
       "lat": -6,
       "lng": 1.6844002464881243
+    },
+    {
+      "id": 33,
+      "name": "Rosetti",
+      "notes": "",
+      "faction": "Gionotti League",
+      "link": null,
+      "lat": -64.25,
+      "lng": 64.73414732357509
+    },
+    {
+      "id": 34,
+      "name": "Finport",
+      "notes": "",
+      "faction": "Gionotti League",
+      "link": null,
+      "lat": -93,
+      "lng": 63.046976824932656
+    },
+    {
+      "id": 35,
+      "name": "North Silbridge",
+      "notes": "",
+      "faction": "Silbridge",
+      "link": null,
+      "lat": -93.0625,
+      "lng": 39.21355120080292
+    },
+    {
+      "id": 36,
+      "name": "Darrowing",
+      "notes": "",
+      "faction": "Church of Alastor",
+      "link": null,
+      "lat": -103.625,
+      "lng": 51.79645206351136
+    },
+    {
+      "id": 37,
+      "name": "Silverdark",
+      "notes": "",
+      "faction": "Blackwater Sirens",
+      "link": null,
+      "lat": -150,
+      "lng": 21.746021576201294
+    },
+    {
+      "id": 38,
+      "name": "Glistenlode",
+      "notes": "",
+      "faction": "Barony of Evenstorm",
+      "link": null,
+      "lat": -45.9375,
+      "lng": 62.24111566709982
+    },
+    {
+      "id": 39,
+      "name": "Surecrag",
+      "notes": "",
+      "faction": "Navy of the Republic",
+      "link": null,
+      "lat": -222.375,
+      "lng": 66.79999115216665
+    },
+    {
+      "id": 40,
+      "name": "Pendleton",
+      "notes": "",
+      "faction": "Amaranta",
+      "link": null,
+      "lat": -131.5,
+      "lng": 35.74469136701707
+    },
+    {
+      "id": 41,
+      "name": "Artan",
+      "notes": "",
+      "faction": "Amaranta",
+      "link": null,
+      "lat": -111.125,
+      "lng": 34.307472053358694
+    },
+    {
+      "id": 42,
+      "name": "Alignment",
+      "notes": "",
+      "faction": "Amaranta",
+      "link": null,
+      "lat": -104.3125,
+      "lng": 39.993861511746175
+    },
+    {
+      "id": 43,
+      "name": "Portolas",
+      "notes": "",
+      "faction": "Church of Alastor",
+      "link": null,
+      "lat": -106.6875,
+      "lng": 64.23912645520048
+    },
+    {
+      "id": 44,
+      "name": "Lyrella",
+      "notes": "",
+      "faction": "Gionotti League",
+      "link": null,
+      "lat": -14.75,
+      "lng": 52.866347538425515
+    },
+    {
+      "id": 45,
+      "name": "Erethmoor",
+      "notes": "",
+      "faction": "Erethmoor",
+      "link": null,
+      "lat": -5.5,
+      "lng": 35.99464255200113
+    },
+    {
+      "id": 46,
+      "name": "Westerbrell",
+      "notes": "",
+      "faction": "Calefar Republic",
+      "link": null,
+      "lat": -9.3125,
+      "lng": 6.625378316373503
+    },
+    {
+      "id": 47,
+      "name": "Gullbay",
+      "notes": "",
+      "faction": "Gionotti League",
+      "link": null,
+      "lat": -221.1875,
+      "lng": 19.68243544209674
+    },
+    {
+      "id": 48,
+      "name": "Baronia",
+      "notes": "",
+      "faction": "Barony of Evenstorm",
+      "link": null,
+      "lat": -41.875,
+      "lng": 76.23716165080909
+    },
+    {
+      "id": 49,
+      "name": "Rosemotte",
+      "notes": "",
+      "faction": "Kingdom of Culcain",
+      "link": null,
+      "lat": -1.6875,
+      "lng": 3.7513180054302424
     }
   ],
   "factions": {
@@ -311,7 +464,10 @@
     "Ardil Canton": "#43a047",
     "Port Cyrus": "#ef6c00",
     "Barla Territories": "#a1887f",
-    "Penitence": "#eceff1"
+    "Penitence": "#eceff1",
+    "Erethmoor": "#103793",
+    "Alastria": "#000e7a",
+    "Silbridge": "#c95d4a"
   },
   "territories": [
     {
@@ -3023,6 +3179,172 @@
         [
           -155.953125,
           19.059854836324018
+        ]
+      ]
+    },
+    {
+      "id": 30,
+      "faction": "Alastria",
+      "points": [
+        [
+          -20.0625,
+          0.37769702963040785
+        ],
+        [
+          -9.5,
+          18.811596922205197
+        ],
+        [
+          -5.5625,
+          26.810034841695277
+        ],
+        [
+          -5,
+          29.809449061504054
+        ],
+        [
+          -11.875,
+          22.060962326998045
+        ],
+        [
+          -24.9375,
+          24.685449769330724
+        ],
+        [
+          -24.5625,
+          36.74559444481186
+        ],
+        [
+          -7.3125,
+          35.183399538661455
+        ],
+        [
+          -4.6875,
+          33.37125344752698
+        ],
+        [
+          -4.125,
+          32.308960911344705
+        ],
+        [
+          -2.4375,
+          32.12149752260666
+        ],
+        [
+          -0.125,
+          23.935596214378528
+        ],
+        [
+          0.25,
+          -0.3096687290757707
+        ]
+      ]
+    },
+    {
+      "id": 31,
+      "faction": "Erethmoor",
+      "points": [
+        [
+          -2.40625,
+          32.1878722144965
+        ],
+        [
+          -4.015625,
+          32.50031119572658
+        ],
+        [
+          -4.46875,
+          33.53135983378586
+        ],
+        [
+          -7.21875,
+          35.43723761928935
+        ],
+        [
+          -19.90625,
+          36.686523699681295
+        ],
+        [
+          -17.6875,
+          40.71698655754935
+        ],
+        [
+          -14.84375,
+          42.31042536182276
+        ],
+        [
+          -11.59375,
+          47.528156348365115
+        ],
+        [
+          -8.0625,
+          43.77888857360414
+        ],
+        [
+          -5.15625,
+          39.81091351198211
+        ],
+        [
+          -6.03125,
+          37.998767420847635
+        ],
+        [
+          -4.28125,
+          36.28035302408219
+        ],
+        [
+          -3.15625,
+          34.59318252543975
+        ]
+      ]
+    },
+    {
+      "id": 32,
+      "faction": "Navy of the Republic",
+      "points": [
+        [
+          -220.375,
+          65.55569030527707
+        ],
+        [
+          -223.125,
+          64.83708064844788
+        ],
+        [
+          -225.1875,
+          65.36822691653902
+        ],
+        [
+          -224.09375,
+          66.99290961893544
+        ],
+        [
+          -223.875,
+          68.3676411363478
+        ],
+        [
+          -221.0625,
+          70.17978722748227
+        ],
+        [
+          -219.4375,
+          72.17939670735478
+        ],
+        [
+          -217.75,
+          71.71073823550967
+        ],
+        [
+          -217.125,
+          69.99232383874421
+        ],
+        [
+          -216.78125,
+          67.93022656262568
+        ],
+        [
+          -218,
+          65.96186098087617
         ]
       ]
     }

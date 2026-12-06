@@ -66,6 +66,23 @@
     "Ardil Canton": "#43a047",
     "Port Cyrus": "#ef6c00",
     "Barla Territories": "#a1887f",
-    "Penitence": "#eceff1"
+    "Penitence": "#eceff1",
+    "Erethmoor": "#103793",
+    "Alastria": "#000e7a",
+    "Silbridge": "#c95d4a"
+  },
+  "meta": {
+    "added": [
+      "Erethmoor",
+      "Alastria",
+      "Silbridge"
+    ],
+    "group": {
+      "Erethmoor": "Realms and territories",
+      "Silbridge": "Realms and territories"
+    },
+    "logos": {},
+    "renames": {},
+    "removed": []
   }
 }
