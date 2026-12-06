@@ -1009,7 +1009,7 @@
 
     territoryLayer.clearLayers();
     Object.keys(territoryShapes).forEach(k => delete territoryShapes[k]);
-    territories.filter(territoryVisible).forEach(addTerritory);
+    territories.filter(territoryVisible).sort((a, b) => polyArea(b.points) - polyArea(a.points)).forEach(addTerritory);
     updateWatermarks();
 
     renderList();
@@ -1144,19 +1144,36 @@
     renderAll();
   }
 
+  /* Territories can overlap (a guild inside a wider realm). Larger shapes are drawn first so smaller
+     ones sit on top, and clicking anywhere lists EVERY visible territory under that point. */
+  function polyArea(pts) {
+    let a = 0;
+    for (let i = 0, j = pts.length - 1; i < pts.length; j = i++) a += pts[j][1] * pts[i][0] - pts[i][1] * pts[j][0];
+    return Math.abs(a / 2);
+  }
+  function openTerritoryPopup(latlng) {
+    const hits = territories.filter(t => territoryVisible(t) && pointInPoly(latlng.lng, latlng.lat, t.points))
+      .sort((a, b) => polyArea(a.points) - polyArea(b.points));
+    if (!hits.length) return;
+    const html = hits.map(t => `<div class="terr-hit">
+        <div class="popup-title">${logoImg(t.faction, 'popup-logo')}${escapeHtml(t.faction)}</div>
+        <div class="popup-cat">Territory${hits.length > 1 ? (t === hits[0] ? ' (innermost)' : '') : ''}</div>
+        ${editMode ? `<div class="popup-actions"><button class="popup-del" data-territory-id="${t.id}">Delete shape</button></div>` : ''}
+      </div>`).join('<hr style="border:0;border-top:1px solid rgba(255,255,255,.15);margin:8px 0">');
+    L.popup({maxHeight: 260}).setLatLng(latlng).setContent(html).openOn(map);
+    document.querySelectorAll('.popup-del[data-territory-id]').forEach(btn => {
+      const id = Number(btn.getAttribute('data-territory-id'));
+      if (btn.closest('.terr-hit')) btn.onclick = () => { map.closePopup(); deleteTerritory(id); };
+    });
+  }
+
   function addTerritory(t) {
     const color = factionColors[t.faction] || NO_FACTION_COLOR;
     const poly = L.polygon(t.points, {
       color: color, weight: 1.5, opacity: 0.75,
       fillColor: color, fillOpacity: 0.28,
     });
-    poly.bindPopup(`<div class="popup-title">${logoImg(t.faction, 'popup-logo')}${escapeHtml(t.faction)}</div>
-      <div class="popup-cat">Territory</div>
-      ${editMode ? `<div class="popup-actions"><button class="popup-del" data-territory-id="${t.id}">Delete shape</button></div>` : ''}`);
-    poly.on('popupopen', () => {
-      const delBtn = document.querySelector(`.popup-del[data-territory-id="${t.id}"]`);
-      if (delBtn) delBtn.onclick = () => deleteTerritory(t.id);
-    });
+    poly.on('click', e => openTerritoryPopup(e.latlng));
     poly.addTo(territoryLayer);
     territoryShapes[t.id] = poly;
     return poly;
@@ -1574,7 +1591,7 @@
           pins.filter(pinVisible).forEach(addMarker);
           territoryLayer.clearLayers();
           Object.keys(territoryShapes).forEach(k => delete territoryShapes[k]);
-          territories.filter(territoryVisible).forEach(addTerritory);
+          territories.filter(territoryVisible).sort((a, b) => polyArea(b.points) - polyArea(a.points)).forEach(addTerritory);
           // Don't call renderFactionPanel() here — it would rebuild the
           // colour input mid-drag. The swatch itself already shows the
           // live colour via the native picker.
