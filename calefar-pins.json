@@ -1,0 +1,593 @@
+{
+  "pins": [
+    {
+      "id": 1,
+      "name": "Zantine",
+      "notes": "",
+      "faction": "Zantish Embassy",
+      "link": "?map=zantine",
+      "lat": -55.4375,
+      "lng": 85.73959019785185
+    },
+    {
+      "id": 2,
+      "name": "Culcain",
+      "notes": "",
+      "faction": "Kingdom of Culcain",
+      "link": "?map=culcain",
+      "lat": -14.375,
+      "lng": 93.42558913611185
+    },
+    {
+      "id": 3,
+      "name": "To Aldstrom and the Freeholds",
+      "notes": "",
+      "faction": null,
+      "link": "?map=aldstrom",
+      "lat": -22.125,
+      "lng": 76.54949079825332
+    },
+    {
+      "id": 4,
+      "name": "Oreth Sar",
+      "notes": "",
+      "faction": null,
+      "link": "?map=oreth-sar",
+      "lat": -52.1875,
+      "lng": 33.619142198087786
+    },
+    {
+      "id": 5,
+      "name": "Azernograv",
+      "notes": "",
+      "faction": "Zantish Embassy",
+      "link": null,
+      "lat": -41.8125,
+      "lng": 90.73761318970648
+    },
+    {
+      "id": 6,
+      "name": "Zveropol",
+      "notes": "",
+      "faction": "Zantish Embassy",
+      "link": null,
+      "lat": -59.5625,
+      "lng": 48.245911742415444
+    },
+    {
+      "id": 7,
+      "name": "Zelicograv",
+      "notes": "",
+      "faction": "Zantish Embassy",
+      "link": null,
+      "lat": -84.9375,
+      "lng": 83.0516142514465
+    },
+    {
+      "id": 8,
+      "name": "Vislev",
+      "notes": "",
+      "faction": "Zantish Embassy",
+      "link": null,
+      "lat": -96.5,
+      "lng": 31.932594090898533
+    },
+    {
+      "id": 9,
+      "name": "Llethan Tor",
+      "notes": "",
+      "faction": null,
+      "link": null,
+      "lat": -106.59375,
+      "lng": 99.36855641789657
+    },
+    {
+      "id": 10,
+      "name": "Wexwynd",
+      "notes": "",
+      "faction": "Kingdom of Culcain",
+      "link": null,
+      "lat": -2.0625,
+      "lng": 45.36532242309087
+    },
+    {
+      "id": 11,
+      "name": "Dalfearn",
+      "notes": "",
+      "faction": "Kingdom of Culcain",
+      "link": null,
+      "lat": -20.5625,
+      "lng": 47.927322069177535
+    },
+    {
+      "id": 12,
+      "name": "Cornerfield",
+      "notes": "",
+      "faction": "Kingdom of Culcain",
+      "link": null,
+      "lat": -27.5,
+      "lng": 21.932398830834785
+    },
+    {
+      "id": 13,
+      "name": "Northgate",
+      "notes": "",
+      "faction": "Kingdom of Culcain",
+      "link": null,
+      "lat": -15.75,
+      "lng": 70.98669790815768
+    },
+    {
+      "id": 14,
+      "name": "Westerbrell",
+      "notes": "",
+      "faction": "Calefar Republic",
+      "link": null,
+      "lat": -33,
+      "lng": 91.7973063262902
+    },
+    {
+      "id": 15,
+      "name": "Deephaven",
+      "notes": "",
+      "faction": "Calefar Republic",
+      "link": null,
+      "lat": -33.6875,
+      "lng": 98.48350052461399
+    },
+    {
+      "id": 16,
+      "name": "Lychgate",
+      "notes": "",
+      "faction": "Calefar Republic",
+      "link": null,
+      "lat": -38.6875,
+      "lng": 94.60925715736096
+    },
+    {
+      "id": 17,
+      "name": "Port D'Argent",
+      "notes": "",
+      "faction": "Zantish Embassy",
+      "link": null,
+      "lat": -47.6875,
+      "lng": 91.54652528603526
+    },
+    {
+      "id": 18,
+      "name": "Great Bharat",
+      "notes": "",
+      "faction": "Zantish Embassy",
+      "link": null,
+      "lat": -46.125,
+      "lng": 87.1098917525681
+    },
+    {
+      "id": 19,
+      "name": "Lune du Nord",
+      "notes": "",
+      "faction": "Zantish Embassy",
+      "link": null,
+      "lat": -58.21875,
+      "lng": 64.05766121154544
+    }
+  ],
+  "factions": {
+    "Poldergeists": "#043004",
+    "Underlane Bank": "#2a30d1",
+    "Bronze Crows": "#393e6e",
+    "Rippy Joe's Slicers": "#c76641",
+    "Cutpurse Crew": "#be682c",
+    "Blackwater Sirens": "#080b0d",
+    "Baron Sand": "#d0a038",
+    "Deadman's Doors": "#b59e34",
+    "Dock 3 Lads": "#d0c938",
+    "Mudbay Stags": "#bbc741",
+    "Crystal Cutters": "#9cbe2c",
+    "Maskers": "#96c741",
+    "Loopers": "#84d038",
+    "Backyard Briscoes": "#42eff5",
+    "Westend Skinners": "#f5ef42",
+    "Gimlets": "#661755",
+    "Oxbow Holdings": "#b07c1c",
+    "Musician's Guild": "#eaa5f0",
+    "Noctal Song": "#5bd038",
+    "Scattered League": "#4dc741",
+    "Glimmershade Syndicate": "#2cbe33",
+    "Dusty Gals": "#ab06d4",
+    "Red Pilgrims": "#f70a3d",
+    "Velarian Army": "#38d069",
+    "Guilds Mercantile": "#34b56f",
+    "Navy of the Republic": "#38d092",
+    "Purple Lotus Guild": "#9336ad",
+    "Guild of St Gregor": "#2cbeaa",
+    "Khalmara Guild": "#41c7c7",
+    "Noble College of Bankers": "#38bbd0",
+    "Fort Izle Prison": "#3492b5",
+    "Church of Alastor": "#3892d0",
+    "Broken Tower Guild": "#417ec7",
+    "Culcainian Consulate": "#2c5abe",
+    "Library of Velaria": "#4159c7",
+    "Star Sea Trading Company": "#383fd0",
+    "Ostral Song": "#4034b5",
+    "Zantish Embassy": "#5b38d0",
+    "Evenstorm Consulate": "#7241c7",
+    "Amarantan Embassy": "#752cbe",
+    "Sailors": "#9641c7",
+    "Ferrymen": "#54493d",
+    "Stonecutters": "#aa34b5",
+    "Polderfolk": "#d038c9",
+    "Underwriters": "#c741af",
+    "Vintners": "#be2c8f",
+    "Chandlers": "#c7418a",
+    "Shipwrights": "#d03876",
+    "Scriveners": "#b53457",
+    "Kirkmuir Mechanistic": "#d0384d",
+    "Republic of Velaria": "#c0392b",
+    "Garicco": "#a67c00",
+    "Barony of Evenstorm": "#5d6d7e",
+    "Amaranta": "#d81b60",
+    "Newlinn Protectorate": "#2e8b57",
+    "Gionotti League": "#f06292",
+    "Druids of Athela": "#6b8e23",
+    "Kingdom of Culcain": "#5d4037",
+    "Calefar Republic": "#1e6091",
+    "Duchy of Duskvale": "#e07a5f",
+    "Crown Canton": "#ffd54a",
+    "Shield Canton": "#9e9e9e",
+    "Palatinate Canton": "#cddc39",
+    "Ardil Canton": "#43a047",
+    "Port Cyrus": "#ef6c00",
+    "Barla Territories": "#a1887f",
+    "Penitence": "#eceff1"
+  },
+  "territories": [
+    {
+      "id": 1,
+      "faction": "Zantish Embassy",
+      "points": [
+        [
+          -42.375,
+          95.48562397780712
+        ],
+        [
+          -39.375,
+          87.299722669579
+        ],
+        [
+          -39.625,
+          80.23860169377917
+        ],
+        [
+          -39.375,
+          69.80313972069445
+        ],
+        [
+          -38.0625,
+          58.86777537764161
+        ],
+        [
+          -38.125,
+          48.30479943123625
+        ],
+        [
+          -42.75,
+          38.80665440184178
+        ],
+        [
+          -48.9375,
+          28.433680225003087
+        ],
+        [
+          -52.3125,
+          16.24855995702991
+        ],
+        [
+          -56.5,
+          7.625244075079674
+        ],
+        [
+          -60.1875,
+          7.375292890095608
+        ],
+        [
+          -74.0625,
+          5.250707817731055
+        ],
+        [
+          -79.9375,
+          4.750805447762925
+        ],
+        [
+          -86.9375,
+          5.125732225239023
+        ],
+        [
+          -92.0625,
+          5.438171206469104
+        ],
+        [
+          -94.1875,
+          13.24387371550015
+        ],
+        [
+          -94.0625,
+          17.493043860229257
+        ],
+        [
+          -99.625,
+          20.742409265022097
+        ],
+        [
+          -104.75,
+          19.93006791382389
+        ],
+        [
+          -109.3125,
+          23.304408911108766
+        ],
+        [
+          -116.6875,
+          21.92967739369641
+        ],
+        [
+          -119.75,
+          25.3665061872273
+        ],
+        [
+          -122.25,
+          41.238406433715426
+        ],
+        [
+          -122,
+          51.04899044433998
+        ],
+        [
+          -118.375,
+          61.48445241742468
+        ],
+        [
+          -113.8125,
+          72.23235337173946
+        ],
+        [
+          -109.5,
+          82.11755571006991
+        ],
+        [
+          -107.9375,
+          90.74087159202014
+        ],
+        [
+          -107.4375,
+          95.11501732924128
+        ],
+        [
+          -108.625,
+          100.2390166214146
+        ],
+        [
+          -105.375,
+          100.05155323267657
+        ],
+        [
+          -100.625,
+          95.36496851422535
+        ],
+        [
+          -89.375,
+          88.42882313091755
+        ],
+        [
+          -79.75,
+          85.74184789233885
+        ],
+        [
+          -75,
+          83.49228722748227
+        ],
+        [
+          -72.125,
+          83.11736045000617
+        ],
+        [
+          -64.125,
+          83.55477502372827
+        ],
+        [
+          -58.0625,
+          86.67916483602909
+        ],
+        [
+          -54.3125,
+          89.4286278708538
+        ],
+        [
+          -47.9375,
+          91.61570073946437
+        ]
+      ]
+    },
+    {
+      "id": 2,
+      "faction": "Calefar Republic",
+      "points": [
+        [
+          -41.625,
+          95.48126723763494
+        ],
+        [
+          -39.3125,
+          88.92004863180324
+        ],
+        [
+          -38.9375,
+          83.29614696966178
+        ],
+        [
+          -39.0625,
+          79.04697682493264
+        ],
+        [
+          -36.8125,
+          76.60995277133802
+        ],
+        [
+          -32.4375,
+          76.42248938259996
+        ],
+        [
+          -30.5,
+          76.04756260512386
+        ],
+        [
+          -26.5,
+          86.04561000448646
+        ],
+        [
+          -27.25,
+          97.04346214378535
+        ],
+        [
+          -26,
+          100.41780314107021
+        ],
+        [
+          -30.625,
+          100.48029093731623
+        ]
+      ]
+    },
+    {
+      "id": 3,
+      "faction": "Kingdom of Culcain",
+      "points": [
+        [
+          -9.9375,
+          100.41780314107021
+        ],
+        [
+          -8.5,
+          91.98195064785801
+        ],
+        [
+          -10.625,
+          87.54531711439085
+        ],
+        [
+          -9.5625,
+          80.60917173108305
+        ],
+        [
+          -7.0625,
+          77.67224530752028
+        ],
+        [
+          -7.5,
+          71.42346568291867
+        ],
+        [
+          -5.625,
+          66.86185655695948
+        ],
+        [
+          -6.25,
+          64.79975928084096
+        ],
+        [
+          -5.75,
+          62.55019861598436
+        ],
+        [
+          -4.0625,
+          53.05205358658989
+        ],
+        [
+          -2.0625,
+          49.74020038555105
+        ],
+        [
+          -0.6875,
+          47.990542090662586
+        ],
+        [
+          -0.1875,
+          0.24986575870617855
+        ],
+        [
+          -46.1875,
+          0.3123535549521961
+        ],
+        [
+          -39.625,
+          15.684351431472194
+        ],
+        [
+          -39.3125,
+          21.808155463581784
+        ],
+        [
+          -35.625,
+          47.74286080391951
+        ],
+        [
+          -37.8125,
+          51.617104171172514
+        ],
+        [
+          -37.6875,
+          58.67822514697235
+        ],
+        [
+          -38.375,
+          64.05217562412975
+        ],
+        [
+          -39.1875,
+          68.86373593507301
+        ],
+        [
+          -39.1875,
+          73.98773522724633
+        ],
+        [
+          -39.1875,
+          75.98734470711884
+        ],
+        [
+          -35.5625,
+          75.98734470711884
+        ],
+        [
+          -31.3125,
+          75.67490572588878
+        ],
+        [
+          -30.0625,
+          75.61241792964273
+        ],
+        [
+          -27.4375,
+          80.73641722181605
+        ],
+        [
+          -25.8125,
+          87.17266023515575
+        ],
+        [
+          -26.5625,
+          92.67158630480517
+        ],
+        [
+          -26.625,
+          97.29568322701039
+        ],
+        [
+          -25.6875,
+          100.42007303931118
+        ]
+      ]
+    }
+  ],
+  "favourites": []
+}
