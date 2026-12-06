@@ -69,17 +69,20 @@
     "Penitence": "#eceff1",
     "Erethmoor": "#103793",
     "Alastria": "#000e7a",
-    "Silbridge": "#c95d4a"
+    "Silbridge": "#c95d4a",
+    "Hundred Cities": "#821c35"
   },
   "meta": {
     "added": [
       "Erethmoor",
       "Alastria",
-      "Silbridge"
+      "Silbridge",
+      "Hundred Cities"
     ],
     "group": {
       "Erethmoor": "Realms and territories",
-      "Silbridge": "Realms and territories"
+      "Silbridge": "Realms and territories",
+      "Hundred Cities": "Realms and territories"
     },
     "logos": {},
     "renames": {},
