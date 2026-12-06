@@ -250,6 +250,10 @@
   }
   .faction-filter-actions button:hover { border-color: var(--brass); color: var(--brass); }
 
+  .fac-edit { background:none; border:1px solid var(--ink-line); color:var(--parchment-dim); border-radius:5px; width:22px; height:22px; padding:0; cursor:pointer; flex-shrink:0; font-size:12px; }
+  .fac-edit:hover { border-color:var(--brass); color:var(--brass); }
+  .faction-filter-actions { flex-wrap: wrap; }
+  .logo-prev { width:44px; height:44px; object-fit:contain; background:#e9dfc4; border-radius:6px; padding:3px; vertical-align:middle; margin-right:10px; }
   .faction-group-head {
     display: flex; align-items: center; justify-content: space-between;
     padding: 10px 8px 4px; font-size: 10.5px; font-weight: 700; letter-spacing: 0.1em;
@@ -958,6 +962,9 @@
     return (name || '').toLowerCase().replace(/['’]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
   }
   function logoSrc(faction) {
+    if (factionMeta.logos && factionMeta.logos[faction]) return factionMeta.logos[faction];
+    const old = Object.keys(factionMeta.renames).find(k => renameFaction(k) === faction && !NAME_RENAMES[k]);   // renamed in-page: logo file still has the old name
+    if (old && !(factionMeta.added || []).includes(faction)) faction = old;
     return LOGO_FOLDER + factionSlug(faction) + '.' + LOGO_EXT;
   }
   // Called by an <img>'s onerror: hide it and flag its parent so CSS can
@@ -1024,9 +1031,22 @@
     "The Dusty Gals": "Dusty Gals",
     "The Guilds Mercantile": "Guilds Mercantile",
   };
-  const renameFaction = (n) => (n && NAME_RENAMES[n]) || n;
+  // ---- Faction registry edits made in the page (add / rename / regroup / re-logo / remove). Shared by every map:
+  // saved in this browser as a draft, and published inside factions.json ("meta").
+  const META_KEY = "atlas.factionmeta.v1";
+  let factionMeta = { added: [], group: {}, logos: {}, renames: {}, removed: [] };
+  const normMeta = (m) => Object.assign({ added: [], group: {}, logos: {}, renames: {}, removed: [] }, m || {});
+  const renameFaction = (n) => { let i = 0; while (n && i++ < 12) { const r = factionMeta.renames[n] || NAME_RENAMES[n]; if (!r || r === n) break; n = r; } return n; };
   const renameKeys = (obj) => Object.keys(obj || {}).reduce((o, k) => { o[renameFaction(k)] = obj[k]; return o; }, {});
-  const sortedFactionNames = () => Object.keys(FACTIONS_DEFAULT).sort((a, b) => a.replace(/^the\s+/i, '').localeCompare(b.replace(/^the\s+/i, ''), undefined, { sensitivity: 'base' }));
+  const sortKeyName = (a) => a.replace(/^the\s+/i, '');
+  function allFactionNames(usedHere) {
+    const gone = new Set(factionMeta.removed.map(renameFaction));
+    const out = new Set([...Object.keys(FACTIONS_DEFAULT), ...factionMeta.added].map(renameFaction).filter(n => !gone.has(n)));
+    (usedHere || []).forEach(n => out.add(n));
+    return [...out];
+  }
+  const sortedFactionNames = () => allFactionNames().sort((a, b) => sortKeyName(a).localeCompare(sortKeyName(b), undefined, { sensitivity: 'base' }));
+  const sortedFactionNamesOld = () => Object.keys(FACTIONS_DEFAULT).sort((a, b) => a.replace(/^the\s+/i, '').localeCompare(b.replace(/^the\s+/i, ''), undefined, { sensitivity: 'base' }));
   let defaultFavs = FAVOURITES_FALLBACK.slice();
   // How the non-favourite factions are grouped in the Faction filter. Names must match FACTIONS_DEFAULT
   // exactly; anything not listed here (e.g. a faction you add later) lands in an "Other" group at the bottom.
@@ -1046,6 +1066,12 @@
       "Barony of Evenstorm", "Amaranta", "Newlinn Protectorate", "Gionotti League", "Garicco", "Crown Canton",
       "Shield Canton", "Palatinate Canton", "Ardil Canton", "Port Cyrus", "Barla Territories", "Penitence"]]
   ];
+  function groupTitles() { const t = FACTION_GROUPS.map(g => g[0]); Object.values(factionMeta.group).forEach(g => { if (t.indexOf(g) < 0) t.push(g); }); return t; }
+  function groupOf(name) {
+    if (factionMeta.group[name]) return factionMeta.group[name];
+    for (const [title, members] of FACTION_GROUPS) if (members.some(m => renameFaction(m) === name)) return title;
+    return null;
+  }
   let favAdd = new Set(), favRemove = new Set();
   let pins = [];
   let territories = [];
@@ -1077,8 +1103,9 @@
     } catch (e) {
       console.warn('Could not fetch pins.json (this is expected if opening the file directly rather than through a local/web server).');
     }
-    let sharedPub = null;
-    try { const r = await fetch('factions.json', { cache: 'no-store' }); if (r.ok) { const j = await r.json(); sharedPub = j.colors || j.factions || null; } } catch (e) { sharedPub = null; }
+    let sharedPub = null, pubMeta = null;
+    try { const r = await fetch('factions.json', { cache: 'no-store' }); if (r.ok) { const j = await r.json(); sharedPub = j.colors || j.factions || null; pubMeta = j.meta || null; } } catch (e) { sharedPub = null; }
+    { let lm = null; try { lm = JSON.parse(localStorage.getItem(META_KEY)); } catch (e) { lm = null; } factionMeta = normMeta(lm || pubMeta); }
     // If there's a newer unpublished draft sitting in this browser, prefer it.
     let usedDraft = false;
     if (draft && Array.isArray(draft.pins) && draft.pins.length >= published.pins.length) {
@@ -1094,7 +1121,7 @@
     {
       let sharedDraft = null;
       try { sharedDraft = JSON.parse(localStorage.getItem(SHARED_COLORS_KEY)); } catch (e) { sharedDraft = null; }
-      factionColors = Object.assign({}, FACTIONS_DEFAULT, renameKeys(sharedPub || published.factions),
+      factionColors = Object.assign({}, renameKeys(FACTIONS_DEFAULT), renameKeys(sharedPub || published.factions),
         renameKeys(sharedDraft || (usedDraft ? draft.factions : {})));
     }
     pins.forEach(p => { if (p.faction) p.faction = renameFaction(p.faction); });
@@ -1116,6 +1143,7 @@
     // Draft-only save; does NOT touch the published pins.json.
     localStorage.setItem(DRAFT_KEY, JSON.stringify({ pins, factions: factionColors, territories, favourites: defaultFavs }));
     localStorage.setItem(SHARED_COLORS_KEY, JSON.stringify(factionColors));
+    localStorage.setItem(META_KEY, JSON.stringify(factionMeta));
   }
 
   function factionVisible(faction) {
@@ -1676,7 +1704,7 @@
     const keepScroll = factionListEl.scrollTop;
     const usedHere = new Set([...pins.map(p => p.faction), ...territories.map(t => t.faction)].filter(Boolean));
     const unfactioned = pins.some(p => !p.faction) || territories.some(t => !t.faction);
-    const names = Object.keys(FACTIONS_DEFAULT).filter(n => editMode || usedHere.has(n));
+    const names = allFactionNames(usedHere).filter(n => editMode || usedHere.has(n));
     const rows = (editMode || unfactioned ? [{ key: '__none__', label: 'No faction', color: NO_FACTION_COLOR, editableColor: false }] : [])
       .concat(names.map(n => ({ key: n, label: n, color: factionColors[n], editableColor: true })));
 
@@ -1684,6 +1712,7 @@
       <div class="faction-filter-actions">
         <button id="showAllFactions">Show all</button>
         <button id="hideAllFactions">Hide all</button>
+        <button id="addFactionBtn" class="edit-only" style="flex-basis:100%;margin-top:6px">＋ Add faction</button>
       </div>`;
 
     if (!rows.length) factionListEl.insertAdjacentHTML('beforeend', '<div style="padding:12px;opacity:.7;font-size:13px">No factions on this map yet.</div>');
@@ -1725,6 +1754,12 @@
           // live colour via the native picker.
         };
       }
+      if (row.editableColor) {
+        const eb = document.createElement('button');
+        eb.className = 'fac-edit edit-only'; eb.title = 'Edit this faction (name, group, logo)'; eb.textContent = '✎';
+        eb.onclick = (e) => { e.preventDefault(); e.stopPropagation(); openFactionModal(row.key); };
+        wrap.appendChild(eb);
+      }
       const favBtn = wrap.querySelector('.fav-btn');
       if (favBtn) favBtn.onclick = (e) => { e.preventDefault(); e.stopPropagation(); toggleFavourite(row.key); };
       factionListEl.appendChild(wrap);
@@ -1761,25 +1796,141 @@
     }
     otherRows.filter(r => !r.editableColor).forEach(buildRow); // "No faction"
     const grouped = new Set();
-    FACTION_GROUPS.forEach(([title, members]) => {
-      const inGroup = members.map(m => otherRows.find(r => r.key === m)).filter(Boolean).sort(byName);
-      members.forEach(m => grouped.add(m));
+    groupTitles().forEach((title) => {
+      const inGroup = otherRows.filter(r => r.editableColor && groupOf(r.key) === title).sort(byName);
+      inGroup.forEach(r => grouped.add(r.key));
       if (inGroup.length) { heading(title, '', inGroup); inGroup.forEach(buildRow); }
     });
     const leftover = otherRows.filter(r => r.editableColor && !grouped.has(r.key)).sort(byName);
     if (leftover.length) { heading(FACTION_GROUPS.length ? 'Other' : 'Factions', '', leftover); leftover.forEach(buildRow); }
     factionListEl.scrollTop = keepScroll;
 
+    const addFb = document.getElementById('addFactionBtn'); if (addFb) addFb.onclick = () => openFactionModal(null);
     document.getElementById('showAllFactions').onclick = () => {
       hiddenFactions.clear();
       localStorage.setItem(FILTER_KEY, JSON.stringify([...hiddenFactions]));
       renderAll();
     };
     document.getElementById('hideAllFactions').onclick = () => {
-      hiddenFactions = new Set(['__none__', ...Object.keys(FACTIONS_DEFAULT)]);
+      hiddenFactions = new Set(['__none__', ...allFactionNames()]);
       localStorage.setItem(FILTER_KEY, JSON.stringify([...hiddenFactions]));
       renderAll();
     };
+  }
+
+
+/* ================================================================
+   FACTION EDITOR (add / edit a faction from the page)
+   ================================================================ */
+  function refreshFactionSelects() {
+    drawFactionSelect.innerHTML = sortedFactionNames().map(name => `<option value="${escapeHtml(name)}">${escapeHtml(name)}</option>`).join('');
+  }
+  const TRANSPARENT_PNG = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==';
+  // Shrinks an uploaded image to a small PNG so it can travel inside factions.json.
+  function fileToLogo(file) {
+    return new Promise((resolve, reject) => {
+      const fr = new FileReader();
+      fr.onload = () => {
+        const img = new Image();
+        img.onload = () => {
+          const S = 128, k = Math.min(1, S / Math.max(img.width, img.height)), w = Math.max(1, Math.round(img.width * k)), h = Math.max(1, Math.round(img.height * k));
+          const c = document.createElement('canvas'); c.width = w; c.height = h; c.getContext('2d').drawImage(img, 0, 0, w, h);
+          resolve(c.toDataURL('image/png'));
+        };
+        img.onerror = reject; img.src = fr.result;
+      };
+      fr.onerror = reject; fr.readAsDataURL(file);
+    });
+  }
+  function openFactionModal(name) {
+    const editing = !!name;
+    const backdrop = document.createElement('div');
+    backdrop.className = 'modal-backdrop';
+    const groups = groupTitles();
+    const curGroup = editing ? (groupOf(name) || '') : '';
+    backdrop.innerHTML = `
+      <div class="modal">
+        <h3>${editing ? 'Edit faction' : 'Add faction'}</h3>
+        <label>Name</label>
+        <input type="text" id="facName" placeholder="e.g. Silver Quill Society">
+        <label>Colour</label>
+        <input type="color" id="facColor" style="width:60px;height:32px;padding:0;border:1px solid var(--ink-line);background:none">
+        <label>Group in the filter list</label>
+        <select id="facGroup">
+          <option value="">Other (no group)</option>
+          ${groups.map(g => `<option value="${escapeHtml(g)}">${escapeHtml(g)}</option>`).join('')}
+          <option value="__new__">＋ New group…</option>
+        </select>
+        <label>Logo <span style="color:var(--parchment-dim);font-weight:400;">(optional - any image; it is shrunk to fit)</span></label>
+        <div><img id="facLogoPrev" class="logo-prev" alt="" style="display:none"><input type="file" id="facLogoFile" accept="image/*" style="max-width:230px"> <button type="button" id="facLogoClear" class="btn-cancel" style="padding:4px 8px;display:none">Remove</button></div>
+        <div id="facErr" style="color:#e08a80;font-size:12px;margin-top:10px;min-height:14px"></div>
+        <div class="modal-actions">
+          ${editing ? '<button class="btn-cancel" id="facDelete" style="margin-right:auto;color:#e08a80">Delete</button>' : ''}
+          <button class="btn-cancel" id="facCancel">Cancel</button>
+          <button class="btn-save" id="facSave">${editing ? 'Save Changes' : 'Add Faction'}</button>
+        </div>
+      </div>`;
+    document.body.appendChild(backdrop);
+    const $ = (id) => backdrop.querySelector(id);
+    $('#facName').value = name || '';
+    $('#facColor').value = (name && factionColors[name]) || '#c9a54b';
+    $('#facGroup').value = curGroup;
+    let logo = (editing && factionMeta.logos[name]) || null, logoCleared = false;
+    const showLogo = () => {
+      const src = logo || (editing && !logoCleared ? logoSrc(name) : null);
+      const pv = $('#facLogoPrev'); pv.style.display = src ? '' : 'none'; if (src) { pv.src = src; pv.onerror = () => { pv.style.display = 'none'; }; }
+      $('#facLogoClear').style.display = src ? '' : 'none';
+    };
+    showLogo();
+    $('#facLogoFile').onchange = async (e) => { const f = e.target.files[0]; if (!f) return; try { logo = await fileToLogo(f); logoCleared = false; showLogo(); } catch (err) { $('#facErr').textContent = 'Could not read that image.'; } };
+    $('#facLogoClear').onclick = () => { logo = null; logoCleared = true; $('#facLogoFile').value = ''; $('#facLogoPrev').style.display = 'none'; $('#facLogoClear').style.display = 'none'; };
+    $('#facGroup').onchange = (e) => {
+      if (e.target.value !== '__new__') return;
+      const g = (prompt('Name for the new group:') || '').trim();
+      if (!g) { e.target.value = curGroup; return; }
+      const o = document.createElement('option'); o.value = g; o.textContent = g; e.target.insertBefore(o, e.target.querySelector('option[value="__new__"]')); e.target.value = g;
+    };
+    $('#facCancel').onclick = () => backdrop.remove();
+    const usedCount = (n) => pins.filter(p => p.faction === n).length + territories.filter(t => t.faction === n).length;
+    if (editing) $('#facDelete').onclick = () => {
+      const n = usedCount(name);
+      if (n) { $('#facErr').textContent = 'It is used by ' + n + ' pin(s)/territory(ies) on this map. Re-tag or delete those first.'; return; }
+      if (!confirm('Delete the faction "' + name + '" from the list? (Pins on OTHER maps that use it keep their tag.)')) return;
+      factionMeta.added = factionMeta.added.filter(a => a !== name);
+      if (Object.keys(FACTIONS_DEFAULT).map(renameFaction).includes(name)) factionMeta.removed.push(name);
+      delete factionMeta.logos[name]; delete factionMeta.group[name];
+      hiddenFactions.delete(name); defaultFavs = defaultFavs.filter(f => f !== name);
+      save(); refreshFactionSelects(); renderAll(); backdrop.remove();
+    };
+    $('#facSave').onclick = () => {
+      const nn = $('#facName').value.trim().replace(/\s+/g, ' ');
+      const err = (m) => { $('#facErr').textContent = m; };
+      if (!nn) return err('Give the faction a name.');
+      const lc = (x) => x.toLowerCase();
+      if (allFactionNames().some(x => lc(x) === lc(nn) && x !== name)) return err('There is already a faction with that name.');
+      if (nn !== name && Object.keys(factionMeta.renames).some(k => lc(k) === lc(nn))) return err('That name was used for a faction before and is reserved - pick another.');
+      const color = $('#facColor').value, group = $('#facGroup').value;
+      if (!editing) {
+        factionMeta.added.push(nn);
+      } else if (nn !== name) {
+        // Rename everywhere: this map now, other maps when they load (renames travel in factions.json).
+        factionMeta.renames[name] = nn;
+        factionMeta.added = factionMeta.added.map(a => a === name ? nn : a);
+        factionColors[nn] = factionColors[name]; delete factionColors[name];
+        if (factionMeta.group[name]) { factionMeta.group[nn] = factionMeta.group[name]; delete factionMeta.group[name]; }
+        if (factionMeta.logos[name]) { factionMeta.logos[nn] = factionMeta.logos[name]; delete factionMeta.logos[name]; }
+        pins.forEach(p => { if (p.faction === name) p.faction = nn; });
+        territories.forEach(t => { if (t.faction === name) t.faction = nn; });
+        defaultFavs = defaultFavs.map(f => f === name ? nn : f);
+        if (hiddenFactions.has(name)) { hiddenFactions.delete(name); hiddenFactions.add(nn); }
+        localStorage.setItem(FILTER_KEY, JSON.stringify([...hiddenFactions]));
+      }
+      factionColors[nn] = color;
+      if (group) factionMeta.group[nn] = group; else delete factionMeta.group[nn];
+      if (logo) factionMeta.logos[nn] = logo; else if (logoCleared) factionMeta.logos[nn] = TRANSPARENT_PNG;
+      save(); refreshFactionSelects(); renderAll(); backdrop.remove();
+    };
+    setTimeout(() => $('#facName').focus(), 30);
   }
 
 /* ================================================================
@@ -1864,7 +2015,7 @@
     a.click();
     // Faction colours are shared by every map, so they travel in their own file.
     setTimeout(() => {
-      const b2 = new Blob([JSON.stringify({ colors: factionColors }, null, 2)], { type: 'application/json' });
+      const b2 = new Blob([JSON.stringify({ colors: factionColors, meta: factionMeta }, null, 2)], { type: 'application/json' });
       const a2 = document.createElement('a');
       a2.href = URL.createObjectURL(b2);
       a2.download = 'factions.json';
@@ -1886,7 +2037,7 @@
         territories = data.territories;
         pins.forEach(p => { if (p.faction) p.faction = renameFaction(p.faction); });
         territories.forEach(t => { if (t.faction) t.faction = renameFaction(t.faction); });
-        factionColors = Object.assign({}, FACTIONS_DEFAULT, renameKeys(data.factions));
+        factionColors = Object.assign({}, renameKeys(FACTIONS_DEFAULT), renameKeys(data.factions));
         nextId = pins.reduce((m,p) => Math.max(m, p.id||0), 0) + 1;
         nextTerritoryId = territories.reduce((m,t) => Math.max(m, t.id||0), 0) + 1;
         save();
