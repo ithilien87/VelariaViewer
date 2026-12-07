@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
 <title>Velaria</title>
 
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" />
@@ -376,9 +376,10 @@
   .sidebar-footer {
     padding: 10px 12px;
     border-top: 1px solid var(--ink-line);
-    display: flex;
+    display: flex; flex-wrap: wrap;
     gap: 8px;
   }
+  #pinsDefBtn, #fpBtn { flex: 1 1 100% !important; }
   .sidebar-footer button {
     flex: 1;
     background: var(--ink);
@@ -587,6 +588,16 @@
   }
   .draw-controls button:hover { border-color: var(--brass); color: var(--brass); }
   .draw-controls .btn-finish { background: var(--brass); color: var(--ink); border-color: var(--brass); }
+
+  html, body { overflow-x: hidden; max-width: 100vw; }
+  @media (max-width: 700px) {
+    .topbar { flex-wrap: wrap; gap: 8px; top: 10px; left: 10px; right: 10px; }
+    .topbar .brand { font-size: 15px; }
+    .topbar .search-wrap { order: 10; flex: 1 1 100%; max-width: none; width: auto; }
+    .maps-wrap { position: static; }
+    .maps-menu { left: 10px; right: 10px; top: 56px; min-width: 0; max-width: none; position: fixed; }
+    .map-link { padding: 7px 10px; font-size: 12px; }
+  }
 </style>
 </head>
 <body>
@@ -642,6 +653,8 @@
   <div class="sidebar-footer edit-only">
     <button id="publishBtn">Publish pins</button>
     <button id="importBtn">Load file</button>
+    <button id="fpBtn" title="Mark where another map sits on this one, so its Region/World button lands on the same spot">Place a map outline</button>
+    <button id="pinsDefBtn" title="Whether pins show automatically when this map opens"></button>
     <input id="importFile" type="file" accept="application/json" style="display:none;">
   </div>
 </div>
@@ -1048,6 +1061,8 @@
   const sortedFactionNames = () => allFactionNames().sort((a, b) => sortKeyName(a).localeCompare(sortKeyName(b), undefined, { sensitivity: 'base' }));
   const sortedFactionNamesOld = () => Object.keys(FACTIONS_DEFAULT).sort((a, b) => a.replace(/^the\s+/i, '').localeCompare(b.replace(/^the\s+/i, ''), undefined, { sensitivity: 'base' }));
   let defaultFavs = FAVOURITES_FALLBACK.slice();
+  let defaultPins = (MAP_ID !== 'velaria');
+  let footprints = {};   // child map id -> {n,s,e,w} : where that map sits on THIS map
   // How the non-favourite factions are grouped in the Faction filter. Names must match FACTIONS_DEFAULT
   // exactly; anything not listed here (e.g. a faction you add later) lands in an "Other" group at the bottom.
   const FACTION_GROUPS = [
@@ -1100,6 +1115,8 @@
       published = Array.isArray(data)
         ? { pins: data, factions: {}, territories: [] }
         : { pins: data.pins || [], factions: data.factions || {}, territories: data.territories || [], favourites: Array.isArray(data.favourites) ? data.favourites : null };
+      if (!Array.isArray(data) && typeof data.defaultPins === 'boolean') published.defaultPins = data.defaultPins;
+      if (!Array.isArray(data) && data.footprints && typeof data.footprints === 'object') published.footprints = data.footprints;
     } catch (e) {
       console.warn('Could not fetch pins.json (this is expected if opening the file directly rather than through a local/web server).');
     }
@@ -1108,6 +1125,9 @@
     { let lm = null; try { lm = JSON.parse(localStorage.getItem(META_KEY)); } catch (e) { lm = null; } factionMeta = normMeta(lm || pubMeta); }
     // If there's a newer unpublished draft sitting in this browser, prefer it.
     let usedDraft = false;
+    defaultPins = (typeof published.defaultPins === 'boolean') ? published.defaultPins : (MAP_ID !== 'velaria');
+    if (draft && typeof draft.defaultPins === 'boolean') defaultPins = draft.defaultPins;
+    footprints = Object.assign({}, published.footprints || {}, (draft && draft.footprints) || {});
     if (draft && Array.isArray(draft.pins) && draft.pins.length >= published.pins.length) {
       pins = draft.pins;
       territories = draft.territories || published.territories;
@@ -1127,6 +1147,8 @@
     pins.forEach(p => { if (p.faction) p.faction = renameFaction(p.faction); });
     territories.forEach(t => { if (t.faction) t.faction = renameFaction(t.faction); });
     defaultFavs = [...new Set(defaultFavs.map(renameFaction))];
+    layersVisible.pins = defaultPins;
+    try { syncLayerControls(); syncPinsDefaultBtn(); } catch (e) {}
     nextId = pins.reduce((m,p) => Math.max(m, p.id||0), 0) + 1;
     nextTerritoryId = territories.reduce((m,t) => Math.max(m, t.id||0), 0) + 1;
 
@@ -1141,7 +1163,7 @@
 
   function save() {
     // Draft-only save; does NOT touch the published pins.json.
-    localStorage.setItem(DRAFT_KEY, JSON.stringify({ pins, factions: factionColors, territories, favourites: defaultFavs }));
+    localStorage.setItem(DRAFT_KEY, JSON.stringify({ pins, factions: factionColors, territories, favourites: defaultFavs, defaultPins, footprints }));
     localStorage.setItem(SHARED_COLORS_KEY, JSON.stringify(factionColors));
     localStorage.setItem(META_KEY, JSON.stringify(factionMeta));
   }
@@ -1356,6 +1378,7 @@
       addToggle.classList.remove('active');
       hint.classList.remove('show');
       cancelDrawing();
+      renderFootprints();
       map.getContainer().style.cursor = '';
       document.querySelector('.tab-btn[data-tab="factions"]').click();
       renderFactionPanel();
@@ -1370,6 +1393,7 @@
       lockBtn.classList.add('unlocked');
       lockBtn.title = 'Lock editing';
       renderAll(); // re-render so delete buttons / popups reflect edit mode
+      renderFootprints();
     } else {
       alert('Incorrect passphrase.');
     }
@@ -1989,6 +2013,78 @@
   })();
 
 /* ================================================================
+   7b. MAP OUTLINES ("where does this map sit on its parent?")
+   ================================================================ */
+  const fpLayer = L.layerGroup().addTo(map);
+  function fpAspect(id) { const c = MAPS[id]; return c.height / c.width; }
+  function renderFootprints() {
+    fpLayer.clearLayers();
+    if (!editMode) return;
+    Object.keys(footprints).forEach(id => {
+      if (!MAPS[id]) return;
+      const f = footprints[id];
+      const rect = L.rectangle([[f.s, f.w], [f.n, f.e]], { color: '#d4a93c', weight: 2, dashArray: '6 4', fillOpacity: 0.08, interactive: false }).addTo(fpLayer);
+      const ctr = L.latLng((f.n + f.s) / 2, (f.w + f.e) / 2);
+      const mk = (ll, html, title) => L.marker(ll, { draggable: true, icon: L.divIcon({ className: '', html: html, iconSize: [26, 26], iconAnchor: [13, 13] }), title: title, zIndexOffset: 2000 }).addTo(fpLayer);
+      const hs = 'width:26px;height:26px;border-radius:50%;background:#d4a93c;color:#14171f;font:700 13px Inter,sans-serif;display:flex;align-items:center;justify-content:center;border:2px solid #14171f;';
+      const mv = mk(ctr, '<div style="' + hs + '">✥</div>', 'Drag to move ' + MAPS[id].title);
+      const rs = mk([f.s, f.e], '<div style="' + hs + 'border-radius:6px">⤡</div>', 'Drag to resize');
+      mv.bindTooltip(MAPS[id].title, { permanent: true, direction: 'top', offset: [0, -12] });
+      mv.on('drag', () => { const c = mv.getLatLng(), w = f.e - f.w, h = f.n - f.s;
+        f.w = c.lng - w / 2; f.e = c.lng + w / 2; f.s = c.lat - h / 2; f.n = c.lat + h / 2;
+        rect.setBounds([[f.s, f.w], [f.n, f.e]]); rs.setLatLng([f.s, f.e]); });
+      rs.on('drag', () => { const c = rs.getLatLng(); const w = Math.max(0.01, c.lng - f.w); f.e = f.w + w; f.s = f.n - w * fpAspect(id);
+        rect.setBounds([[f.s, f.w], [f.n, f.e]]); mv.setLatLng([(f.n + f.s) / 2, (f.w + f.e) / 2]); });
+      const done = () => { save(); renderFootprints(); };
+      mv.on('dragend', done); rs.on('dragend', done);
+      mv.on('contextmenu', () => { if (confirm('Remove the outline for ' + MAPS[id].title + '?')) { delete footprints[id]; done(); } });
+      mv.on('dblclick', () => { if (confirm('Remove the outline for ' + MAPS[id].title + '?')) { delete footprints[id]; done(); } });
+    });
+  }
+  document.getElementById('fpBtn').onclick = () => {
+    const ids = Object.keys(MAPS).filter(k => k !== MAP_ID);
+    const pick = prompt('Which map sits on this one? Type its number:\n\n' + ids.map((k, i) => (i + 1) + '. ' + MAPS[k].title + (footprints[k] ? '  (already placed)' : '')).join('\n'));
+    const id = ids[parseInt(pick, 10) - 1];
+    if (!id) return;
+    const c = map.getCenter(), z = map.getZoom();
+    const w = (map.getBounds().getEast() - map.getBounds().getWest()) * 0.3;
+    footprints[id] = { w: c.lng - w / 2, e: c.lng + w / 2, n: c.lat + w * fpAspect(id) / 2, s: c.lat - w * fpAspect(id) / 2 };
+    save(); renderFootprints();
+    alert('Outline placed. Drag ✥ to move it and ⤡ to resize it so it covers the area of ' + MAPS[id].title + ' on this map, then press "Publish".\n(Double-click or right-click ✥ to remove.)');
+  };
+
+  // Where should the Region/World button land? Looks up this map's outline on the target map
+  // (unpublished edits in this browser count too) and converts the current view.
+  async function mapUpUrl(targetId) {
+    const plain = '?map=' + targetId;
+    try {
+      const T = MAPS[targetId]; let fps = null;
+      try { const d = JSON.parse(localStorage.getItem(T.storage + '.draft.v1')); if (d && d.footprints) fps = d.footprints; } catch (e) {}
+      if (!fps || !fps[MAP_ID]) { const res = await fetch(T.pins, { cache: 'no-store' }); const j = res.ok ? await res.json() : {}; fps = Object.assign({}, j.footprints || {}, fps || {}); }
+      const f = fps[MAP_ID]; if (!f) return plain;
+      const c = map.getCenter();
+      const fx = (c.lng - bounds.getWest()) / (bounds.getEast() - bounds.getWest());
+      const fy = (bounds.getNorth() - c.lat) / (bounds.getNorth() - bounds.getSouth());
+      const lat = f.n - fy * (f.n - f.s), lng = f.w + fx * (f.e - f.w);
+      const ratio = (f.e - f.w) / (bounds.getEast() - bounds.getWest());
+      const z = Math.max(0, map.getZoom() - Math.log2(ratio));
+      return plain + '&view=' + lat.toFixed(3) + ',' + lng.toFixed(3) + ',' + z.toFixed(2);
+    } catch (e) { return plain; }
+  }
+  document.getElementById('upBtn').addEventListener('click', async (e) => {
+    const m = e.currentTarget.getAttribute('href') || '';
+    const mm = m.match(/^\?map=([\w-]+)$/); if (!mm) return;
+    e.preventDefault();
+    location.href = await mapUpUrl(mm[1]);
+  });
+  document.getElementById('upMenu').addEventListener('click', async (e) => {
+    const a = e.target.closest('a'); if (!a) return;
+    const mm = (a.getAttribute('href') || '').match(/^\?map=([\w-]+)$/); if (!mm) return;
+    e.preventDefault();
+    location.href = await mapUpUrl(mm[1]);
+  });
+
+/* ================================================================
    8. SIDEBAR COLLAPSE, PUBLISH / LOAD
    ================================================================ */
   const sidebar = document.getElementById('sidebar');
@@ -2000,7 +2096,7 @@
     document.querySelector('#sidebarToggle .st-arrow').textContent = sidebar.classList.contains('collapsed') ? '‹' : '›';
   }
   // On phones the panel would cover most of the map, so start with it tucked away.
-  if (window.innerWidth < 700) { sidebar.classList.add('collapsed'); syncSidebarArrow(); }
+  if (Math.min(window.screen.width||9999, window.innerWidth) < 700) { sidebar.classList.add('collapsed'); syncSidebarArrow(); }
 
   // Downloads the current pins, faction colours, and territory shapes
   // as pins.json. Replace the file of the same name on your host
@@ -2008,7 +2104,7 @@
   // else who opens the map.
   document.getElementById('publishBtn').textContent = 'Publish ' + MAPCFG.pins + ' + factions.json';
   document.getElementById('publishBtn').onclick = () => {
-    const blob = new Blob([JSON.stringify({ pins, factions: factionColors, territories, favourites: defaultFavs }, null, 2)], { type: 'application/json' });
+    const blob = new Blob([JSON.stringify({ pins, factions: factionColors, territories, favourites: defaultFavs, defaultPins, footprints }, null, 2)], { type: 'application/json' });
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
     a.download = MAPCFG.pins;
@@ -2032,6 +2128,8 @@
         const data = Array.isArray(imported)
           ? { pins: imported, factions: {}, territories: [] }
           : { pins: imported.pins || [], factions: imported.factions || {}, territories: imported.territories || [] };
+        if (typeof imported.defaultPins === 'boolean') defaultPins = imported.defaultPins;
+        if (imported.footprints && typeof imported.footprints === 'object') footprints = imported.footprints;
         defaultFavs = Array.isArray(imported.favourites) ? [...new Set(imported.favourites.map(renameFaction))] : defaultFavs;
         pins = data.pins;
         territories = data.territories;
@@ -2041,7 +2139,7 @@
         nextId = pins.reduce((m,p) => Math.max(m, p.id||0), 0) + 1;
         nextTerritoryId = territories.reduce((m,t) => Math.max(m, t.id||0), 0) + 1;
         save();
-        renderAll();
+        renderAll(); renderFootprints();
       } catch(err) { alert('Could not read that file — is it a pins.json from this map?'); }
     };
     reader.readAsText(file);
@@ -2062,6 +2160,10 @@
       if (row.dataset.layer === 'watermarks') row.classList.toggle('disabled', !layersVisible.territories);
     });
   }
+  function syncPinsDefaultBtn() {
+    const b = document.getElementById('pinsDefBtn'); if (b) b.textContent = 'Pins on at start: ' + (defaultPins ? 'Yes' : 'No');
+  }
+  document.getElementById('pinsDefBtn').onclick = () => { defaultPins = !defaultPins; syncPinsDefaultBtn(); layersVisible.pins = defaultPins; syncLayerControls(); renderAll(); save(); };
   function setLayer(name, on) {
     layersVisible[name] = on;
     syncLayerControls();
