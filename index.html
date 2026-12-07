@@ -757,7 +757,7 @@
       pins: "aldstrom-pins.json", storage: "aldstrommap", favourites: [],
     },
     "alastria": {
-      title: "Alastria", kind: "City", parents: ["calefar"],
+      title: "Alastria", kind: "City", parents: ["storm-coast"],
       tiles: "maps/alastria/{z}/{x}/{y}.jpg", width: 4104, height: 2853, maxNativeZoom: 5,
       pins: "alastria-pins.json", storage: "alastriamap", favourites: [],
     },
@@ -970,6 +970,8 @@
 
   map.setMaxBounds(bounds.pad(0.5));
   map.fitBounds(bounds);
+  // On a phone held upright a wide map fits only as a thin strip, so open one step closer, centred.
+  if (map.getSize().x < 700 && map.getSize().y > map.getSize().x) map.setView(bounds.getCenter(), map.getBoundsZoom(bounds) + 1, { animate: false });
   { const v = (_qs.get('view') || '').split(',').map(Number);
     if (v.length === 3 && v.every(isFinite)) map.setView([v[0], v[1]], v[2], { animate: false }); }
 
