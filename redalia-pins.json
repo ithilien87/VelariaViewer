@@ -95,8 +95,27 @@
     "Ardil Canton": "#43a047",
     "Port Cyrus": "#ef6c00",
     "Barla Territories": "#a1887f",
-    "Penitence": "#eceff1"
+    "Penitence": "#eceff1",
+    "Erethmoor": "#103793",
+    "Alastria": "#000e7a",
+    "Silbridge": "#c95d4a",
+    "Hundred Cities": "#821c35"
   },
   "territories": [],
-  "favourites": []
+  "favourites": [],
+  "defaultPins": true,
+  "footprints": {
+    "guldenport": {
+      "w": 128.0548996927165,
+      "e": 131.41193431790805,
+      "n": -27.760272397693576,
+      "s": -30.114727602306424
+    },
+    "velaria": {
+      "w": 14.309926323633638,
+      "e": 15.78339654497693,
+      "n": -39.03025177559721,
+      "s": -40.06349822440279
+    }
+  }
 }
