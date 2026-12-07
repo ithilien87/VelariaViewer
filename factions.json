@@ -57,7 +57,7 @@
     "Newlinn Protectorate": "#2e8b57",
     "Gionotti League": "#f06292",
     "Druids of Athela": "#6b8e23",
-    "Kingdom of Culcain": "#5d4037",
+    "Kingdom of Culcain": "#6d0303",
     "Calefar Republic": "#1e6091",
     "Duchy of Duskvale": "#e07a5f",
     "Crown Canton": "#ffd54a",
@@ -84,7 +84,10 @@
     "Vashzan Cult": "#000000",
     "Selthian Cult": "#d2bcbf",
     "Zelethani Ruins": "#8f8d8a",
-    "Map Marker": "#8f8f8f"
+    "Map Marker": "#8f8f8f",
+    "Greywatch": "#454545",
+    "Colenna": "#5e3636",
+    "Ardbreck": "#d27a28"
   },
   "meta": {
     "added": [
@@ -105,7 +108,10 @@
       "Crellan Cult",
       "Selthian Cult",
       "Zelethani Ruins",
-      "Map Marker"
+      "Map Marker",
+      "Greywatch",
+      "Colenna",
+      "Ardbreck"
     ],
     "group": {
       "Erethmoor": "Realms and territories",
@@ -126,7 +132,9 @@
       "Church of Alastor": "Religions",
       "Selthian Cult": "Religions",
       "Zelethani Ruins": "Ruins",
-      "Map Marker": "Geographical"
+      "Map Marker": "Geographical",
+      "Greywatch": "Realms and territories",
+      "Kingdom of Culcain": "Realms and territories"
     },
     "logos": {},
     "renames": {
