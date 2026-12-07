@@ -2068,14 +2068,9 @@
       try { const d = JSON.parse(localStorage.getItem(T.storage + '.draft.v1')); if (d && d.footprints) fps = d.footprints; } catch (e) {}
       if (!fps || !fps[MAP_ID]) { const res = await fetch(T.pins, { cache: 'no-store' }); const j = res.ok ? await res.json() : {}; fps = Object.assign({}, j.footprints || {}, fps || {}); }
       const f = fps[MAP_ID]; if (!f) return plain;
-      const c = map.getCenter();
-      const fx = (c.lng - bounds.getWest()) / (bounds.getEast() - bounds.getWest());
-      const fy = (bounds.getNorth() - c.lat) / (bounds.getNorth() - bounds.getSouth());
-      const lat = f.n - fy * (f.n - f.s), lng = f.w + fx * (f.e - f.w);
-      const ratio = (f.e - f.w) / (bounds.getEast() - bounds.getWest());
-      // Matching scale can be far too close; cap it so the whole outline fits with room around it (about 3x its size).
+      // Fixed view: centred on the outline, zoomed so the outline fills about a third of the screen.
       const sz = map.getSize(), zFit = Math.log2(Math.min(sz.x / ((f.e - f.w) * 3), sz.y / ((f.n - f.s) * 3)));
-      const z = Math.max(0, Math.min(map.getZoom() - Math.log2(ratio), zFit));
+      const lat = (f.n + f.s) / 2, lng = (f.w + f.e) / 2, z = Math.max(0, zFit);
       return plain + '&view=' + lat.toFixed(3) + ',' + lng.toFixed(3) + ',' + z.toFixed(2);
     } catch (e) { return plain; }
   }
