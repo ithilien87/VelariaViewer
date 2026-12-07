@@ -239,7 +239,11 @@
     "Ardil Canton": "#43a047",
     "Port Cyrus": "#ef6c00",
     "Barla Territories": "#a1887f",
-    "Penitence": "#eceff1"
+    "Penitence": "#eceff1",
+    "Erethmoor": "#103793",
+    "Alastria": "#000e7a",
+    "Silbridge": "#c95d4a",
+    "Hundred Cities": "#821c35"
   },
   "territories": [
     {
@@ -589,5 +593,26 @@
       ]
     }
   ],
-  "favourites": []
+  "favourites": [],
+  "defaultPins": true,
+  "footprints": {
+    "zantine": {
+      "w": 83.84931643246813,
+      "e": 88.40136697775495,
+      "n": -52.519769023157785,
+      "s": -58.980230976842215
+    },
+    "oreth-sar": {
+      "w": 31.975614973851975,
+      "e": 35.30530552479047,
+      "n": -49.78505986457389,
+      "s": -54.33994013542611
+    },
+    "aldstrom": {
+      "w": 79.20801870052978,
+      "e": 89.54137111177104,
+      "n": -11.202833898415882,
+      "s": -25.609666101584118
+    }
+  }
 }
