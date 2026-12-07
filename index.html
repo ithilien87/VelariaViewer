@@ -721,7 +721,7 @@
      ---------------------------------------------------------------- */
   const MAPS = {
     "storm-coast": {
-      title: "The Storm Coast", kind: "Region", parents: ["orthis"],
+      title: "The Storm Coast", kind: "Region", parents: ["athela"],
       tiles: "region-tiles/{z}/{x}/{y}.jpg", width: 2961, height: 7291, maxNativeZoom: 5,
       pins: "region-pins.json", storage: "regionmap", favourites: [],
     },
@@ -730,6 +730,11 @@
       tiles: "tiles/{z}/{x}/{y}.png", width: 14108, height: 9893, maxNativeZoom: 6,
       pins: "pins.json", storage: "citymap",
       favourites: ["Poldergeists", "Underlane Bank", "Loopers", "Velarian Army", "Oxbow Holdings", "Dusty Gals", "Musician's Guild", "Blackwater Sirens"],
+    },
+    "athela": {
+      title: "Athela", kind: "Region", parents: ["orthis"],
+      tiles: "maps/athela/{z}/{x}/{y}.jpg", width: 6093, height: 7618, maxNativeZoom: 5,
+      pins: "athela-pins.json", storage: "athelamap", favourites: [],
     },
     "orthis": {
       title: "Orthis", kind: "World", parents: [],
@@ -742,7 +747,7 @@
       pins: "redalia-pins.json", storage: "redaliamap", favourites: [],
     },
     "calefar": {
-      title: "Calefar and the Tellurites", kind: "Region", parents: ["orthis"],
+      title: "Calefar and the Tellurites", kind: "Region", parents: ["athela"],
       tiles: "maps/calefar/{z}/{x}/{y}.jpg", width: 3214, height: 4499, maxNativeZoom: 5,
       pins: "calefar-pins.json", storage: "calefarmap", favourites: [],
     },
@@ -1996,7 +2001,7 @@
   (function () {
     const m = MAPCFG, ps = (m.up ? [m.up] : (m.parents || [])).filter(x => MAPS[x]);   // "up" overrides which map the Region/World button opens
     if (!ps.length) return;
-    const isRegion = m.kind === 'Region';
+    const isRegion = ps.every(x => MAPS[x].kind === 'World');   // true when the target is the world map
     const label = isRegion ? 'World map' : 'Region map';
     const wrap = document.getElementById('upWrap'), a = document.getElementById('upBtn'), menu = document.getElementById('upMenu');
     const globe = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" style="vertical-align:-3px;margin-right:6px"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M2.5 12h19M4.2 7h15.6M4.2 17h15.6"/></svg>';
