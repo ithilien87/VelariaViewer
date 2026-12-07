@@ -2073,7 +2073,9 @@
       const fy = (bounds.getNorth() - c.lat) / (bounds.getNorth() - bounds.getSouth());
       const lat = f.n - fy * (f.n - f.s), lng = f.w + fx * (f.e - f.w);
       const ratio = (f.e - f.w) / (bounds.getEast() - bounds.getWest());
-      const z = Math.max(0, map.getZoom() - Math.log2(ratio));
+      // Matching scale can be far too close; cap it so the whole outline fits with room around it (about 3x its size).
+      const sz = map.getSize(), zFit = Math.log2(Math.min(sz.x / ((f.e - f.w) * 3), sz.y / ((f.n - f.s) * 3)));
+      const z = Math.max(0, Math.min(map.getZoom() - Math.log2(ratio), zFit));
       return plain + '&view=' + lat.toFixed(3) + ',' + lng.toFixed(3) + ',' + z.toFixed(2);
     } catch (e) { return plain; }
   }
