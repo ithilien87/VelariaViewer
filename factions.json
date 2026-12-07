@@ -114,7 +114,11 @@
     "Drin": "#573e00",
     "Forstal": "#dcbd6f",
     "Isfatari City States": "#031c0a",
-    "Arquetash": "#62a300"
+    "Arquetash": "#62a300",
+    "Western Trading Company": "#7c0e19",
+    "The Arcaneum": "#14b37e",
+    "Bank of Culcain": "#82692b",
+    "Bluestone Company": "#354d5f"
   },
   "meta": {
     "added": [
@@ -165,7 +169,11 @@
       "Drin",
       "Forstal",
       "Isfatari City States",
-      "Arquetash"
+      "Arquetash",
+      "Western Trading Company",
+      "The Arcaneum",
+      "Bank of Culcain",
+      "Bluestone Company"
     ],
     "group": {
       "Erethmoor": "Realms and territories",
@@ -217,7 +225,10 @@
       "Forstal": "Jal'rish States",
       "Isfatari City States": "Kesh-Torel States",
       "Arquetash": "Jal'rish States",
-      "Pen": "Anti-Kesh States"
+      "Pen": "Anti-Kesh States",
+      "Western Trading Company": "Industries and companies",
+      "The Arcaneum": "Fringe Factions",
+      "Bank of Culcain": "Industries and companies"
     },
     "logos": {},
     "renames": {
