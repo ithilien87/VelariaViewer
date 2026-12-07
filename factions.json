@@ -77,7 +77,14 @@
     "Ultima Sar": "#006614",
     "Khal'maraz": "#265fba",
     "The Commonweal": "#d08cd9",
-    "Chalic League": "#239f76"
+    "Chalic League": "#239f76",
+    "Kingdom of Zant": "#6909c8",
+    "Illumined Council": "#c1575d",
+    "Crellan Cult": "#2c035e",
+    "Vashzan Cult": "#000000",
+    "Selthian Cult": "#d2bcbf",
+    "Zelethani Ruins": "#8f8d8a",
+    "Map Marker": "#8f8f8f"
   },
   "meta": {
     "added": [
@@ -91,7 +98,14 @@
       "Ultima Sar",
       "Khal'maraz",
       "The Commonweal",
-      "Chalic League"
+      "Chalic League",
+      "Kingdom of Zant",
+      "Illumined Council",
+      "Vashzan Cult",
+      "Crellan Cult",
+      "Selthian Cult",
+      "Zelethani Ruins",
+      "Map Marker"
     ],
     "group": {
       "Erethmoor": "Realms and territories",
@@ -104,10 +118,20 @@
       "Mournal": "Redalian states",
       "Ultima Sar": "Redalian states",
       "Zentan": "Redalian states",
-      "Chalic League": "Redalian states"
+      "Chalic League": "Redalian states",
+      "Kingdom of Zant": "Realms and territories",
+      "Illumined Council": "Realms and territories",
+      "Crellan Cult": "Religions",
+      "Vashzan Cult": "Religions",
+      "Church of Alastor": "Religions",
+      "Selthian Cult": "Religions",
+      "Zelethani Ruins": "Ruins",
+      "Map Marker": "Geographical"
     },
     "logos": {},
-    "renames": {},
+    "renames": {
+      "Cult of Vashz": "Vashzan Cult"
+    },
     "removed": []
   }
 }
