@@ -85,7 +85,7 @@
       "id": 10,
       "name": "Luta ---->",
       "notes": "Protectorate of Velaria, famed for its diamond mines. Lies far to the east in the Star Sea.",
-      "faction": "Republic of Velaria",
+      "faction": "Navy of the Republic",
       "link": "?map=redalia",
       "lat": -189.6875,
       "lng": 91.47839935544874
@@ -395,6 +395,501 @@
       "link": null,
       "lat": -1.6875,
       "lng": 3.7513180054302424
+    },
+    {
+      "id": 50,
+      "name": "Castell Belluno",
+      "notes": "",
+      "faction": "Guild of St Gregor",
+      "link": null,
+      "lat": -191.84375,
+      "lng": 64.42934789233885
+    },
+    {
+      "id": 51,
+      "name": "Consul's Lodge",
+      "notes": "",
+      "faction": "Republic of Velaria",
+      "link": null,
+      "lat": -211.5625,
+      "lng": 63.68132490048421
+    },
+    {
+      "id": 52,
+      "name": "Fillian's Point",
+      "notes": "",
+      "faction": "Republic of Velaria",
+      "link": null,
+      "lat": -211.3125,
+      "lng": 70.18005571006991
+    },
+    {
+      "id": 53,
+      "name": "Lockmuir",
+      "notes": "",
+      "faction": "Republic of Velaria",
+      "link": null,
+      "lat": -201.78125,
+      "lng": 52.49600937244731
+    },
+    {
+      "id": 54,
+      "name": "Catarinaville",
+      "notes": "",
+      "faction": "Republic of Velaria",
+      "link": null,
+      "lat": -197.28125,
+      "lng": 42.99786434305284
+    },
+    {
+      "id": 55,
+      "name": "Queen's House",
+      "notes": "",
+      "faction": "Republic of Velaria",
+      "link": null,
+      "lat": -194.46875,
+      "lng": 56.245277147208284
+    },
+    {
+      "id": 56,
+      "name": "Varuston",
+      "notes": "",
+      "faction": "Republic of Velaria",
+      "link": null,
+      "lat": -189.5,
+      "lng": 50.21323390319934
+    },
+    {
+      "id": 57,
+      "name": "Quillton",
+      "notes": "",
+      "faction": "Republic of Velaria",
+      "link": null,
+      "lat": -188.25,
+      "lng": 40.27767430008276
+    },
+    {
+      "id": 58,
+      "name": "Blissing",
+      "notes": "",
+      "faction": "Republic of Velaria",
+      "link": null,
+      "lat": -186.34375,
+      "lng": 36.24721144221471
+    },
+    {
+      "id": 59,
+      "name": "Caledrano",
+      "notes": "",
+      "faction": "Republic of Velaria",
+      "link": null,
+      "lat": -185.59375,
+      "lng": 46.93262460028349
+    },
+    {
+      "id": 60,
+      "name": "Glenmarco",
+      "notes": "",
+      "faction": "Republic of Velaria",
+      "link": null,
+      "lat": -183.78125,
+      "lng": 40.027723115098695
+    },
+    {
+      "id": 61,
+      "name": "Portocilla",
+      "notes": "",
+      "faction": "Star Sea Trading Company",
+      "link": null,
+      "lat": -183,
+      "lng": 44.99404456805593
+    },
+    {
+      "id": 62,
+      "name": "Castell Ravelo",
+      "notes": "",
+      "faction": "Republic of Velaria",
+      "link": null,
+      "lat": -179.90625,
+      "lng": 40.55741103458877
+    },
+    {
+      "id": 63,
+      "name": "Rozara",
+      "notes": "",
+      "faction": "Republic of Velaria",
+      "link": null,
+      "lat": -180.1875,
+      "lng": 35.681459141778035
+    },
+    {
+      "id": 64,
+      "name": "Queen's Cross",
+      "notes": "",
+      "faction": "Republic of Velaria",
+      "link": null,
+      "lat": -193.6875,
+      "lng": 45.93062318463015
+    },
+    {
+      "id": 65,
+      "name": "Royal Seton",
+      "notes": "",
+      "faction": "Blackwater Sirens",
+      "link": null,
+      "lat": -157.125,
+      "lng": 40.807093736985195
+    },
+    {
+      "id": 66,
+      "name": "Trove",
+      "notes": "",
+      "faction": "Blackwater Sirens",
+      "link": null,
+      "lat": -151.375,
+      "lng": 40.27594746889406
+    },
+    {
+      "id": 67,
+      "name": "Langdale",
+      "notes": "",
+      "faction": "Blackwater Sirens",
+      "link": null,
+      "lat": -155.34375,
+      "lng": 36.12050901853398
+    },
+    {
+      "id": 68,
+      "name": "Murano",
+      "notes": "",
+      "faction": "Blackwater Sirens",
+      "link": null,
+      "lat": -140.9375,
+      "lng": 37.027424123126096
+    },
+    {
+      "id": 69,
+      "name": "Carellion",
+      "notes": "",
+      "faction": "Amaranta",
+      "link": null,
+      "lat": -121.75,
+      "lng": 40.400721699445356
+    },
+    {
+      "id": 70,
+      "name": "Bleakway",
+      "notes": "",
+      "faction": "Garicco",
+      "link": null,
+      "lat": -172.34375,
+      "lng": 42.18264290591446
+    },
+    {
+      "id": 71,
+      "name": "Torrano",
+      "notes": "",
+      "faction": "Garicco",
+      "link": null,
+      "lat": -165.3125,
+      "lng": 41.74522833219235
+    },
+    {
+      "id": 72,
+      "name": "Heraldon",
+      "notes": "",
+      "faction": "Garicco",
+      "link": null,
+      "lat": -167.625,
+      "lng": 35.121521930114625
+    },
+    {
+      "id": 73,
+      "name": "Alburgh",
+      "notes": "",
+      "faction": "Garicco",
+      "link": null,
+      "lat": -161.03125,
+      "lng": 40.65169189788706
+    },
+    {
+      "id": 74,
+      "name": "Little Garicco",
+      "notes": "",
+      "faction": "Garicco",
+      "link": null,
+      "lat": -165.625,
+      "lng": 38.52710682552251
+    },
+    {
+      "id": 75,
+      "name": "Last Mile",
+      "notes": "",
+      "faction": "Garicco",
+      "link": null,
+      "lat": -163.4375,
+      "lng": 30.247473822925357
+    },
+    {
+      "id": 76,
+      "name": "Sant Drax",
+      "notes": "",
+      "faction": "Garicco",
+      "link": null,
+      "lat": -169.71875,
+      "lng": 40.77737530811015
+    },
+    {
+      "id": 77,
+      "name": "Petty Bridge",
+      "notes": "",
+      "faction": "Gionotti League",
+      "link": null,
+      "lat": -86.78125,
+      "lng": 41.77609391394186
+    },
+    {
+      "id": 78,
+      "name": "Fara's Toll",
+      "notes": "",
+      "faction": "Gionotti League",
+      "link": null,
+      "lat": -87.125,
+      "lng": 48.83721488974169
+    },
+    {
+      "id": 79,
+      "name": "Letter Bay",
+      "notes": "",
+      "faction": "Gionotti League",
+      "link": null,
+      "lat": -82.6875,
+      "lng": 61.99089599952811
+    },
+    {
+      "id": 80,
+      "name": "Eastholm",
+      "notes": "",
+      "faction": "Penitence",
+      "link": null,
+      "lat": -14.46875,
+      "lng": 45.7768139354269
+    },
+    {
+      "id": 81,
+      "name": "Fort Avarice",
+      "notes": "",
+      "faction": "Ardil Canton",
+      "link": null,
+      "lat": -12.40625,
+      "lng": 23.874841351198206
+    },
+    {
+      "id": 82,
+      "name": "Menyrest",
+      "notes": "",
+      "faction": "Ardil Canton",
+      "link": null,
+      "lat": -9.125,
+      "lng": 27.124206755991054
+    },
+    {
+      "id": 83,
+      "name": "Cragfoot",
+      "notes": "",
+      "faction": "Ardil Canton",
+      "link": null,
+      "lat": -15.46875,
+      "lng": 28.56142606964943
+    },
+    {
+      "id": 84,
+      "name": "Druidgate",
+      "notes": "",
+      "faction": "Shield Canton",
+      "link": null,
+      "lat": -6.15625,
+      "lng": 23.593646268091135
+    },
+    {
+      "id": 85,
+      "name": "Deephaven",
+      "notes": "",
+      "faction": "Calefar Republic",
+      "link": null,
+      "lat": -13.53125,
+      "lng": 6.249078616574227
+    },
+    {
+      "id": 86,
+      "name": "Halverside",
+      "notes": "",
+      "faction": "Port Cyrus",
+      "link": null,
+      "lat": -28.34375,
+      "lng": 25.683710734388043
+    },
+    {
+      "id": 87,
+      "name": "Last Inn",
+      "notes": "",
+      "faction": "Port Cyrus",
+      "link": null,
+      "lat": -50.5625,
+      "lng": 35.46305084688959
+    },
+    {
+      "id": 88,
+      "name": "Sunnygrove",
+      "notes": "",
+      "faction": "Gionotti League",
+      "link": null,
+      "lat": -94.25,
+      "lng": 51.86737875563714
+    },
+    {
+      "id": 89,
+      "name": "Blessed",
+      "notes": "",
+      "faction": "Amaranta",
+      "link": null,
+      "lat": -98.15625,
+      "lng": 35.5591195601465
+    },
+    {
+      "id": 90,
+      "name": "Stonerest",
+      "notes": "",
+      "faction": "Amaranta",
+      "link": null,
+      "lat": -114,
+      "lng": 46.4321669595091
+    },
+    {
+      "id": 91,
+      "name": "Highfield",
+      "notes": "",
+      "faction": "Amaranta",
+      "link": null,
+      "lat": -114.78125,
+      "lng": 42.68289918474812
+    },
+    {
+      "id": 92,
+      "name": "Fort Iris",
+      "notes": "",
+      "faction": "Newlinn Protectorate",
+      "link": null,
+      "lat": -117.03125,
+      "lng": 52.74343438035674
+    },
+    {
+      "id": 93,
+      "name": "Fort Zakarias",
+      "notes": "",
+      "faction": "Newlinn Protectorate",
+      "link": null,
+      "lat": -113.0625,
+      "lng": 53.21209285220186
+    },
+    {
+      "id": 94,
+      "name": "Fort Cecilia",
+      "notes": "",
+      "faction": "Newlinn Protectorate",
+      "link": null,
+      "lat": -109.75,
+      "lng": 56.11777537764161
+    },
+    {
+      "id": 95,
+      "name": "Dunbaeg",
+      "notes": "",
+      "faction": "Amaranta",
+      "link": null,
+      "lat": -124.90625,
+      "lng": 35.621778208948285
+    },
+    {
+      "id": 96,
+      "name": "Ording",
+      "notes": "",
+      "faction": "Amaranta",
+      "link": null,
+      "lat": -133.09375,
+      "lng": 29.372998584346668
+    },
+    {
+      "id": 97,
+      "name": "Cnoc Rath",
+      "notes": "",
+      "faction": "Amaranta",
+      "link": null,
+      "lat": -135.21875,
+      "lng": 44.62002086837463
+    },
+    {
+      "id": 98,
+      "name": "Grimshot",
+      "notes": "",
+      "faction": "Amaranta",
+      "link": null,
+      "lat": -138.3125,
+      "lng": 36.93402193011463
+    },
+    {
+      "id": 99,
+      "name": "Shillington",
+      "notes": "",
+      "faction": null,
+      "link": null,
+      "lat": -94.5625,
+      "lng": 18.059070745130562
+    },
+    {
+      "id": 100,
+      "name": "Brig's Hold",
+      "notes": "",
+      "faction": null,
+      "link": null,
+      "lat": -99.25,
+      "lng": 20.121168021249098
+    },
+    {
+      "id": 101,
+      "name": "Skew",
+      "notes": "",
+      "faction": null,
+      "link": null,
+      "lat": -99.25,
+      "lng": 12.65387636985016
+    },
+    {
+      "id": 102,
+      "name": "Senravit",
+      "notes": "",
+      "faction": "Barla Territories",
+      "link": null,
+      "lat": -130.75,
+      "lng": 17.527411919372106
+    },
+    {
+      "id": 103,
+      "name": "Barvit",
+      "notes": "",
+      "faction": "Barla Territories",
+      "link": null,
+      "lat": -137.125,
+      "lng": 20.683045629795927
+    },
+    {
+      "id": 104,
+      "name": "Akadun",
+      "notes": "",
+      "faction": "Barla Territories",
+      "link": null,
+      "lat": -129.65625,
+      "lng": 25.08817288442942
     }
   ],
   "factions": {
@@ -455,7 +950,7 @@
     "Newlinn Protectorate": "#2e8b57",
     "Gionotti League": "#f06292",
     "Druids of Athela": "#6b8e23",
-    "Kingdom of Culcain": "#5d4037",
+    "Kingdom of Culcain": "#6d0303",
     "Calefar Republic": "#1e6091",
     "Duchy of Duskvale": "#e07a5f",
     "Crown Canton": "#ffd54a",
@@ -482,7 +977,37 @@
     "Vashzan Cult": "#000000",
     "Selthian Cult": "#d2bcbf",
     "Zelethani Ruins": "#8f8d8a",
-    "Map Marker": "#8f8f8f"
+    "Map Marker": "#8f8f8f",
+    "Greywatch": "#454545",
+    "Colenna": "#5e3636",
+    "Ardbreck": "#d27a28",
+    "Laurennan Empire": "#af7aff",
+    "Atenite League": "#ebf740",
+    "Sulterax Zagritat": "#17821e",
+    "Kylos": "#645454",
+    "Aurelian Marches": "#3275cd",
+    "Crellan Polities": "#de9921",
+    "Gulgorak": "#2a4b55",
+    "The Counties": "#b23324",
+    "Nendra": "#1c1c1c",
+    "Akidea": "#cd7ec3",
+    "Teobata": "#9d3990",
+    "Mazila": "#450c46",
+    "Korgotha": "#442745",
+    "Talarak": "#cf1779",
+    "Pen": "#d754e8",
+    "Akatal": "#964ac9",
+    "Taloshan": "#750b35",
+    "Crismere": "#b3003e",
+    "Malabat": "#521291",
+    "Okanabat": "#1805a8",
+    "Laurenna Glisana": "#c9a54b",
+    "Xatlan": "#052e1c",
+    "Nulwick": "#ff1414",
+    "Drin": "#573e00",
+    "Forstal": "#dcbd6f",
+    "Isfatari City States": "#031c0a",
+    "Arquetash": "#62a300"
   },
   "territories": [
     {
