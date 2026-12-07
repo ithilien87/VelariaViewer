@@ -70,19 +70,41 @@
     "Erethmoor": "#103793",
     "Alastria": "#000e7a",
     "Silbridge": "#c95d4a",
-    "Hundred Cities": "#821c35"
+    "Hundred Cities": "#821c35",
+    "Telladria": "#4ac9c1",
+    "Mournal": "#ffb700",
+    "Zentan": "#a30008",
+    "Ultima Sar": "#006614",
+    "Khal'maraz": "#265fba",
+    "The Commonweal": "#d08cd9",
+    "Chalic League": "#239f76"
   },
   "meta": {
     "added": [
       "Erethmoor",
       "Alastria",
       "Silbridge",
-      "Hundred Cities"
+      "Hundred Cities",
+      "Telladria",
+      "Mournal",
+      "Zentan",
+      "Ultima Sar",
+      "Khal'maraz",
+      "The Commonweal",
+      "Chalic League"
     ],
     "group": {
       "Erethmoor": "Realms and territories",
       "Silbridge": "Realms and territories",
-      "Hundred Cities": "Realms and territories"
+      "Hundred Cities": "Realms and territories",
+      "Telladria": "Redalian states",
+      "Khal'maraz": "Realms and territories",
+      "The Commonweal": "Realms and territories",
+      "Alastria": "Realms and territories",
+      "Mournal": "Redalian states",
+      "Ultima Sar": "Redalian states",
+      "Zentan": "Redalian states",
+      "Chalic League": "Redalian states"
     },
     "logos": {},
     "renames": {},
