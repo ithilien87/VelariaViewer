@@ -468,7 +468,21 @@
     "Erethmoor": "#103793",
     "Alastria": "#000e7a",
     "Silbridge": "#c95d4a",
-    "Hundred Cities": "#821c35"
+    "Hundred Cities": "#821c35",
+    "Telladria": "#4ac9c1",
+    "Mournal": "#ffb700",
+    "Zentan": "#a30008",
+    "Ultima Sar": "#006614",
+    "Khal'maraz": "#265fba",
+    "The Commonweal": "#d08cd9",
+    "Chalic League": "#239f76",
+    "Kingdom of Zant": "#6909c8",
+    "Illumined Council": "#c1575d",
+    "Crellan Cult": "#2c035e",
+    "Vashzan Cult": "#000000",
+    "Selthian Cult": "#d2bcbf",
+    "Zelethani Ruins": "#8f8d8a",
+    "Map Marker": "#8f8f8f"
   },
   "territories": [
     {
@@ -3354,10 +3368,10 @@
   "defaultPins": true,
   "footprints": {
     "velaria": {
-      "w": 44.69390580760833,
-      "e": 47.74284976339865,
-      "n": -199.33723941895968,
-      "s": -201.47526058104032
+      "w": 37.9017093407286,
+      "e": 54.78718188722554,
+      "n": -194.01717182086423,
+      "s": -205.85782817913577
     },
     "alastria": {
       "w": 25.27504657924833,
