@@ -656,6 +656,51 @@
       "link": null,
       "lat": -31.34375,
       "lng": 177.24264723822478
+    },
+    {
+      "id": 78,
+      "name": "Kurov",
+      "notes": "",
+      "faction": "Kingdom of Zant",
+      "link": null,
+      "lat": -107.1875,
+      "lng": 128.8682940371859
+    },
+    {
+      "id": 79,
+      "name": "Aleksygrav",
+      "notes": "",
+      "faction": "Kingdom of Zant",
+      "link": null,
+      "lat": -129.0625,
+      "lng": 135.3045370505256
+    },
+    {
+      "id": 80,
+      "name": "Great Bharat",
+      "notes": "",
+      "faction": "Kingdom of Zant",
+      "link": null,
+      "lat": -77.90625,
+      "lng": 155.48980376354658
+    },
+    {
+      "id": 81,
+      "name": "Aeda's Haven",
+      "notes": "",
+      "faction": "Kingdom of Culcain",
+      "link": null,
+      "lat": -47.5,
+      "lng": 166.05038167229412
+    },
+    {
+      "id": 82,
+      "name": "Bheinnlight Toll",
+      "notes": "",
+      "faction": "Ardbreck",
+      "link": null,
+      "lat": -12.25,
+      "lng": 191.28125838980156
     }
   ],
   "factions": {
