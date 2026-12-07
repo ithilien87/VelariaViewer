@@ -512,6 +512,150 @@
       "link": null,
       "lat": -80.5625,
       "lng": 226.55382313091755
+    },
+    {
+      "id": 61,
+      "name": "Latrissa",
+      "notes": "",
+      "faction": "Scattered League",
+      "link": null,
+      "lat": -134.3125,
+      "lng": 89.3776970296304
+    },
+    {
+      "id": 62,
+      "name": "Lichten",
+      "notes": "",
+      "faction": "Scattered League",
+      "link": null,
+      "lat": -138.875,
+      "lng": 80.25447877771202
+    },
+    {
+      "id": 64,
+      "name": "Tabar",
+      "notes": "",
+      "faction": "Scattered League",
+      "link": null,
+      "lat": -131.5625,
+      "lng": 60.07092059024879
+    },
+    {
+      "id": 65,
+      "name": "Birginheim",
+      "notes": "",
+      "faction": "Scattered League",
+      "link": null,
+      "lat": -145.5625,
+      "lng": 88.12794110471008
+    },
+    {
+      "id": 66,
+      "name": "Farheim",
+      "notes": "",
+      "faction": "Scattered League",
+      "link": null,
+      "lat": -154.625,
+      "lng": 55.270014156533335
+    },
+    {
+      "id": 67,
+      "name": "Sai'qatan",
+      "notes": "",
+      "faction": "Zelethani Ruins",
+      "link": null,
+      "lat": -133.03125,
+      "lng": 130.8142268311887
+    },
+    {
+      "id": 68,
+      "name": "Ruins of Cynosure",
+      "notes": "",
+      "faction": null,
+      "link": null,
+      "lat": -145.4375,
+      "lng": 111.44300999492366
+    },
+    {
+      "id": 69,
+      "name": "Ruins of Estergoz",
+      "notes": "",
+      "faction": null,
+      "link": null,
+      "lat": -168.75,
+      "lng": 99.8972840547743
+    },
+    {
+      "id": 70,
+      "name": "Ruins of Novonon",
+      "notes": "",
+      "faction": null,
+      "link": null,
+      "lat": -132.1875,
+      "lng": 110.13401857419397
+    },
+    {
+      "id": 71,
+      "name": "Ruins of Telganum",
+      "notes": "",
+      "faction": null,
+      "link": null,
+      "lat": -116.125,
+      "lng": 84.36675026230694
+    },
+    {
+      "id": 72,
+      "name": "Varoc Sar",
+      "notes": "",
+      "faction": "Zelethani Ruins",
+      "link": null,
+      "lat": -102.6875,
+      "lng": 85.9350104341873
+    },
+    {
+      "id": 73,
+      "name": "Kalornax",
+      "notes": "",
+      "faction": "Scattered League",
+      "link": null,
+      "lat": -124.25,
+      "lng": 96.05803342604194
+    },
+    {
+      "id": 74,
+      "name": "Daric Tor",
+      "notes": "",
+      "faction": "Greywatch",
+      "link": null,
+      "lat": -49.9375,
+      "lng": 90.62221754409168
+    },
+    {
+      "id": 75,
+      "name": "Umberglen",
+      "notes": "",
+      "faction": "Greywatch",
+      "link": null,
+      "lat": -57.71875,
+      "lng": 85.2794316406564
+    },
+    {
+      "id": 76,
+      "name": "Brig o' Shriek",
+      "notes": "",
+      "faction": "Greywatch",
+      "link": null,
+      "lat": -67.15625,
+      "lng": 108.68239883083479
+    },
+    {
+      "id": 77,
+      "name": "Fort Marr",
+      "notes": "",
+      "faction": null,
+      "link": null,
+      "lat": -31.34375,
+      "lng": 177.24264723822478
     }
   ],
   "factions": {
@@ -602,7 +746,34 @@
     "Map Marker": "#8f8f8f",
     "Greywatch": "#454545",
     "Colenna": "#5e3636",
-    "Ardbreck": "#d27a28"
+    "Ardbreck": "#d27a28",
+    "Laurennan Empire": "#af7aff",
+    "Atenite League": "#ebf740",
+    "Sulterax Zagritat": "#17821e",
+    "Kylos": "#645454",
+    "Aurelian Marches": "#3275cd",
+    "Crellan Polities": "#de9921",
+    "Gulgorak": "#2a4b55",
+    "The Counties": "#b23324",
+    "Nendra": "#1c1c1c",
+    "Akidea": "#cd7ec3",
+    "Teobata": "#9d3990",
+    "Mazila": "#450c46",
+    "Korgotha": "#442745",
+    "Talarak": "#cf1779",
+    "Pen": "#d754e8",
+    "Akatal": "#964ac9",
+    "Taloshan": "#750b35",
+    "Crismere": "#b3003e",
+    "Malabat": "#521291",
+    "Okanabat": "#1805a8",
+    "Laurenna Glisana": "#c9a54b",
+    "Xatlan": "#052e1c",
+    "Nulwick": "#ff1414",
+    "Drin": "#573e00",
+    "Forstal": "#dcbd6f",
+    "Isfatari City States": "#031c0a",
+    "Arquetash": "#62a300"
   },
   "territories": [
     {
@@ -2928,6 +3099,122 @@
         [
           -54.8125,
           104.49365404792844
+        ]
+      ]
+    },
+    {
+      "id": 24,
+      "faction": "Scattered League",
+      "points": [
+        [
+          -129.125,
+          57.0005979839452
+        ],
+        [
+          -132.8125,
+          50.314403785621465
+        ],
+        [
+          -138.5,
+          58.31284170511154
+        ],
+        [
+          -138,
+          63.31186540479284
+        ],
+        [
+          -135.0625,
+          65.99884064337155
+        ],
+        [
+          -129.4375,
+          64.6241091259592
+        ]
+      ]
+    },
+    {
+      "id": 25,
+      "faction": "Scattered League",
+      "points": [
+        [
+          -136.25,
+          73.30991280415543
+        ],
+        [
+          -142.125,
+          75.80942465399609
+        ],
+        [
+          -147.125,
+          79.80864361374113
+        ],
+        [
+          -148.5625,
+          87.93205712572325
+        ],
+        [
+          -149,
+          94.18083675032486
+        ],
+        [
+          -147.9375,
+          98.80493367253007
+        ],
+        [
+          -147.4375,
+          103.5540061872273
+        ],
+        [
+          -142.6875,
+          102.61668924353705
+        ],
+        [
+          -135.875,
+          98.1800557100699
+        ],
+        [
+          -131.6875,
+          100.4921041711725
+        ],
+        [
+          -128.1875,
+          100.05468959745039
+        ],
+        [
+          -124.625,
+          99.67976281997429
+        ],
+        [
+          -122.5625,
+          97.74264113634779
+        ],
+        [
+          -122.6875,
+          93.5559587878647
+        ],
+        [
+          -125.8125,
+          88.80688627316746
+        ],
+        [
+          -128.3125,
+          86.93225238578697
+        ],
+        [
+          -130.75,
+          85.43254527588259
+        ],
+        [
+          -132,
+          82.8080578335499
+        ],
+        [
+          -132.8125,
+          77.55908294888454
+        ],
+        [
+          -133.375,
+          74.55966872907575
         ]
       ]
     }
