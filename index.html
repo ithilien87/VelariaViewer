@@ -2217,7 +2217,7 @@
 /* ================================================================
    10. INITIAL LOAD
    ================================================================ */
-  loadPins().then(renderAll);
+  loadPins().then(() => { refreshFactionSelects(); renderAll(); });
 </script>
 </body>
 </html>
