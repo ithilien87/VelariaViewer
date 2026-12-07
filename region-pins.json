@@ -467,7 +467,8 @@
     "Penitence": "#eceff1",
     "Erethmoor": "#103793",
     "Alastria": "#000e7a",
-    "Silbridge": "#c95d4a"
+    "Silbridge": "#c95d4a",
+    "Hundred Cities": "#821c35"
   },
   "territories": [
     {
@@ -3349,5 +3350,20 @@
       ]
     }
   ],
-  "favourites": []
+  "favourites": [],
+  "defaultPins": true,
+  "footprints": {
+    "velaria": {
+      "w": 44.69390580760833,
+      "e": 47.74284976339865,
+      "n": -199.33723941895968,
+      "s": -201.47526058104032
+    },
+    "alastria": {
+      "w": 25.27504657924833,
+      "e": 32.72552699718891,
+      "n": -1.0978045038517887,
+      "s": -6.277195496148211
+    }
+  }
 }
