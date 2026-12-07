@@ -2070,7 +2070,12 @@
       const f = fps[MAP_ID]; if (!f) return plain;
       // Fixed view: centred on the outline, zoomed so the outline fills about a third of the screen.
       const sz = map.getSize(), zFit = Math.log2(Math.min(sz.x / ((f.e - f.w) * 3), sz.y / ((f.n - f.s) * 3)));
-      const lat = (f.n + f.s) / 2, lng = (f.w + f.e) / 2, z = Math.max(0, zFit);
+      const lat = (f.n + f.s) / 2, lng = (f.w + f.e) / 2;
+      // For a big outline (e.g. Athela on the world map) never zoom out past the point where the outline just fits.
+      const zTight = Math.log2(Math.min(sz.x / ((f.e - f.w) * 1.1), sz.y / ((f.n - f.s) * 1.1)));
+      const P = MAPS[targetId], pw = P.width / Math.pow(2, P.maxNativeZoom), ph = P.height / Math.pow(2, P.maxNativeZoom);
+      const zParent = Math.log2(Math.min(sz.x / pw, sz.y / ph));   // zoom at which the whole parent map fits
+      const z = Math.max(0, zFit, Math.min(zTight, zParent + 1));
       return plain + '&view=' + lat.toFixed(3) + ',' + lng.toFixed(3) + ',' + z.toFixed(2);
     } catch (e) { return plain; }
   }
