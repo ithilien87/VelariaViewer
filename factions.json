@@ -144,7 +144,9 @@
     "Illicom": "#467e86",
     "Rex": "#7229ae",
     "Golland": "#ba1c1c",
-    "Ruins": "#4d4d4c"
+    "Ruins": "#4d4d4c",
+    "Prime Ruins": "#545454",
+    "Linnkeepers": "#d97a20"
   },
   "meta": {
     "added": [
@@ -225,7 +227,9 @@
       "Illicom",
       "Rex",
       "Golland",
-      "Ruins"
+      "Ruins",
+      "Prime Ruins",
+      "Linnkeepers"
     ],
     "group": {
       "Erethmoor": "Realms and territories",
@@ -306,7 +310,9 @@
       "Illicom": "Anti-Kesh States",
       "Rex": "Anti-Kesh States",
       "Bluestone Company": "Industries and companies",
-      "Golland": "Anti-Kesh States"
+      "Golland": "Anti-Kesh States",
+      "Prime Ruins": "Ruins",
+      "Linnkeepers": "Redalian states"
     },
     "logos": {},
     "renames": {

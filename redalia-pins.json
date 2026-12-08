@@ -21,7 +21,7 @@
     {
       "id": 3,
       "name": "Guldenport (Amurru)",
-      "notes": "",
+      "notes": "The City of Salt, famed for its salt pans. The heart of the city is dominated by the great Ziggurat of Ghoraz, while the ancient salt cairns dot the outskirts.",
       "faction": "Mournal",
       "link": "?map=guldenport",
       "lat": -29,
@@ -39,7 +39,7 @@
     {
       "id": 5,
       "name": "Dawnhold (Dur-Sinmat)",
-      "notes": "",
+      "notes": "The principal city of Mournal, Dawnhold was one of the first established major human cities, built at the mouth of a great fjord at the foot of a great cataract. Dawnhold, once a center of devotion to Crellus, god of luck, empire, and crossroads, has seen its grand temples to the god converted into shrines for Nonno-Tarn, the animist spirit of the great cataract.",
       "faction": "Mournal",
       "link": null,
       "lat": -54.1875,
@@ -48,7 +48,7 @@
     {
       "id": 6,
       "name": "Occitarn (Ashuropolis)",
-      "notes": "",
+      "notes": "Once home to the holiest of temples to Halla and the largest aloth'aran outside of Sepulchre, Occitarn was all but abandoned after the sudden corruption of the shrine. In the years since, it has become known for the worship of all things silent - both Alastor and animist worship of the great tree Golga co-exist here.",
       "faction": "Mournal",
       "link": null,
       "lat": -65.375,
@@ -57,7 +57,7 @@
     {
       "id": 7,
       "name": "Thirdin's Watch",
-      "notes": "",
+      "notes": "A resupply station for the Khal-maraz navigating the Star Sea. The dwarves control a sizeable strip of land in the north of Redalia and have consecrated a temple to the Commonweal on this space as well as opened a small number of mines.",
       "faction": "Khal'maraz",
       "link": null,
       "lat": -20.75,
@@ -66,7 +66,7 @@
     {
       "id": 8,
       "name": "Shorwick (Nab-tawi)",
-      "notes": "",
+      "notes": "The second most important port in Mournal, Shorwick reveres Telluria god of sea and sky. The recent emergence of a new divine (a \"Mystery\") in the form of Pytha the Frost Tide is causing disruption.",
       "faction": "Mournal",
       "link": null,
       "lat": -69.1875,
@@ -120,7 +120,7 @@
     {
       "id": 14,
       "name": "Qhortish",
-      "notes": "",
+      "notes": "The City of Blood; beloved of Ghoraz; the Ruby in the West. Capital of Zentan and home to the Bloodlet Emperor and his court.",
       "faction": "Zentan",
       "link": null,
       "lat": -100.25,
@@ -138,7 +138,7 @@
     {
       "id": 16,
       "name": "Atenopolis",
-      "notes": "",
+      "notes": "The famed forge-city of Aten now turned over to worship of local legendary ranger, One-Eyed Joe. Though the Forge of Aten, a massive temple at the city’s heart, remains in use, fewer artisans now seek blessings from the god of fire",
       "faction": "Mournal",
       "link": null,
       "lat": -78.75,
@@ -183,7 +183,7 @@
     {
       "id": 21,
       "name": "Chorial",
-      "notes": "",
+      "notes": "Once a major mining city holy to Mistol,  deposits have long since been exhausted. The great underground vaults and mines have since been turned over to Vashz creating the largest necropolis in Redalia.",
       "faction": "Zentan",
       "link": null,
       "lat": -122.6875,
@@ -296,6 +296,204 @@
       "link": null,
       "lat": -131.40625,
       "lng": 138.80238918982445
+    },
+    {
+      "id": 34,
+      "name": "Axentor",
+      "notes": "",
+      "faction": "Zentan",
+      "link": null,
+      "lat": -86.625,
+      "lng": 97.68108082540454
+    },
+    {
+      "id": 35,
+      "name": "Grimcoll",
+      "notes": "",
+      "faction": "Zentan",
+      "link": null,
+      "lat": -90.375,
+      "lng": 99.99312928650714
+    },
+    {
+      "id": 36,
+      "name": "Bharos",
+      "notes": "",
+      "faction": "Prime Ruins",
+      "link": null,
+      "lat": -67.6875,
+      "lng": 75.6228887505608
+    },
+    {
+      "id": 37,
+      "name": "Quelzar",
+      "notes": "",
+      "faction": "Prime Ruins",
+      "link": null,
+      "lat": -117.625,
+      "lng": 134.71413087911714
+    },
+    {
+      "id": 38,
+      "name": "Kalisund",
+      "notes": "",
+      "faction": "Prime Ruins",
+      "link": null,
+      "lat": -50,
+      "lng": 150.58543924353705
+    },
+    {
+      "id": 39,
+      "name": "Nishur",
+      "notes": "",
+      "faction": "Prime Ruins",
+      "link": null,
+      "lat": -47.71875,
+      "lng": 135.49463645012415
+    },
+    {
+      "id": 40,
+      "name": "Quarn",
+      "notes": "",
+      "faction": "Mournal",
+      "link": null,
+      "lat": -33.78125,
+      "lng": 145.89885452508585
+    },
+    {
+      "id": 41,
+      "name": "Varakdun",
+      "notes": "",
+      "faction": "Prime Ruins",
+      "link": null,
+      "lat": -20.703125,
+      "lng": 155.07336858688484
+    },
+    {
+      "id": 42,
+      "name": "Moine Linn",
+      "notes": "",
+      "faction": "Linnkeepers",
+      "link": null,
+      "lat": -70.6875,
+      "lng": 52.43563282564048
+    },
+    {
+      "id": 43,
+      "name": "Grunna Linn",
+      "notes": "",
+      "faction": "Linnkeepers",
+      "link": null,
+      "lat": -12.625,
+      "lng": 160.92702917908193
+    },
+    {
+      "id": 44,
+      "name": "Far Linn",
+      "notes": "",
+      "faction": "Linnkeepers",
+      "link": null,
+      "lat": -66.25,
+      "lng": 160.67707799409786
+    },
+    {
+      "id": 45,
+      "name": "Lattic Linn",
+      "notes": "",
+      "faction": "Linnkeepers",
+      "link": null,
+      "lat": -90.3125,
+      "lng": 177.79873416550632
+    },
+    {
+      "id": 46,
+      "name": "Dessicar",
+      "notes": "",
+      "faction": "Prime Ruins",
+      "link": null,
+      "lat": -126.46875,
+      "lng": 111.93209983886219
+    },
+    {
+      "id": 47,
+      "name": "Salomi",
+      "notes": "",
+      "faction": "Zentan",
+      "link": null,
+      "lat": -97.53125,
+      "lng": 87.18474195159968
+    },
+    {
+      "id": 48,
+      "name": "Firmic Linn",
+      "notes": "",
+      "faction": "Linnkeepers",
+      "link": null,
+      "lat": -37.03125,
+      "lng": 95.09110788726251
+    },
+    {
+      "id": 49,
+      "name": "Brackwatch",
+      "notes": "",
+      "faction": "Mournal",
+      "link": null,
+      "lat": -30.78125,
+      "lng": 134.46267863239308
+    },
+    {
+      "id": 50,
+      "name": "Ankhar",
+      "notes": "",
+      "faction": "Mournal",
+      "link": null,
+      "lat": -33.65625,
+      "lng": 133.61909338307186
+    },
+    {
+      "id": 51,
+      "name": "Sotheral Monastery",
+      "notes": "",
+      "faction": "Vashzan Cult",
+      "link": null,
+      "lat": -32.96875,
+      "lng": 127.33906986034724
+    },
+    {
+      "id": 52,
+      "name": "Nast",
+      "notes": "",
+      "faction": "Mournal",
+      "link": null,
+      "lat": -27.65625,
+      "lng": 133.8065567718099
+    },
+    {
+      "id": 53,
+      "name": "Tarnfell",
+      "notes": "",
+      "faction": "Mournal",
+      "link": null,
+      "lat": -36.59375,
+      "lng": 132.80763070216048
+    },
+    {
+      "id": 54,
+      "name": "Ordania",
+      "notes": "",
+      "faction": "Mournal",
+      "link": null,
+      "lat": -29.65625,
+      "lng": 126.93377785503496
+    },
+    {
+      "id": 55,
+      "name": "Hierancroft",
+      "notes": "A small village practically unknown outside of the region. Home to an old tomb to a noble called Atenat.",
+      "faction": "Mournal",
+      "link": null,
+      "lat": -38.25,
+      "lng": 140.02497116857535
     }
   ],
   "factions": {
@@ -413,7 +611,39 @@
     "Drin": "#573e00",
     "Forstal": "#dcbd6f",
     "Isfatari City States": "#031c0a",
-    "Arquetash": "#62a300"
+    "Arquetash": "#62a300",
+    "Western Trading Company": "#7c0e19",
+    "The Arcaneum": "#14b37e",
+    "Bank of Culcain": "#82692b",
+    "Bluestone Company": "#354d5f",
+    "Chartered Institute of Finders": "#2f2272",
+    "Ghorian Cult": "#000000",
+    "Hallan Cult": "#1f4908",
+    "Atenite Cult": "#c9a54b",
+    "Shaddaran Cult": "#a73bce",
+    "House Dubois": "#4e6cc6",
+    "House Moreau": "#a13d1b",
+    "House Laurent": "#08772d",
+    "The Monopoly": "#c35067",
+    "Mistolic Cult": "#19f0c5",
+    "Marble Spire": "#c7c5c2",
+    "Tellurian Cult": "#080231",
+    "House Florin": "#eaec74",
+    "Waterdancers": "#60b0e1",
+    "House Ghortal": "#2f3706",
+    "House Volgrav": "#ac77bb",
+    "House Korolev": "#738fa0",
+    "House Chernov": "#ab078d",
+    "House Beaulard": "#3a6364",
+    "House Miezen": "#5fb461",
+    "House Richlieu": "#506eb4",
+    "Artessa": "#8f8670",
+    "Illicom": "#467e86",
+    "Rex": "#7229ae",
+    "Golland": "#ba1c1c",
+    "Ruins": "#4d4d4c",
+    "Prime Ruins": "#545454",
+    "Linnkeepers": "#d97a20"
   },
   "territories": [
     {
