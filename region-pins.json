@@ -3,16 +3,16 @@
     {
       "id": 1,
       "name": "Velaria",
-      "notes": "",
+      "notes": "The greatest city in Athela.",
       "faction": "Republic of Velaria",
-      "link": "index.html",
+      "link": "?map=velaria",
       "lat": -200.40625,
       "lng": 46.338526793294946
     },
     {
       "id": 2,
       "name": "Lotus Bay",
-      "notes": "",
+      "notes": "The expansive estates of the Purple Lotus fan out from the town of Lotus Bay. With a population of around 20,000, Lotus Bay is the largest Guild-ruled settlement in the Velarian territories. Focused heavily on agriculture, particularly the cultivation of wine, spices and medicinal herbs (common and rare), the Purple Lotus have dominated the Guilds Mercantile through the exploitation of nature.",
       "faction": "Purple Lotus Guild",
       "link": null,
       "lat": -194.375,
@@ -21,7 +21,7 @@
     {
       "id": 3,
       "name": "New Gregoria",
-      "notes": "",
+      "notes": "The chief estate of the Guild of St Gregor lies just northeast of Velaria. The manors of the Halden family lie at the centre of the territory. While the farmland is not as fertile as the Heartland Estates it is exactly that lower desirability which has allowed the Guild to buy up so much land in the region. New Gregoria is a major manufacturing centre producing textiles, tools and weapons.",
       "faction": "Guild of St Gregor",
       "link": null,
       "lat": -197.625,
@@ -31,7 +31,7 @@
       "id": 4,
       "name": "Prosperity Base",
       "notes": "Destroyed in the aftermath of the Prosperity Horror. Purity manufacturing laboratory owned by Orchid LLP - a subsidiary of the Purple Lotus Guild",
-      "faction": null,
+      "faction": "Ruins",
       "link": null,
       "lat": -201.125,
       "lng": 28.932203570771048
@@ -39,7 +39,7 @@
     {
       "id": 5,
       "name": "Altenstead",
-      "notes": "The Ostral Song's principal city, wracked by unemployment",
+      "notes": "The town of Altenstead numbers around 15,000 souls sprawling out from the northern Velarian coast. Much like the Ostral Song which rules it, the town has seen better days. The population was once twice as large, dwindling with the influence of the guild as unemployment rose and capital investment dried up. Fishing remains a vital industry in Altenstead but the fish stocks that once were plentiful have fled to more peaceful waters. The Ostral Song now trades in furs from Ardbreck with little use for the people they still govern. The Velarian Army maintains a fort and training facility near Altenstead - their main presence outside of the city itself.",
       "faction": "Ostral Song",
       "link": null,
       "lat": -183.59375,
@@ -48,7 +48,7 @@
     {
       "id": 6,
       "name": "Ostral Gate",
-      "notes": "",
+      "notes": "A small mill town that marks the beginning of the lands of the Ostral Song.",
       "faction": "Ostral Song",
       "link": null,
       "lat": -187.3125,
@@ -57,7 +57,7 @@
     {
       "id": 7,
       "name": "Garicco",
-      "notes": "",
+      "notes": "Garicco is a confederation of farm estates, homesteads and small villages, centred around the port of the same name. Sometimes called the breadbasket of the south, Garicco is a major exporter of grain to Velaria. Historically part of the duchy of Velaria, since the fall of the Matriarchy and the withdrawal of the garrison from Highcove, Garicco has been independent. Controversially, the practice of indentured servitude is commonplace, sometimes likened to slavery.",
       "faction": "Garicco",
       "link": null,
       "lat": -166.40625,
@@ -66,7 +66,7 @@
     {
       "id": 8,
       "name": "Highcove",
-      "notes": "",
+      "notes": "As of 4E 396, Highcove is a city of some 50,000 souls, ruled over by Captain Orla Annie on behalf of the Corsair Queen. While it would be an exaggeration to say that all citizens of the city are engaged in piracy - many are normal workers and labourers and only a few hundred would be actual members of the Blackwater Sirens - a very significant part of the economy comes from smuggling and stolen goods.",
       "faction": "Blackwater Sirens",
       "link": null,
       "lat": -153.25,
@@ -75,7 +75,7 @@
     {
       "id": 9,
       "name": "Redwick Haven",
-      "notes": "",
+      "notes": "The town is built on a large promontory in constant danger of sinking into the sea. Many buildings are built on stilts as a result. The benefit of the port is the very deepwater of the bay and large protective sandbanks, providing a perfect dock and shipyard for the Sirens. Guard towers armed with magical artillery (courtesy of Zant) are stationed around the bay.",
       "faction": "Blackwater Sirens",
       "link": null,
       "lat": -158.4375,
@@ -93,7 +93,7 @@
     {
       "id": 11,
       "name": "Kirkmuir",
-      "notes": "",
+      "notes": "In the thirty years since the Amarantan Crusade, Kirkmuir continues to attract a steady flow of migrants from across the continent, seemingly pulled by some unknown devotion to Carel. His missionaries are banned from most cities to avoid another Carelmania.",
       "faction": "Amaranta",
       "link": null,
       "lat": -118.5625,
@@ -102,7 +102,7 @@
     {
       "id": 12,
       "name": "Newlinn",
-      "notes": "",
+      "notes": "A fortified town sitting on the “new” linn of Amaranta (after the old linn was flooded during the Cataclysm), Newlinn is famous for its rich farmland and the high quality of its livestock in particular.",
       "faction": "Newlinn Protectorate",
       "link": null,
       "lat": -118.8125,
@@ -111,7 +111,7 @@
     {
       "id": 13,
       "name": "Aldtrey",
-      "notes": "",
+      "notes": "Home to the Leaden Greaves, one of the most feared and respected mercenary groups on the Storm Coast.",
       "faction": "Gionotti League",
       "link": null,
       "lat": -88.75,
@@ -120,7 +120,7 @@
     {
       "id": 14,
       "name": "Evenstorm",
-      "notes": "",
+      "notes": "Built on a high volcanic outcrop with a steep gradient down to the docks at sea level, the location is both highly defensible and safe from flooding. The barony is renowned for its production of alloys and gemstones from the mines and smelters at Glistenlode. These raw materials come to the city of Evenstorm where they are manufactured into tools, jewellery, weapons and siege equipment.",
       "faction": "Barony of Evenstorm",
       "link": null,
       "lat": -38.5,
@@ -129,7 +129,7 @@
     {
       "id": 15,
       "name": "Penitence",
-      "notes": "",
+      "notes": "Famed for the Lammerback Arena at the heart of the town.",
       "faction": "Penitence",
       "link": null,
       "lat": -17.5,
@@ -138,7 +138,7 @@
     {
       "id": 19,
       "name": "The Cantons of Alastria",
-      "notes": "",
+      "notes": "The Jewel of the North.",
       "faction": "Alastria",
       "link": "?map=alastria",
       "lat": -3.5,
@@ -147,7 +147,7 @@
     {
       "id": 20,
       "name": "Port Cyrus",
-      "notes": "",
+      "notes": "As well as of the major bishoprics of the Church of Alastor, Port Cyrus is known for its galley-building, timber and related agriculture for rope.",
       "faction": "Port Cyrus",
       "link": null,
       "lat": -38.5,
@@ -156,7 +156,7 @@
     {
       "id": 21,
       "name": "Torbeg",
-      "notes": "",
+      "notes": "Torbeg is a fortified trading post with its origins in the Velarian occupation of Highcove pre-Cataclysm. It was occupied by the Gionotti League in 4E 220 after the withdrawal of the Velarian garrisons from Highcove and Silverdark on the orders of Suzerain Logrin Azil.",
       "faction": "Gionotti League",
       "link": null,
       "lat": -148.8125,
@@ -174,7 +174,7 @@
     {
       "id": 23,
       "name": "The Draelan Circle",
-      "notes": "",
+      "notes": "Home to the Circle of Draelan, forbidden to outsiders.",
       "faction": "Druids of Athela",
       "link": null,
       "lat": -176.3125,
@@ -228,7 +228,7 @@
     {
       "id": 31,
       "name": "Duskvale",
-      "notes": "",
+      "notes": "A small town known for the famed Abbey of Eyes.",
       "faction": "Duchy of Duskvale",
       "link": "?map=duskvale",
       "lat": -2.125,
@@ -246,7 +246,7 @@
     {
       "id": 33,
       "name": "Rosetti",
-      "notes": "",
+      "notes": "The newest League settlement is the timber colony of Rosetti located on the outskirts of the Misten Wildlands. Founded by Marcos Rosetti in 4E 390, the outpost’s purpose is to maximise extraction of resources from the wildlands.",
       "faction": "Gionotti League",
       "link": null,
       "lat": -64.25,
@@ -255,7 +255,7 @@
     {
       "id": 34,
       "name": "Finport",
-      "notes": "",
+      "notes": "As of 4E 396, Finport is ruled by Bailiff Fabio Gionotti, grandson of Riccardo Gionotti and great-great-grandson of Michel Gionotti. The town houses 5,000 souls and is the largest of the new Gionotti outposts constructed (excluding towns that have joined as members).",
       "faction": "Gionotti League",
       "link": null,
       "lat": -93,
@@ -264,7 +264,7 @@
     {
       "id": 35,
       "name": "North Silbridge",
-      "notes": "",
+      "notes": "Silbridge is a river town chiefly known for its timber production on the southern outskirts of the Misten Wildlands. As of 4E 396, the town is divided into the Amarantan half on the south bank and the independent half on the north bank.",
       "faction": "Silbridge",
       "link": null,
       "lat": -93.0625,
@@ -273,7 +273,7 @@
     {
       "id": 36,
       "name": "Darrowing",
-      "notes": "",
+      "notes": "Situated in bad farmland, devoid of other significant natural resources, only fools would settle here. Originally a refugee town for the survivors of the Cataclysm from Trey, it took in another wave of the dispossessed in the 4E 340s.",
       "faction": "Church of Alastor",
       "link": null,
       "lat": -103.625,
@@ -282,7 +282,7 @@
     {
       "id": 37,
       "name": "Silverdark",
-      "notes": "",
+      "notes": "Silverdark is a central mining town surrounded by thirteen separate mines spanning thirty miles of hills. Run by powerful mining families, Silverdark pools its profits with the rest of Highcove and Redwick, forming a collective. What benefits the Sirens benefits all.",
       "faction": "Blackwater Sirens",
       "link": null,
       "lat": -150,
@@ -291,7 +291,7 @@
     {
       "id": 38,
       "name": "Glistenlode",
-      "notes": "",
+      "notes": "A single central fortress tower with hexagonal walls encompasses six entrances to the deep mines of Glistenlode. In each of the six segments above ground stand vast smelters and forges turning ore into virgin metal.",
       "faction": "Barony of Evenstorm",
       "link": null,
       "lat": -45.9375,
@@ -300,7 +300,7 @@
     {
       "id": 39,
       "name": "Surecrag",
-      "notes": "",
+      "notes": "Surecrag is primarily a military base at the entry to the Velarian Bight. The Navy of the Republic has its main shipyards in the town.",
       "faction": "Navy of the Republic",
       "link": null,
       "lat": -222.375,
@@ -309,7 +309,7 @@
     {
       "id": 40,
       "name": "Pendleton",
-      "notes": "",
+      "notes": "The town has a strong timber industry and deposits of tin. Pendleton is home to the School of Aligned Studies, a seminary for clerics of Carel founded in 4E 368.",
       "faction": "Amaranta",
       "link": null,
       "lat": -131.5,
@@ -318,7 +318,7 @@
     {
       "id": 41,
       "name": "Artan",
-      "notes": "",
+      "notes": "Artan’s crystal blue waters provide rich fishing and a clean water source. Artan is known for its pottery industry and rich clay deposits - Artanian porcelain is sought after.",
       "faction": "Amaranta",
       "link": null,
       "lat": -111.125,
@@ -345,7 +345,7 @@
     {
       "id": 44,
       "name": "Lyrella",
-      "notes": "",
+      "notes": "The new outpost of Lyrella was established by the League in 4E 369 as a staging post for the Amarantan Crusade. Since then it has grown into a sizeable trading station and the League’s main base of operations in the north.",
       "faction": "Gionotti League",
       "link": null,
       "lat": -14.75,
@@ -354,7 +354,7 @@
     {
       "id": 45,
       "name": "Erethmoor",
-      "notes": "",
+      "notes": "A small village given over to the poor and ill of Alastria to be tended in the Seltharium Hospital.",
       "faction": "Erethmoor",
       "link": null,
       "lat": -5.5,
@@ -363,7 +363,7 @@
     {
       "id": 46,
       "name": "Westerbrell",
-      "notes": "",
+      "notes": "The spectacular capital of the Calefar Republic, built into the canopy of the Lychwood Ash trees.",
       "faction": "Calefar Republic",
       "link": null,
       "lat": -9.3125,
@@ -372,7 +372,7 @@
     {
       "id": 47,
       "name": "Gullbay",
-      "notes": "",
+      "notes": "Extremely compact, the town extends to only a few acres on the flat cliff shelf at sea level it occupies at the foot of the Barrier Peaks. To expand the settlement, wooden buildings are built into the cliff face amongst the gulls on large wooden supports driven into the rock.",
       "faction": "Gionotti League",
       "link": null,
       "lat": -221.1875,
@@ -381,7 +381,7 @@
     {
       "id": 48,
       "name": "Baronia",
-      "notes": "",
+      "notes": "The farming town of Baronia provides most of the grain and meat for the capital and the workers of Glistenlode.",
       "faction": "Barony of Evenstorm",
       "link": null,
       "lat": -41.875,
@@ -498,7 +498,7 @@
     {
       "id": 61,
       "name": "Portocilla",
-      "notes": "",
+      "notes": "One of the few ports of the Star Sea Trading Company outside the city of Velaria.",
       "faction": "Star Sea Trading Company",
       "link": null,
       "lat": -183,
@@ -570,7 +570,7 @@
     {
       "id": 69,
       "name": "Carellion",
-      "notes": "",
+      "notes": "The city of Carellia was founded in 4E 380 after the end of the Amarantan Crusade. The hierophants of Kirkmuir call it the City of Torque, the intent of which is to provide leverage. In the centre of the town a hole is being slowly dug deep into the heart of Orthis.",
       "faction": "Amaranta",
       "link": null,
       "lat": -121.75,
@@ -1032,7 +1032,12 @@
     "House Chernov": "#ab078d",
     "House Beaulard": "#3a6364",
     "House Miezen": "#5fb461",
-    "House Richlieu": "#506eb4"
+    "House Richlieu": "#506eb4",
+    "Artessa": "#8f8670",
+    "Illicom": "#467e86",
+    "Rex": "#7229ae",
+    "Golland": "#ba1c1c",
+    "Ruins": "#4d4d4c"
   },
   "territories": [
     {
