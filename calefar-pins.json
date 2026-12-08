@@ -392,7 +392,7 @@
       "name": "East to the Storm Coast",
       "notes": "",
       "faction": "Map Marker",
-      "link": null,
+      "link": "?map=storm-coast",
       "lat": -68.1875,
       "lng": 99.73630738803021
     },
