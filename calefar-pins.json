@@ -436,7 +436,7 @@
       "id": 49,
       "name": "Ruins of Umber Stanislav's Estate",
       "notes": "",
-      "faction": null,
+      "faction": "Ruins",
       "link": null,
       "lat": -52.5,
       "lng": 57.11708586554153
@@ -591,7 +591,12 @@
     "House Chernov": "#ab078d",
     "House Beaulard": "#3a6364",
     "House Miezen": "#5fb461",
-    "House Richlieu": "#506eb4"
+    "House Richlieu": "#506eb4",
+    "Artessa": "#8f8670",
+    "Illicom": "#467e86",
+    "Rex": "#7229ae",
+    "Golland": "#ba1c1c",
+    "Ruins": "#4d4d4c"
   },
   "territories": [
     {
