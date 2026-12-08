@@ -139,7 +139,12 @@
     "House Chernov": "#ab078d",
     "House Beaulard": "#3a6364",
     "House Miezen": "#5fb461",
-    "House Richlieu": "#506eb4"
+    "House Richlieu": "#506eb4",
+    "Artessa": "#8f8670",
+    "Illicom": "#467e86",
+    "Rex": "#7229ae",
+    "Golland": "#ba1c1c",
+    "Ruins": "#4d4d4c"
   },
   "meta": {
     "added": [
@@ -215,7 +220,12 @@
       "House Chernov",
       "House Beaulard",
       "House Miezen",
-      "House Richlieu"
+      "House Richlieu",
+      "Artessa",
+      "Illicom",
+      "Rex",
+      "Golland",
+      "Ruins"
     ],
     "group": {
       "Erethmoor": "Realms and territories",
@@ -291,7 +301,12 @@
       "House Chernov": "Zantish Houses",
       "House Beaulard": "Zantish Houses",
       "House Miezen": "Zantish Houses",
-      "House Richlieu": "Zantish Houses"
+      "House Richlieu": "Zantish Houses",
+      "Artessa": "Anti-Kesh States",
+      "Illicom": "Anti-Kesh States",
+      "Rex": "Anti-Kesh States",
+      "Bluestone Company": "Industries and companies",
+      "Golland": "Anti-Kesh States"
     },
     "logos": {},
     "renames": {
