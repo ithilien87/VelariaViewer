@@ -16,7 +16,8 @@
       "faction": "Republic of Velaria",
       "link": "?map=velaria",
       "lat": -167.0625,
-      "lng": 212.423966036832
+      "lng": 212.423966036832,
+      "kind": "capital"
     },
     {
       "id": 3,
@@ -70,7 +71,8 @@
       "faction": "Duchy of Duskvale",
       "link": "?map=duskvale",
       "lat": -56,
-      "lng": 188.52829669153593
+      "lng": 188.52829669153593,
+      "kind": "town"
     },
     {
       "id": 9,
@@ -88,7 +90,8 @@
       "faction": "Calefar Republic",
       "link": null,
       "lat": -63.625,
-      "lng": 176.81183489540788
+      "lng": 176.81183489540788,
+      "kind": "town"
     },
     {
       "id": 11,
@@ -97,7 +100,8 @@
       "faction": "Calefar Republic",
       "link": null,
       "lat": -63.40625,
-      "lng": 166.12642173733911
+      "lng": 166.12642173733911,
+      "kind": "capital"
     },
     {
       "id": 12,
@@ -106,7 +110,8 @@
       "faction": "Kingdom of Zant",
       "link": "?map=zantine",
       "lat": -84.4375,
-      "lng": 154.40995994121107
+      "lng": 154.40995994121107,
+      "kind": "capital"
     },
     {
       "id": 13,
@@ -115,7 +120,8 @@
       "faction": "Illumined Council",
       "link": null,
       "lat": -118.9375,
-      "lng": 164.4257599886676
+      "lng": 164.4257599886676,
+      "kind": "capital"
     },
     {
       "id": 14,
@@ -124,7 +130,8 @@
       "faction": "Kingdom of Zant",
       "link": null,
       "lat": -101.8125,
-      "lng": 157.55210240160582
+      "lng": 157.55210240160582,
+      "kind": "town"
     },
     {
       "id": 15,
@@ -133,7 +140,8 @@
       "faction": "Kingdom of Zant",
       "link": null,
       "lat": -115.8125,
-      "lng": 134.24415440184177
+      "lng": 134.24415440184177,
+      "kind": "city"
     },
     {
       "id": 16,
@@ -142,7 +150,8 @@
       "faction": "Kingdom of Zant",
       "link": null,
       "lat": -89.375,
-      "lng": 138.68078793530893
+      "lng": 138.68078793530893,
+      "kind": "town"
     },
     {
       "id": 17,
@@ -151,7 +160,8 @@
       "faction": "Kingdom of Zant",
       "link": null,
       "lat": -73.5625,
-      "lng": 161.92624813882696
+      "lng": 161.92624813882696,
+      "kind": "town"
     },
     {
       "id": 18,
@@ -160,7 +170,8 @@
       "faction": "Kingdom of Culcain",
       "link": "?map=culcain",
       "lat": -53.125,
-      "lng": 168.61096568291867
+      "lng": 168.61096568291867,
+      "kind": "capital"
     },
     {
       "id": 19,
@@ -169,7 +180,8 @@
       "faction": "Kingdom of Culcain",
       "link": null,
       "lat": -46.0625,
-      "lng": 144.3657007394644
+      "lng": 144.3657007394644,
+      "kind": "town"
     },
     {
       "id": 20,
@@ -178,7 +190,8 @@
       "faction": "Kingdom of Culcain",
       "link": null,
       "lat": -54.25,
-      "lng": 150.11457799409786
+      "lng": 150.11457799409786,
+      "kind": "town"
     },
     {
       "id": 21,
@@ -187,7 +200,8 @@
       "faction": "Kingdom of Culcain",
       "link": null,
       "lat": -58.1875,
-      "lng": 133.86775097013364
+      "lng": 133.86775097013364,
+      "kind": "village"
     },
     {
       "id": 22,
@@ -196,7 +210,8 @@
       "faction": "Kingdom of Culcain",
       "link": null,
       "lat": -62.8125,
-      "lng": 118.18331411238357
+      "lng": 118.18331411238357,
+      "kind": "village"
     },
     {
       "id": 23,
@@ -205,7 +220,8 @@
       "faction": "Kingdom of Culcain",
       "link": null,
       "lat": -44,
-      "lng": 124.30711814449316
+      "lng": 124.30711814449316,
+      "kind": "village"
     },
     {
       "id": 24,
@@ -214,7 +230,8 @@
       "faction": "Kingdom of Culcain",
       "link": null,
       "lat": -54.9375,
-      "lng": 111.80955889528991
+      "lng": 111.80955889528991,
+      "kind": "village"
     },
     {
       "id": 25,
@@ -223,7 +240,8 @@
       "faction": "Kingdom of Culcain",
       "link": null,
       "lat": -49.5625,
-      "lng": 128.80623947420634
+      "lng": 128.80623947420634,
+      "kind": "town"
     },
     {
       "id": 26,
@@ -232,7 +250,8 @@
       "faction": "Colenna",
       "link": null,
       "lat": -37.375,
-      "lng": 155.55101626750127
+      "lng": 155.55101626750127,
+      "kind": "capital"
     },
     {
       "id": 27,
@@ -241,7 +260,8 @@
       "faction": "Ardbreck",
       "link": null,
       "lat": -19.5,
-      "lng": 200.10481499091085
+      "lng": 200.10481499091085,
+      "kind": "capital"
     },
     {
       "id": 29,
@@ -250,7 +270,8 @@
       "faction": "Port Cyrus",
       "link": null,
       "lat": -80.0625,
-      "lng": 201.9860267016886
+      "lng": 201.9860267016886,
+      "kind": "town"
     },
     {
       "id": 30,
@@ -259,7 +280,8 @@
       "faction": "Barony of Evenstorm",
       "link": null,
       "lat": -78.1875,
-      "lng": 232.35918393483706
+      "lng": 232.35918393483706,
+      "kind": "capital"
     },
     {
       "id": 31,
@@ -268,7 +290,8 @@
       "faction": "Barony of Evenstorm",
       "link": null,
       "lat": -82.875,
-      "lng": 217.9245030020073
+      "lng": 217.9245030020073,
+      "kind": "town"
     },
     {
       "id": 32,
@@ -277,7 +300,8 @@
       "faction": "Penitence",
       "link": null,
       "lat": -68.125,
-      "lng": 215.92489352213477
+      "lng": 215.92489352213477,
+      "kind": "capital"
     },
     {
       "id": 33,
@@ -286,7 +310,8 @@
       "faction": "Gionotti League",
       "link": null,
       "lat": -103.875,
-      "lng": 219.17425892692762
+      "lng": 219.17425892692762,
+      "kind": "capital"
     },
     {
       "id": 34,
@@ -295,7 +320,8 @@
       "faction": "Amaranta",
       "link": null,
       "lat": -120.1875,
-      "lng": 211.55074778491365
+      "lng": 211.55074778491365,
+      "kind": "capital"
     },
     {
       "id": 35,
@@ -304,7 +330,8 @@
       "faction": "Amaranta",
       "link": null,
       "lat": -139.625,
-      "lng": 205.11450477157396
+      "lng": 205.11450477157396,
+      "kind": "capital"
     },
     {
       "id": 36,
@@ -313,7 +340,8 @@
       "faction": "Amaranta",
       "link": null,
       "lat": -144.1875,
-      "lng": 216.48728368834892
+      "lng": 216.48728368834892,
+      "kind": "city"
     },
     {
       "id": 37,
@@ -322,7 +350,8 @@
       "faction": "Garicco",
       "link": null,
       "lat": -146.375,
-      "lng": 203.11489529170143
+      "lng": 203.11489529170143,
+      "kind": "capital"
     },
     {
       "id": 38,
@@ -340,7 +369,8 @@
       "faction": "Ostral Song",
       "link": null,
       "lat": -159.125,
-      "lng": 213.48786946854014
+      "lng": 213.48786946854014,
+      "kind": "town"
     },
     {
       "id": 40,
@@ -349,7 +379,8 @@
       "faction": "Purple Lotus Guild",
       "link": null,
       "lat": -164.5625,
-      "lng": 199.99050547940064
+      "lng": 199.99050547940064,
+      "kind": "town"
     },
     {
       "id": 41,
@@ -367,7 +398,8 @@
       "faction": "Navy of the Republic",
       "link": null,
       "lat": -186.25,
-      "lng": 222.79855110919658
+      "lng": 222.79855110919658,
+      "kind": "town"
     },
     {
       "id": 43,
@@ -376,7 +408,8 @@
       "faction": "Silbridge",
       "link": null,
       "lat": -108,
-      "lng": 207.74005394050323
+      "lng": 207.74005394050323,
+      "kind": "capital"
     },
     {
       "id": 44,
@@ -385,7 +418,8 @@
       "faction": "Church of Alastor",
       "link": null,
       "lat": -111.1875,
-      "lng": 214.8636627125491
+      "lng": 214.8636627125491,
+      "kind": "capital"
     },
     {
       "id": 45,
@@ -394,7 +428,8 @@
       "faction": "Gionotti League",
       "link": null,
       "lat": -106.1875,
-      "lng": 218.6743443532055
+      "lng": 218.6743443532055,
+      "kind": "town"
     },
     {
       "id": 46,
@@ -403,7 +438,8 @@
       "faction": "Gionotti League",
       "link": null,
       "lat": -64.9375,
-      "lng": 217.67717562412975
+      "lng": 217.67717562412975,
+      "kind": "town"
     },
     {
       "id": 48,
@@ -412,7 +448,8 @@
       "faction": "Greywatch",
       "link": null,
       "lat": -65.6875,
-      "lng": 90.05786257348618
+      "lng": 90.05786257348618,
+      "kind": "capital"
     },
     {
       "id": 49,
@@ -421,7 +458,8 @@
       "faction": "Blackwater Sirens",
       "link": null,
       "lat": -133.5625,
-      "lng": 195.06015687923514
+      "lng": 195.06015687923514,
+      "kind": "town"
     },
     {
       "id": 50,
@@ -430,7 +468,8 @@
       "faction": "Gionotti League",
       "link": null,
       "lat": -136.625,
-      "lng": 212.16682684075153
+      "lng": 212.16682684075153,
+      "kind": "town"
     },
     {
       "id": 51,
@@ -439,7 +478,8 @@
       "faction": "Church of Alastor",
       "link": null,
       "lat": -112.375,
-      "lng": 220.2443679675365
+      "lng": 220.2443679675365,
+      "kind": "village"
     },
     {
       "id": 52,
@@ -448,7 +488,8 @@
       "faction": "Newlinn Protectorate",
       "link": null,
       "lat": -120,
-      "lng": 219.80668491122674
+      "lng": 219.80668491122674,
+      "kind": "capital"
     },
     {
       "id": 53,
@@ -457,7 +498,8 @@
       "faction": "Amaranta",
       "link": null,
       "lat": -124.375,
-      "lng": 205.27687495419684
+      "lng": 205.27687495419684,
+      "kind": "town"
     },
     {
       "id": 54,
@@ -466,7 +508,8 @@
       "faction": "Amaranta",
       "link": null,
       "lat": -114.40625,
-      "lng": 206.43289918474812
+      "lng": 206.43289918474812,
+      "kind": "town"
     },
     {
       "id": 55,
@@ -475,7 +518,8 @@
       "faction": "Amaranta",
       "link": null,
       "lat": -111.40625,
-      "lng": 209.71350848766397
+      "lng": 209.71350848766397,
+      "kind": "town"
     },
     {
       "id": 56,
@@ -484,7 +528,8 @@
       "faction": "Blackwater Sirens",
       "link": null,
       "lat": -129.09375,
-      "lng": 206.05737442332682
+      "lng": 206.05737442332682,
+      "kind": "village"
     },
     {
       "id": 57,
@@ -493,7 +538,8 @@
       "faction": "Garicco",
       "link": null,
       "lat": -151.65625,
-      "lng": 204.27647223031533
+      "lng": 204.27647223031533,
+      "kind": "village"
     },
     {
       "id": 58,
@@ -502,7 +548,8 @@
       "faction": "Gionotti League",
       "link": null,
       "lat": -92.75,
-      "lng": 223.74187229984682
+      "lng": 223.74187229984682,
+      "kind": "town"
     },
     {
       "id": 59,
@@ -511,7 +558,8 @@
       "faction": "Barony of Evenstorm",
       "link": null,
       "lat": -80.5625,
-      "lng": 226.55382313091755
+      "lng": 226.55382313091755,
+      "kind": "village"
     },
     {
       "id": 61,
@@ -520,7 +568,8 @@
       "faction": "Scattered League",
       "link": null,
       "lat": -134.3125,
-      "lng": 89.3776970296304
+      "lng": 89.3776970296304,
+      "kind": "capital"
     },
     {
       "id": 62,
@@ -529,7 +578,8 @@
       "faction": "Scattered League",
       "link": null,
       "lat": -138.875,
-      "lng": 80.25447877771202
+      "lng": 80.25447877771202,
+      "kind": "village"
     },
     {
       "id": 64,
@@ -538,7 +588,8 @@
       "faction": "Scattered League",
       "link": null,
       "lat": -131.5625,
-      "lng": 60.07092059024879
+      "lng": 60.07092059024879,
+      "kind": "village"
     },
     {
       "id": 65,
@@ -547,7 +598,8 @@
       "faction": "Scattered League",
       "link": null,
       "lat": -145.5625,
-      "lng": 88.12794110471008
+      "lng": 88.12794110471008,
+      "kind": "village"
     },
     {
       "id": 66,
@@ -556,7 +608,8 @@
       "faction": "Scattered League",
       "link": null,
       "lat": -154.625,
-      "lng": 55.270014156533335
+      "lng": 55.270014156533335,
+      "kind": "village"
     },
     {
       "id": 67,
@@ -619,7 +672,8 @@
       "faction": "Scattered League",
       "link": null,
       "lat": -124.25,
-      "lng": 96.05803342604194
+      "lng": 96.05803342604194,
+      "kind": "village"
     },
     {
       "id": 74,
@@ -628,7 +682,8 @@
       "faction": "Greywatch",
       "link": null,
       "lat": -49.9375,
-      "lng": 90.62221754409168
+      "lng": 90.62221754409168,
+      "kind": "village"
     },
     {
       "id": 75,
@@ -637,7 +692,8 @@
       "faction": "Greywatch",
       "link": null,
       "lat": -57.71875,
-      "lng": 85.2794316406564
+      "lng": 85.2794316406564,
+      "kind": "town"
     },
     {
       "id": 76,
@@ -646,7 +702,8 @@
       "faction": "Greywatch",
       "link": null,
       "lat": -67.15625,
-      "lng": 108.68239883083479
+      "lng": 108.68239883083479,
+      "kind": "village"
     },
     {
       "id": 77,
@@ -655,7 +712,8 @@
       "faction": "Western Trading Company",
       "link": null,
       "lat": -31.34375,
-      "lng": 177.24264723822478
+      "lng": 177.24264723822478,
+      "kind": "village"
     },
     {
       "id": 78,
@@ -673,7 +731,8 @@
       "faction": "Kingdom of Zant",
       "link": null,
       "lat": -129.0625,
-      "lng": 135.3045370505256
+      "lng": 135.3045370505256,
+      "kind": "village"
     },
     {
       "id": 80,
@@ -682,7 +741,8 @@
       "faction": "Kingdom of Zant",
       "link": null,
       "lat": -77.90625,
-      "lng": 155.48980376354658
+      "lng": 155.48980376354658,
+      "kind": "town"
     },
     {
       "id": 81,
@@ -691,7 +751,8 @@
       "faction": "Kingdom of Culcain",
       "link": null,
       "lat": -47.5,
-      "lng": 166.05038167229412
+      "lng": 166.05038167229412,
+      "kind": "village"
     },
     {
       "id": 82,
@@ -700,7 +761,18 @@
       "faction": "Ardbreck",
       "link": null,
       "lat": -12.25,
-      "lng": 191.28125838980156
+      "lng": 191.28125838980156,
+      "kind": "village"
+    },
+    {
+      "id": 83,
+      "name": "Cantons of Alastria",
+      "notes": "",
+      "faction": "Alastria",
+      "link": null,
+      "kind": "capital",
+      "lat": -54.25,
+      "lng": 202.74048107189265
     }
   ],
   "factions": {
@@ -758,8 +830,8 @@
     "Garicco": "#a67c00",
     "Barony of Evenstorm": "#5d6d7e",
     "Amaranta": "#d81b60",
-    "Newlinn Protectorate": "#2e8b57",
-    "Gionotti League": "#f06292",
+    "Newlinn Protectorate": "#e8a1db",
+    "Gionotti League": "#003d0c",
     "Druids of Athela": "#6b8e23",
     "Kingdom of Culcain": "#6d0303",
     "Calefar Republic": "#1e6091",
@@ -784,7 +856,7 @@
     "Chalic League": "#239f76",
     "Kingdom of Zant": "#6909c8",
     "Illumined Council": "#c1575d",
-    "Crellan Cult": "#2c035e",
+    "Crellan Cult": "#a785d1",
     "Vashzan Cult": "#000000",
     "Selthian Cult": "#d2bcbf",
     "Zelethani Ruins": "#8f8d8a",

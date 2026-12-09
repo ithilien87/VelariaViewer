@@ -1483,6 +1483,7 @@
     const nameInput = backdrop.querySelector('#pinName');
     const factionSelect = backdrop.querySelector('#pinFaction');
     const notesInput = backdrop.querySelector('#pinNotes');
+    backdrop.querySelector('#pinKind').value = 'other';   // new pins start as "Other"
     if (existingPin) {
       nameInput.value = existingPin.name;
       factionSelect.value = existingPin.faction || '';
