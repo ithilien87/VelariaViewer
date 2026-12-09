@@ -54,8 +54,8 @@
     "Garicco": "#a67c00",
     "Barony of Evenstorm": "#5d6d7e",
     "Amaranta": "#d81b60",
-    "Newlinn Protectorate": "#2e8b57",
-    "Gionotti League": "#f06292",
+    "Newlinn Protectorate": "#e8a1db",
+    "Gionotti League": "#003d0c",
     "Druids of Athela": "#6b8e23",
     "Kingdom of Culcain": "#6d0303",
     "Calefar Republic": "#1e6091",
@@ -331,7 +331,9 @@
       "Republic of Velaria": "Realms and territories",
       "Ruins": "Ruins",
       "Navy of the Republic": "Institutions",
-      "Star Sea Trading Company": "Institutions"
+      "Star Sea Trading Company": "Institutions",
+      "Gionotti League": "Realms and territories",
+      "Newlinn Protectorate": "Realms and territories"
     },
     "logos": {},
     "renames": {
