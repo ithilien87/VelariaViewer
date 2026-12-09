@@ -404,8 +404,9 @@
     width: 34px; height: 43px;
     display: flex; align-items: flex-start; justify-content: center;
     position: relative;
-    transform: scale(var(--k, 1)); transform-origin: 50% 100%;   /* place-type size; the pin's tip stays on the spot */
+    transform: scale(calc(var(--k, 1) * var(--zs, 1))); transform-origin: 50% 100%;   /* place-type size; the pin's tip stays on the spot */
   }
+  .pins-tiny .map-pin .label { display: none; }
   .map-pin .pin-crown { position: absolute; left: 50%; top: -12px; width: 20px; height: 12px; transform: translateX(-50%); filter: none; z-index: 6; }
   /* Leaflet's own CSS gives every <svg> inside the map z-index 200, which
      would paint the pin's teardrop over its badge — so set explicit
@@ -428,7 +429,7 @@
     box-shadow:0 2px 5px rgba(0,0,0,.5); pointer-events:none; }
   .map-pin .label {
     position: absolute;
-    top: 45px; left: 50%; transform: translateX(-50%) scale(calc(1 / var(--k, 1))); transform-origin: 50% 0;
+    top: 45px; left: 50%; transform: translateX(-50%) scale(calc(1 / (var(--k, 1) * var(--zs, 1)))); transform-origin: 50% 0;
     white-space: nowrap;
     font-size: 11px; font-weight: 600;
     color: var(--parchment);
@@ -1286,6 +1287,20 @@
       L.marker([spot.lat, spot.lng], { icon, interactive: false, keyboard: false, zIndexOffset: -10000000 }).addTo(watermarkLayer);
     });
   }
+  /* Pins keep their normal size once you are zoomed in a little, but shrink along with the map
+     when you zoom further out, so they never swamp it. Tweak these two numbers to taste. */
+  const PIN_FULL_ABOVE_FIT = 1.5;   // pins are full size from this many zoom steps above "whole map fits"
+  const PIN_MIN_SCALE = 0.3;        // ...and never get smaller than this fraction of full size
+  function updatePinScale() {
+    const full = map.getBoundsZoom(bounds) + PIN_FULL_ABOVE_FIT;
+    const z = map.getZoom();
+    const zs = z >= full ? 1 : Math.max(PIN_MIN_SCALE, Math.pow(2, z - full));
+    const c = map.getContainer();
+    c.style.setProperty('--zs', zs.toFixed(3));
+    c.classList.toggle('pins-tiny', zs < 0.55);   // hide labels when pins are tiny
+  }
+  map.on('zoom zoomend resize', updatePinScale);
+  map.whenReady(updatePinScale);
   map.on('zoomend', updateWatermarks);
   // While a pinch-zoom is in progress, scale the existing watermarks along
   // with the fingers (they're re-sized properly when the zoom settles), so
