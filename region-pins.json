@@ -83,7 +83,7 @@
     {
       "id": 9,
       "name": "Redwick Haven",
-      "notes": "The town is built on a large promontory in constant danger of sinking into the sea. Many buildings are built on stilts as a result. The benefit of the port is the very deepwater of the bay and large protective sandbanks, providing a perfect dock and shipyard for the Sirens. Guard towers armed with magical artillery (courtesy of Zant) are stationed around the bay.",
+      "notes": "Completely destroyed in 4E 153, the port on Faringer Bay was rebuilt in 4E 242 by Corsair King Artair. The town is built on a large promontory in constant danger of sinking into the sea. Many buildings are built on stilts as a result. The benefit of the port is the very deep water of the bay and large protective sandbanks, providing a perfect dock and shipyard for the Sirens. Guard towers armed with magical artillery (courtesy of Zant) are stationed around the bay.",
       "faction": "Blackwater Sirens",
       "link": null,
       "lat": -158.4375,
@@ -103,7 +103,7 @@
     {
       "id": 11,
       "name": "Kirkmuir",
-      "notes": "In the thirty years since the Amarantan Crusade, Kirkmuir continues to attract a steady flow of migrants from across the continent, seemingly pulled by some unknown devotion to Carel. His missionaries are banned from most cities to avoid another Carelmania.",
+      "notes": "Founded by King Nethius of Alastria in 4E 64, the city of Kirkmuir was intended to act as the capital of a new buffer state between Alastria and Evenstorm one on one side and Velaria on the other. Located in the historic burgh of Amaranta, the “midcoast” region (as it is known) was completely devastated during the Cataclysm.\n\nIn 4E 345 the phenomenon of Carelmania hit the city and a mob overthrew the Prince of Kirkmuir and the Archbishop of Alastor, executing both of them. The city was rapidly repurposed into a vehicle for worship of Carel the Mechanist. In the thirty years since the Amarantan Crusade, Kirkmuir continues to attract a steady flow of migrants from across the continent, seemingly pulled by some unknown devotion to Carel. His missionaries are banned from most cities to avoid another Carelmania.",
       "faction": "Amaranta",
       "link": null,
       "lat": -118.5625,
@@ -123,7 +123,7 @@
     {
       "id": 13,
       "name": "Aldtrey",
-      "notes": "Home to the Leaden Greaves, one of the most feared and respected mercenary groups on the Storm Coast.",
+      "notes": "In the 4E 100s, Highcove raiders were terrorising the Storm Coast. Aldtrey was not a tempting target, mostly consisting of the poor, but it was raided nevertheless. This was to be the making of the Treyans however, who had to rapidly mobilise defences and learn the art of the sword. Aldtrey survived and became home to the Leaden Greaves, one of the most feared and respected mercenary groups on the Storm Coast. In 4E 302, Riccardo Gionotti negotiated Aldtrey’s entry into the League, promising to lower prices for the raw materials required in its forges. In exchange, the Greaves agreed to make themselves available to protect League assets as a priority.",
       "faction": "Gionotti League",
       "link": null,
       "lat": -88.75,
@@ -133,7 +133,7 @@
     {
       "id": 14,
       "name": "Evenstorm",
-      "notes": "Built on a high volcanic outcrop with a steep gradient down to the docks at sea level, the location is both highly defensible and safe from flooding. The barony is renowned for its production of alloys and gemstones from the mines and smelters at Glistenlode. These raw materials come to the city of Evenstorm where they are manufactured into tools, jewellery, weapons and siege equipment.",
+      "notes": "Built on a high volcanic outcrop with a steep gradient down to the docks at sea level, the location is both highly defensible and safe from flooding. The barony is renowned for its production of alloys and gemstones from the mines and smelters at Glistenlode. These raw materials come to the city of Evenstorm where they are manufactured into tools, jewellery, weapons and siege equipment.\n\nNaturally rainy, the city takes the worst of the Storm Coast’s weather. During a downpour, water runs down specially designed channels across the city and into the sea, turning the buildings into a hundred tiny waterfalls and rivulets.\n\nAt the highest point of the city is the Pale Palace, a brooding grey castle, home to the Baron and the government of the barony. Evenstorm boasts some of the oldest architecture in Athela, remaining unconquered, or even besieged, in 500 years since the Athelan Civil War.",
       "faction": "Barony of Evenstorm",
       "link": null,
       "lat": -38.5,
@@ -143,7 +143,7 @@
     {
       "id": 15,
       "name": "Penitence",
-      "notes": "Famed for the Lammerback Arena at the heart of the town.",
+      "notes": "Named for one of the seven Princely Burghs, Penitence was completely rebuilt in the 4E 140s at the command of King Lucas of Alastria after being washed away during Terminatus.  At its heart was the Winter Palace, intended as a second court for the Alastrian monarchy. By 4E 396 the city was still roughly divided into four quarters in a circle: Cecil (after St Cecilia); Zakarias (after St Zakarias); Draxton (after St Drax); and Nethian (after St Nethius). The central palace area is mostly fields and a tumbledown ruin, with only the throne room complete and repurposed as the famous Lammerback Arena run by Isola Lammerback as a gladiatorial centre.",
       "faction": "Penitence",
       "link": null,
       "lat": -17.5,
@@ -153,7 +153,7 @@
     {
       "id": 19,
       "name": "The Cantons of Alastria",
-      "notes": "The Jewel of the North.",
+      "notes": "Known as the Jewel of the North and the five-fold city, Alastria stands on the ancient Zelethani ruin of Jenasah. It is the second largest city in Athela after Velaria and is the home of the Patriarch of the Church of Alastor.",
       "faction": "Alastria",
       "link": "?map=alastria",
       "lat": -3.5,
@@ -163,7 +163,7 @@
     {
       "id": 20,
       "name": "Port Cyrus",
-      "notes": "As well as of the major bishoprics of the Church of Alastor, Port Cyrus is known for its galley-building, timber and related agriculture for rope.",
+      "notes": "As well as being of the major bishoprics of the Church of Alastor, Port Cyrus is known for its galley-building, timber and related agriculture for rope.",
       "faction": "Port Cyrus",
       "link": null,
       "lat": -38.5,
@@ -173,7 +173,7 @@
     {
       "id": 21,
       "name": "Torbeg",
-      "notes": "Torbeg is a fortified trading post with its origins in the Velarian occupation of Highcove pre-Cataclysm. It was occupied by the Gionotti League in 4E 220 after the withdrawal of the Velarian garrisons from Highcove and Silverdark on the orders of Suzerain Logrin Azil.",
+      "notes": "Torbeg is a fortified trading post with its origins in the Velarian occupation of Highcove pre-Cataclysm. It was occupied by the Gionotti League in 4E 220 after the withdrawal of the Velarian garrisons from Highcove and Silverdark on the orders of Suzerain Logrin Azil. As of 4E 396 the town consists of a central fortified tower on a rocky promontory with a tunnel in the cliffs leading to the docks below. Beyond the promontory is a palisade and earthwork semi-circular wall, within which lives a modest population (several thousand) of League merchants, their servants and employees. Around half the population work in local industry and agriculture.",
       "faction": "Gionotti League",
       "link": null,
       "lat": -148.8125,
@@ -269,7 +269,7 @@
     {
       "id": 33,
       "name": "Rosetti",
-      "notes": "The newest League settlement is the timber colony of Rosetti located on the outskirts of the Misten Wildlands. Founded by Marcos Rosetti in 4E 390, the outpost’s purpose is to maximise extraction of resources from the wildlands.",
+      "notes": "The newest League settlement is the timber colony of Rosetti located on the outskirts of the Misten Wildlands. Founded by Marcos Rosetti in 4E 390, the outpost’s purpose is to maximise extraction of resources from the wildlands. The outpost consists of vast timber mills and accommodation for extraction teams and lumberjacks. The operation runs day and night - felling trees until sundown and processing through to dawn. The throughput and quality of the ancient timber is such that Rosetti has overtaken Silbridge as the primary producer in Athela.",
       "faction": "Gionotti League",
       "link": null,
       "lat": -64.25,
@@ -288,7 +288,7 @@
     {
       "id": 35,
       "name": "North Silbridge",
-      "notes": "Silbridge is a river town chiefly known for its timber production on the southern outskirts of the Misten Wildlands. As of 4E 396, the town is divided into the Amarantan half on the south bank and the independent half on the north bank.",
+      "notes": "Silbridge is a river town chiefly known for its timber production on the southern outskirts of the Misten Wildlands. As of 4E 396, the town is divided into the Amarantan half on the south bank and the independent half on the north bank.\n\nAs of 4E 396, the town is divided into the Amarantan half on the south bank and the independent half on the north bank. The Leaden Greaves maintain a garrison in the northern half, funded by the League, whilst Amaranta have fortified the southern half. The bridge itself was sabotaged by the Greaves in their retreat and still lies broken.",
       "faction": "Silbridge",
       "link": null,
       "lat": -93.0625,
@@ -307,7 +307,7 @@
     {
       "id": 37,
       "name": "Silverdark",
-      "notes": "Silverdark is a central mining town surrounded by thirteen separate mines spanning thirty miles of hills. Run by powerful mining families, Silverdark pools its profits with the rest of Highcove and Redwick, forming a collective. What benefits the Sirens benefits all.",
+      "notes": "Silverdark is a central mining town surrounded by thirteen separate mines spanning thirty miles of hills. Run by powerful mining families, Silverdark pools its profits with the rest of Highcove and Redwick, forming a collective. What benefits the Sirens benefits all.\n\nThe Velarians invested in strong defences for Silverdark during the Pax Velaria and the years of the Barla Wars. Each mine was heavily fortified and the roads connecting them to Silverdark built on raised platforms. A protective landwall was also constructed, piecemeal and in stages, between the north of the Silverdark Hills and the Draelan Hills. After the Redalian Blood Pox eliminated many of the Barla the wall was mostly abandoned unfinished. After the end of the Velarian occupation in 4E 215, the Silverdark miners took possession of the impressive military infrastructure, all but guaranteeing their defence against Velaria in the future.",
       "faction": "Blackwater Sirens",
       "link": null,
       "lat": -150,
@@ -386,7 +386,7 @@
     {
       "id": 45,
       "name": "Erethmoor",
-      "notes": "A small village given over to the poor and ill of Alastria to be tended in the Seltharium Hospital.",
+      "notes": "Established as a Velarian administrative and trade centre in the early 4th era, Erethmoor was once home to the viceroys of Alastria and their weekend villas. After the Nethian wars of independence, the town was abandoned by the Velarian elite and granted to the poor of Alastria by Nethius. A major hospital and centre of healing was established there in 4E 249 by James Enritte, a half-Zantish half-Alastrian cleric of Selthia. The Seltharium was still operational and renowned throughout Athela as of 4E 396.",
       "faction": "Erethmoor",
       "link": null,
       "lat": -5.5,
@@ -584,12 +584,12 @@
     {
       "id": 65,
       "name": "Royal Seton",
-      "notes": "",
+      "notes": "A town home to the Blood Setons, one of the four founding families of the Sirens.",
       "faction": "Blackwater Sirens",
       "link": null,
       "lat": -157.125,
       "lng": 40.807093736985195,
-      "kind": "village"
+      "kind": "town"
     },
     {
       "id": 66,
@@ -613,7 +613,7 @@
     {
       "id": 68,
       "name": "Murano",
-      "notes": "",
+      "notes": "A border post named for the Red Muranis, one of the four founding families of the Sirens.",
       "faction": "Blackwater Sirens",
       "link": null,
       "lat": -140.9375,
@@ -623,7 +623,7 @@
     {
       "id": 69,
       "name": "Carellion",
-      "notes": "The city of Carellia was founded in 4E 380 after the end of the Amarantan Crusade. The hierophants of Kirkmuir call it the City of Torque, the intent of which is to provide leverage. In the centre of the town a hole is being slowly dug deep into the heart of Orthis.",
+      "notes": "The city of Carellion was founded in 4E 380 after the end of the Amarantan Crusade. The hierophants of Kirkmuir call it the City of Torque, the intent of which is to provide leverage. In the centre of the town a hole is being slowly dug deep into the heart of Orthis.",
       "faction": "Amaranta",
       "link": null,
       "lat": -121.75,
@@ -987,6 +987,16 @@
       "kind": "village",
       "lat": -133.125,
       "lng": 29.306422530516087
+    },
+    {
+      "id": 107,
+      "name": "Beacon",
+      "notes": "",
+      "faction": "Amaranta",
+      "link": null,
+      "kind": "town",
+      "lat": -114.59375,
+      "lng": 49.86991103458877
     }
   ],
   "factions": {
@@ -3294,92 +3304,6 @@
       ]
     },
     {
-      "id": 20,
-      "faction": "Ardil Canton",
-      "points": [
-        [
-          -3.75,
-          30.37262026797317
-        ],
-        [
-          -4.46875,
-          29.99769349049707
-        ],
-        [
-          -5.84375,
-          29.310327731790892
-        ],
-        [
-          -6.78125,
-          28.497986380592682
-        ],
-        [
-          -8.15625,
-          26.68584028945821
-        ],
-        [
-          -9.90625,
-          24.436279624601625
-        ],
-        [
-          -11.96875,
-          21.71806048789992
-        ],
-        [
-          -16.375,
-          22.99906031094325
-        ],
-        [
-          -18.53125,
-          22.436670144729106
-        ],
-        [
-          -24.96875,
-          25.4985721607839
-        ],
-        [
-          -25.28125,
-          28.46674248246967
-        ],
-        [
-          -24.5,
-          33.684473469012026
-        ],
-        [
-          -23.84375,
-          36.246473115098695
-        ],
-        [
-          -20.03125,
-          36.215229216975686
-        ],
-        [
-          -19.03125,
-          36.215229216975686
-        ],
-        [
-          -12.4375,
-          34.90298549580935
-        ],
-        [
-          -8.25,
-          35.09044888454739
-        ],
-        [
-          -6.34375,
-          34.059400246488124
-        ],
-        [
-          -4.71875,
-          32.46596144221471
-        ],
-        [
-          -4.03125,
-          31.6536200910165
-        ]
-      ]
-    },
-    {
       "id": 21,
       "faction": "Crown Canton",
       "points": [
@@ -3852,64 +3776,6 @@
       ]
     },
     {
-      "id": 30,
-      "faction": "Alastria",
-      "points": [
-        [
-          -20.0625,
-          0.37769702963040785
-        ],
-        [
-          -9.5,
-          18.811596922205197
-        ],
-        [
-          -5.5625,
-          26.810034841695277
-        ],
-        [
-          -5,
-          29.809449061504054
-        ],
-        [
-          -11.875,
-          22.060962326998045
-        ],
-        [
-          -24.9375,
-          24.685449769330724
-        ],
-        [
-          -24.5625,
-          36.74559444481186
-        ],
-        [
-          -7.3125,
-          35.183399538661455
-        ],
-        [
-          -4.6875,
-          33.37125344752698
-        ],
-        [
-          -4.125,
-          32.308960911344705
-        ],
-        [
-          -2.4375,
-          32.12149752260666
-        ],
-        [
-          -0.125,
-          23.935596214378528
-        ],
-        [
-          0.25,
-          -0.3096687290757707
-        ]
-      ]
-    },
-    {
       "id": 31,
       "faction": "Erethmoor",
       "points": [
@@ -4014,6 +3880,430 @@
         [
           -218,
           65.96186098087617
+        ]
+      ]
+    },
+    {
+      "id": 34,
+      "faction": "Ardil Canton",
+      "points": [
+        [
+          -4.59375,
+          30.248965731849875
+        ],
+        [
+          -6.171875,
+          30.10836819029634
+        ],
+        [
+          -7.796875,
+          28.53055133508443
+        ],
+        [
+          -9.84375,
+          26.359100415535366
+        ],
+        [
+          -11.265625,
+          24.359490935662844
+        ],
+        [
+          -12.25,
+          23.00038136731199
+        ],
+        [
+          -15.125,
+          23.98456415818675
+        ],
+        [
+          -17.6875,
+          23.68774712601817
+        ],
+        [
+          -20.65625,
+          24.53133237533939
+        ],
+        [
+          -23,
+          25.593624911521665
+        ],
+        [
+          -25.09375,
+          26.03103948524378
+        ],
+        [
+          -25.390625,
+          27.84318557637825
+        ],
+        [
+          -25.28125,
+          30.358319375280402
+        ],
+        [
+          -25.140625,
+          33.935745710364834
+        ],
+        [
+          -24.484375,
+          35.841623495868326
+        ],
+        [
+          -23.171875,
+          36.09157468085239
+        ],
+        [
+          -20.671875,
+          36.09157468085239
+        ],
+        [
+          -20.40625,
+          36.43537654680682
+        ],
+        [
+          -19.5,
+          38.356876281371825
+        ],
+        [
+          -18.109375,
+          40.37210771030585
+        ],
+        [
+          -16.8125,
+          41.59061973710316
+        ],
+        [
+          -15.203125,
+          42.16863185237881
+        ],
+        [
+          -14.21875,
+          43.32465608293011
+        ],
+        [
+          -13.734375,
+          44.652521753157956
+        ],
+        [
+          -13.0625,
+          45.62108259497121
+        ],
+        [
+          -12.109375,
+          47.24701618215097
+        ],
+        [
+          -11.359375,
+          47.7469185521191
+        ],
+        [
+          -10.046875,
+          46.387808983768245
+        ],
+        [
+          -7.96875,
+          44.77874823043333
+        ],
+        [
+          -6.703125,
+          42.84162654680682
+        ],
+        [
+          -5.734375,
+          41.435651131271456
+        ],
+        [
+          -4.796875,
+          39.76410258169052
+        ],
+        [
+          -5.53125,
+          38.06131013398658
+        ],
+        [
+          -4.765625,
+          37.26270220092089
+        ],
+        [
+          -4.046875,
+          36.30976330816914
+        ],
+        [
+          -3.328125,
+          35.18498297574085
+        ],
+        [
+          -2.703125,
+          34.34139772641963
+        ],
+        [
+          -2.25,
+          32.41989799185463
+        ],
+        [
+          -3.1328125,
+          32.08498103078152
+        ],
+        [
+          -3.90625,
+          32.07717005625077
+        ],
+        [
+          -4.546875,
+          31.545209187581214
+        ]
+      ]
+    },
+    {
+      "id": 35,
+      "faction": "Alastria",
+      "points": [
+        [
+          0.125,
+          -0.06170065411406256
+        ],
+        [
+          -0.0625,
+          12.18590741010512
+        ],
+        [
+          -0.90625,
+          15.341541120528941
+        ],
+        [
+          -0.03125,
+          20.1843453295952
+        ],
+        [
+          -0.28125,
+          22.496393790697795
+        ],
+        [
+          -1.34375,
+          23.746149715618124
+        ],
+        [
+          -1.4375,
+          26.7455639354269
+        ],
+        [
+          -1.6875,
+          31.18219746889406
+        ],
+        [
+          -2.46875,
+          34.36907507744088
+        ],
+        [
+          -4.5625,
+          38.55575742592397
+        ],
+        [
+          -4.5625,
+          40.2116840264434
+        ],
+        [
+          -6.4375,
+          43.304829940621204
+        ],
+        [
+          -9.1875,
+          46.804146530398114
+        ],
+        [
+          -10.9375,
+          48.14763414968746
+        ],
+        [
+          -11.625,
+          47.83519516845738
+        ],
+        [
+          -12.6875,
+          46.05429297544592
+        ],
+        [
+          -13.75,
+          44.24214688431145
+        ],
+        [
+          -15.125,
+          42.67995197816104
+        ],
+        [
+          -17.25,
+          41.68014723822478
+        ],
+        [
+          -18.3125,
+          40.117952332074374
+        ],
+        [
+          -19.1875,
+          38.61824522216999
+        ],
+        [
+          -19.90625,
+          36.21246506669836
+        ],
+        [
+          -21,
+          35.9937577798373
+        ],
+        [
+          -22.5,
+          36.08748947420633
+        ],
+        [
+          -24.375,
+          36.243708964821366
+        ],
+        [
+          -24.6875,
+          34.650270160547954
+        ],
+        [
+          -25.1875,
+          33.15056305064357
+        ],
+        [
+          -25.25,
+          29.901197645850722
+        ],
+        [
+          -25.25,
+          26.995515120410964
+        ],
+        [
+          -25.0625,
+          25.77700309361365
+        ],
+        [
+          -22.71875,
+          24.402271576201294
+        ],
+        [
+          -19.875,
+          23.215003447526982
+        ],
+        [
+          -18.40625,
+          22.465149892574786
+        ],
+        [
+          -16.53125,
+          23.058783956911938
+        ],
+        [
+          -15.15625,
+          23.121271753157956
+        ],
+        [
+          -13.90625,
+          22.93380836441991
+        ],
+        [
+          -12.625,
+          22.496393790697795
+        ],
+        [
+          -11.40625,
+          22.121467013221697
+        ],
+        [
+          -10.6875,
+          23.777393613741125
+        ],
+        [
+          -9,
+          25.49580801050658
+        ],
+        [
+          -8.3125,
+          26.433124954196813
+        ],
+        [
+          -6.84375,
+          28.182783249085276
+        ],
+        [
+          -5.90625,
+          29.08885629465251
+        ],
+        [
+          -4.5625,
+          28.93263680403747
+        ],
+        [
+          -4.65625,
+          27.995319860347223
+        ],
+        [
+          -5.46875,
+          26.933027324164946
+        ],
+        [
+          -6.5625,
+          25.995710380474705
+        ],
+        [
+          -7.21875,
+          25.058393436784456
+        ],
+        [
+          -7.03125,
+          23.433710734388043
+        ],
+        [
+          -7.90625,
+          22.183954809467714
+        ],
+        [
+          -8.625,
+          19.93439414461113
+        ],
+        [
+          -9.875,
+          19.40324787651999
+        ],
+        [
+          -11.78125,
+          18.340955340337715
+        ],
+        [
+          -12.3125,
+          16.24761416609617
+        ],
+        [
+          -12.875,
+          14.123029093731617
+        ],
+        [
+          -13.59375,
+          12.248395206351134
+        ],
+        [
+          -14.09375,
+          10.623712503954707
+        ],
+        [
+          -14.75,
+          9.373956579034385
+        ],
+        [
+          -16.03125,
+          7.561810487899912
+        ],
+        [
+          -17.53125,
+          4.46866457372211
+        ],
+        [
+          -18.71875,
+          2.8439818713256884
+        ],
+        [
+          -19.6875,
+          0.03203104025495662
         ]
       ]
     }
