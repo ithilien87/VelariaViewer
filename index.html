@@ -1077,7 +1077,7 @@
   const sortedFactionNames = () => allFactionNames().sort((a, b) => sortKeyName(a).localeCompare(sortKeyName(b), undefined, { sensitivity: 'base' }));
   const sortedFactionNamesOld = () => Object.keys(FACTIONS_DEFAULT).sort((a, b) => a.replace(/^the\s+/i, '').localeCompare(b.replace(/^the\s+/i, ''), undefined, { sensitivity: 'base' }));
   let defaultFavs = FAVOURITES_FALLBACK.slice();
-  let defaultPins = (MAP_ID !== 'velaria');
+  let defaultPins = true;
   let footprints = {};   // child map id -> {n,s,e,w} : where that map sits on THIS map
   // How the non-favourite factions are grouped in the Faction filter. Names must match FACTIONS_DEFAULT
   // exactly; anything not listed here (e.g. a faction you add later) lands in an "Other" group at the bottom.
@@ -1141,7 +1141,7 @@
     { let lm = null; try { lm = JSON.parse(localStorage.getItem(META_KEY)); } catch (e) { lm = null; } factionMeta = normMeta(lm || pubMeta); }
     // If there's a newer unpublished draft sitting in this browser, prefer it.
     let usedDraft = false;
-    defaultPins = (typeof published.defaultPins === 'boolean') ? published.defaultPins : (MAP_ID !== 'velaria');
+    defaultPins = (typeof published.defaultPins === 'boolean') ? published.defaultPins : true;
     if (draft && typeof draft.defaultPins === 'boolean') defaultPins = draft.defaultPins;
     footprints = Object.assign({}, published.footprints || {}, (draft && draft.footprints) || {});
     if (draft && Array.isArray(draft.pins) && draft.pins.length >= published.pins.length) {
