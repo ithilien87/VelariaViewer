@@ -7,7 +7,8 @@
       "faction": "Republic of Velaria",
       "link": "?map=velaria",
       "lat": -31.234375,
-      "lng": 46.982693932888736
+      "lng": 46.982693932888736,
+      "kind": "capital"
     },
     {
       "id": 2,
@@ -16,7 +17,8 @@
       "faction": "Alastria",
       "link": "?map=alastria",
       "lat": -26.4375,
-      "lng": 48.154340112501544
+      "lng": 48.154340112501544,
+      "kind": "capital"
     },
     {
       "id": 3,
@@ -25,7 +27,8 @@
       "faction": "Zantish Embassy",
       "link": "?map=zantine",
       "lat": -27.59375,
-      "lng": 46.62338910447414
+      "lng": 46.62338910447414,
+      "kind": "capital"
     },
     {
       "id": 4,
@@ -34,7 +37,8 @@
       "faction": "Mournal",
       "link": "?map=guldenport",
       "lat": -29.53125,
-      "lng": 60.61786690579649
+      "lng": 60.61786690579649,
+      "kind": "city"
     },
     {
       "id": 5,
@@ -43,7 +47,8 @@
       "faction": "Mournal",
       "link": null,
       "lat": -32.03125,
-      "lng": 59.0749947371032
+      "lng": 59.0749947371032,
+      "kind": "capital"
     },
     {
       "id": 6,
@@ -52,7 +57,8 @@
       "faction": "Zentan",
       "link": null,
       "lat": -38.609375,
-      "lng": 56.8722175440917
+      "lng": 56.8722175440917,
+      "kind": "capital"
     },
     {
       "id": 7,
@@ -61,7 +67,8 @@
       "faction": "Laurennan Empire",
       "link": null,
       "lat": -41.6875,
-      "lng": 69.77881535108024
+      "lng": 69.77881535108024,
+      "kind": "capital"
     },
     {
       "id": 8,
@@ -205,7 +212,8 @@
       "faction": "Ultima Sar",
       "link": null,
       "lat": -35.875,
-      "lng": 57.0761662974856
+      "lng": 57.0761662974856,
+      "kind": "capital"
     },
     {
       "id": 25,
@@ -214,7 +222,8 @@
       "faction": "Mournal",
       "link": null,
       "lat": -34.328125,
-      "lng": 64.0123116807934
+      "lng": 64.0123116807934,
+      "kind": "town"
     },
     {
       "id": 26,
@@ -223,7 +232,8 @@
       "faction": "Chalic League",
       "link": null,
       "lat": -40.859375,
-      "lng": 51.20103510713028
+      "lng": 51.20103510713028,
+      "kind": "capital"
     },
     {
       "id": 27,
@@ -232,7 +242,8 @@
       "faction": "Amaranta",
       "link": null,
       "lat": -28.3359375,
-      "lng": 48.366568159485325
+      "lng": 48.366568159485325,
+      "kind": "capital"
     },
     {
       "id": 28,
@@ -241,7 +252,8 @@
       "faction": "Blackwater Sirens",
       "link": null,
       "lat": -30.03125,
-      "lng": 47.82751023589307
+      "lng": 47.82751023589307,
+      "kind": "capital"
     },
     {
       "id": 29,
@@ -250,7 +262,8 @@
       "faction": "Barony of Evenstorm",
       "link": null,
       "lat": -26.90625,
-      "lng": 49.13975395705941
+      "lng": 49.13975395705941,
+      "kind": "capital"
     },
     {
       "id": 30,
@@ -259,7 +272,8 @@
       "faction": "Kingdom of Culcain",
       "link": "?map=culcain",
       "lat": -26.578125,
-      "lng": 46.78865062330305
+      "lng": 46.78865062330305,
+      "kind": "capital"
     },
     {
       "id": 31,
@@ -268,7 +282,8 @@
       "faction": "Telladria",
       "link": null,
       "lat": -30.75,
-      "lng": 56.74253130256193
+      "lng": 56.74253130256193,
+      "kind": "capital"
     },
     {
       "id": 32,
@@ -349,7 +364,8 @@
       "faction": "The Commonweal",
       "link": null,
       "lat": -9.28125,
-      "lng": 92.11664653039816
+      "lng": 92.11664653039816,
+      "kind": "capital"
     },
     {
       "id": 41,
@@ -430,7 +446,8 @@
       "faction": "Kylos",
       "link": null,
       "lat": -54.65625,
-      "lng": 87.21400273970033
+      "lng": 87.21400273970033,
+      "kind": "capital"
     },
     {
       "id": 50,
@@ -448,7 +465,8 @@
       "faction": "Crellan Polities",
       "link": null,
       "lat": -35.8125,
-      "lng": 91.00932176106738
+      "lng": 91.00932176106738,
+      "kind": "capital"
     },
     {
       "id": 52,
@@ -466,7 +484,8 @@
       "faction": "Aurelian Marches",
       "link": null,
       "lat": -38.703125,
-      "lng": 92.74335810689433
+      "lng": 92.74335810689433,
+      "kind": "capital"
     },
     {
       "id": 54,
@@ -547,7 +566,8 @@
       "faction": "The Counties",
       "link": null,
       "lat": -43.4375,
-      "lng": 100.67838474926222
+      "lng": 100.67838474926222,
+      "kind": "capital"
     },
     {
       "id": 63,
@@ -565,7 +585,8 @@
       "faction": "Akidea",
       "link": null,
       "lat": -33.6953125,
-      "lng": 101.18649624123483
+      "lng": 101.18649624123483,
+      "kind": "capital"
     },
     {
       "id": 65,
@@ -574,7 +595,8 @@
       "faction": "Mazila",
       "link": null,
       "lat": -34.578125,
-      "lng": 103.95939219965182
+      "lng": 103.95939219965182,
+      "kind": "capital"
     },
     {
       "id": 66,
@@ -592,7 +614,8 @@
       "faction": "Korgotha",
       "link": null,
       "lat": -32.3125,
-      "lng": 110.10579624914425
+      "lng": 110.10579624914425,
+      "kind": "capital"
     },
     {
       "id": 68,
@@ -601,7 +624,8 @@
       "faction": "Talarak",
       "link": null,
       "lat": -37.03125,
-      "lng": 114.63616147698042
+      "lng": 114.63616147698042,
+      "kind": "capital"
     },
     {
       "id": 69,
@@ -610,7 +634,8 @@
       "faction": "Taloshan",
       "link": null,
       "lat": -31.90625,
-      "lng": 114.27685664856585
+      "lng": 114.27685664856585,
+      "kind": "capital"
     },
     {
       "id": 70,
@@ -619,7 +644,8 @@
       "faction": "Crismere",
       "link": null,
       "lat": -30.03125,
-      "lng": 115.6828320641012
+      "lng": 115.6828320641012,
+      "kind": "capital"
     },
     {
       "id": 71,
@@ -628,7 +654,8 @@
       "faction": "Akatal",
       "link": null,
       "lat": -34.109375,
-      "lng": 116.55766121154542
+      "lng": 116.55766121154542,
+      "kind": "capital"
     },
     {
       "id": 72,
@@ -637,7 +664,8 @@
       "faction": "Malabat",
       "link": null,
       "lat": -29.953125,
-      "lng": 118.96344136701705
+      "lng": 118.96344136701705,
+      "kind": "capital"
     },
     {
       "id": 73,
@@ -646,7 +674,8 @@
       "faction": "Nulwick",
       "link": null,
       "lat": -37.1875,
-      "lng": 121.73839422996139
+      "lng": 121.73839422996139,
+      "kind": "capital"
     },
     {
       "id": 74,
@@ -682,7 +711,8 @@
       "faction": "Forstal",
       "link": null,
       "lat": -39.96875,
-      "lng": 130.57079969667123
+      "lng": 130.57079969667123,
+      "kind": "capital"
     },
     {
       "id": 78,
@@ -700,7 +730,8 @@
       "faction": "Xatlan",
       "link": null,
       "lat": -46.375,
-      "lng": 124.79953961326919
+      "lng": 124.79953961326919,
+      "kind": "capital"
     },
     {
       "id": 80,
@@ -763,7 +794,8 @@
       "faction": "Laurenna Glisana",
       "link": null,
       "lat": -56.1875,
-      "lng": 106.77181039629352
+      "lng": 106.77181039629352,
+      "kind": "capital"
     },
     {
       "id": 87,
@@ -817,7 +849,8 @@
       "faction": "Arquetash",
       "link": null,
       "lat": -82.96875,
-      "lng": 106.95800459461725
+      "lng": 106.95800459461725,
+      "kind": "capital"
     },
     {
       "id": 93,
@@ -862,7 +895,8 @@
       "faction": "Khal'maraz",
       "link": null,
       "lat": -24.0625,
-      "lng": 121.14349707708703
+      "lng": 121.14349707708703,
+      "kind": "capital"
     },
     {
       "id": 98,
@@ -889,7 +923,8 @@
       "faction": "Khal'maraz",
       "link": null,
       "lat": -27.9375,
-      "lng": 63.06077927068827
+      "lng": 63.06077927068827,
+      "kind": "town"
     },
     {
       "id": 101,
@@ -907,7 +942,8 @@
       "faction": "Zentan",
       "link": null,
       "lat": -41.3125,
-      "lng": 61.43357954403271
+      "lng": 61.43357954403271,
+      "kind": "town"
     },
     {
       "id": 103,
@@ -916,7 +952,8 @@
       "faction": "Zentan",
       "link": null,
       "lat": -38.515625,
-      "lng": 58.52789701859297
+      "lng": 58.52789701859297,
+      "kind": "city"
     },
     {
       "id": 104,
@@ -925,7 +962,8 @@
       "faction": "Zentan",
       "link": null,
       "lat": -37.8125,
-      "lng": 53.70071475858819
+      "lng": 53.70071475858819,
+      "kind": "city"
     },
     {
       "id": 105,
@@ -934,7 +972,8 @@
       "faction": "Mournal",
       "link": null,
       "lat": -34.421875,
-      "lng": 59.85576268882079
+      "lng": 59.85576268882079,
+      "kind": "city"
     },
     {
       "id": 106,
@@ -943,7 +982,8 @@
       "faction": "Ultima Sar",
       "link": null,
       "lat": -36.8125,
-      "lng": 52.780115050879516
+      "lng": 52.780115050879516,
+      "kind": "town"
     },
     {
       "id": 107,
@@ -952,7 +992,8 @@
       "faction": "Navy of the Republic",
       "link": null,
       "lat": -32.484375,
-      "lng": 50.7648836219455
+      "lng": 50.7648836219455,
+      "kind": "town"
     },
     {
       "id": 108,
@@ -961,7 +1002,8 @@
       "faction": "Chalic League",
       "link": null,
       "lat": -40.96875,
-      "lng": 52.85667186849258
+      "lng": 52.85667186849258,
+      "kind": "town"
     },
     {
       "id": 109,
@@ -1024,7 +1066,8 @@
       "faction": "Sulterax Zagritat",
       "link": null,
       "lat": -42.3515625,
-      "lng": 80.6941043283556
+      "lng": 80.6941043283556,
+      "kind": "capital"
     },
     {
       "id": 117,
@@ -1186,7 +1229,8 @@
       "faction": "Illicom",
       "link": null,
       "lat": -41.359375,
-      "lng": 114.67006274253342
+      "lng": 114.67006274253342,
+      "kind": "capital"
     },
     {
       "id": 135,
@@ -1195,7 +1239,8 @@
       "faction": "Golland",
       "link": null,
       "lat": -42.625,
-      "lng": 112.92040444764496
+      "lng": 112.92040444764496,
+      "kind": "capital"
     },
     {
       "id": 136,
@@ -1204,7 +1249,8 @@
       "faction": "Rex",
       "link": null,
       "lat": -43.890625,
-      "lng": 111.51442903210959
+      "lng": 111.51442903210959,
+      "kind": "capital"
     },
     {
       "id": 137,
@@ -1213,7 +1259,8 @@
       "faction": "Artessa",
       "link": null,
       "lat": -44.796875,
-      "lng": 109.23362446913
+      "lng": 109.23362446913,
+      "kind": "capital"
     },
     {
       "id": 138,
@@ -1240,7 +1287,8 @@
       "faction": "Ardbreck",
       "link": null,
       "lat": -25.171875,
-      "lng": 48.12390013667221
+      "lng": 48.12390013667221,
+      "kind": "capital"
     },
     {
       "id": 141,
@@ -1249,7 +1297,8 @@
       "faction": "Gionotti League",
       "link": null,
       "lat": -27.7265625,
-      "lng": 48.858131742562904
+      "lng": 48.858131742562904,
+      "kind": "capital"
     }
   ],
   "factions": {
@@ -1260,55 +1309,55 @@
     "Cutpurse Crew": "#be682c",
     "Blackwater Sirens": "#080b0d",
     "Baron Sand": "#d0a038",
-    "Deadman's Doors": "#b59e34",
+    "Deadman's Doors": "#715d04",
     "Dock 3 Lads": "#d0c938",
     "Mudbay Stags": "#bbc741",
     "Crystal Cutters": "#9cbe2c",
-    "Maskers": "#96c741",
+    "Maskers": "#2306b7",
     "Loopers": "#84d038",
     "Backyard Briscoes": "#42eff5",
     "Westend Skinners": "#f5ef42",
     "Gimlets": "#661755",
     "Oxbow Holdings": "#b07c1c",
     "Musician's Guild": "#eaa5f0",
-    "Noctal Song": "#5bd038",
+    "Noctal Song": "#092301",
     "Scattered League": "#4dc741",
-    "Glimmershade Syndicate": "#2cbe33",
+    "Glimmershade Syndicate": "#07245f",
     "Dusty Gals": "#ab06d4",
     "Red Pilgrims": "#f70a3d",
-    "Velarian Army": "#38d069",
+    "Velarian Army": "#bb8e11",
     "Guilds Mercantile": "#34b56f",
-    "Navy of the Republic": "#38d092",
+    "Navy of the Republic": "#056ab8",
     "Purple Lotus Guild": "#9336ad",
     "Guild of St Gregor": "#2cbeaa",
     "Khalmara Guild": "#41c7c7",
     "Noble College of Bankers": "#38bbd0",
-    "Fort Izle Prison": "#3492b5",
+    "Fort Izle Prison": "#412906",
     "Church of Alastor": "#3892d0",
     "Broken Tower Guild": "#417ec7",
-    "Culcainian Consulate": "#2c5abe",
-    "Library of Velaria": "#4159c7",
-    "Star Sea Trading Company": "#383fd0",
+    "Culcainian Consulate": "#500215",
+    "Library of Velaria": "#afb8e4",
+    "Star Sea Trading Company": "#1f27c1",
     "Ostral Song": "#4034b5",
     "Zantish Embassy": "#5b38d0",
-    "Evenstorm Consulate": "#7241c7",
+    "Evenstorm Consulate": "#4c4a4f",
     "Amarantan Embassy": "#752cbe",
-    "Sailors": "#9641c7",
+    "Sailors": "#0a07c0",
     "Ferrymen": "#54493d",
-    "Stonecutters": "#aa34b5",
-    "Polderfolk": "#d038c9",
-    "Underwriters": "#c741af",
+    "Stonecutters": "#474a57",
+    "Polderfolk": "#342213",
+    "Underwriters": "#4c479a",
     "Vintners": "#be2c8f",
-    "Chandlers": "#c7418a",
+    "Chandlers": "#a8a3a6",
     "Shipwrights": "#d03876",
-    "Scriveners": "#b53457",
+    "Scriveners": "#e1da09",
     "Kirkmuir Mechanistic": "#d0384d",
-    "Republic of Velaria": "#c0392b",
+    "Republic of Velaria": "#fff700",
     "Garicco": "#a67c00",
     "Barony of Evenstorm": "#5d6d7e",
     "Amaranta": "#d81b60",
-    "Newlinn Protectorate": "#2e8b57",
-    "Gionotti League": "#f06292",
+    "Newlinn Protectorate": "#e8a1db",
+    "Gionotti League": "#003d0c",
     "Druids of Athela": "#6b8e23",
     "Kingdom of Culcain": "#6d0303",
     "Calefar Republic": "#1e6091",
@@ -1333,7 +1382,7 @@
     "Chalic League": "#239f76",
     "Kingdom of Zant": "#6909c8",
     "Illumined Council": "#c1575d",
-    "Crellan Cult": "#2c035e",
+    "Crellan Cult": "#a785d1",
     "Vashzan Cult": "#000000",
     "Selthian Cult": "#d2bcbf",
     "Zelethani Ruins": "#8f8d8a",
@@ -1368,9 +1417,9 @@
     "Forstal": "#dcbd6f",
     "Isfatari City States": "#031c0a",
     "Arquetash": "#62a300",
-    "Western Trading Company": "#7c0e19",
+    "Western Trading Company": "#c34b57",
     "The Arcaneum": "#14b37e",
-    "Bank of Culcain": "#82692b",
+    "Bank of Culcain": "#9a7a28",
     "Bluestone Company": "#354d5f",
     "Chartered Institute of Finders": "#2f2272",
     "Ghorian Cult": "#000000",
@@ -1380,7 +1429,7 @@
     "House Dubois": "#4e6cc6",
     "House Moreau": "#a13d1b",
     "House Laurent": "#08772d",
-    "The Monopoly": "#c35067",
+    "The Monopoly": "#06e0c6",
     "Mistolic Cult": "#19f0c5",
     "Marble Spire": "#c7c5c2",
     "Tellurian Cult": "#080231",
@@ -1397,7 +1446,9 @@
     "Illicom": "#467e86",
     "Rex": "#7229ae",
     "Golland": "#ba1c1c",
-    "Ruins": "#4d4d4c"
+    "Ruins": "#4d4d4c",
+    "Prime Ruins": "#545454",
+    "Linnkeepers": "#d97a20"
   },
   "territories": [
     {
