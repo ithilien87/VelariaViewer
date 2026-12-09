@@ -7,7 +7,8 @@
       "faction": "Republic of Velaria",
       "link": "?map=velaria",
       "lat": -200.40625,
-      "lng": 46.338526793294946
+      "lng": 46.338526793294946,
+      "kind": "capital"
     },
     {
       "id": 2,
@@ -16,7 +17,8 @@
       "faction": "Purple Lotus Guild",
       "link": null,
       "lat": -194.375,
-      "lng": 33.11819030527706
+      "lng": 33.11819030527706,
+      "kind": "town"
     },
     {
       "id": 3,
@@ -25,7 +27,8 @@
       "faction": "Guild of St Gregor",
       "link": null,
       "lat": -197.625,
-      "lng": 61.488345414945506
+      "lng": 61.488345414945506,
+      "kind": "town"
     },
     {
       "id": 4,
@@ -34,7 +37,8 @@
       "faction": "Ruins",
       "link": null,
       "lat": -201.125,
-      "lng": 28.932203570771048
+      "lng": 28.932203570771048,
+      "kind": "village"
     },
     {
       "id": 5,
@@ -43,7 +47,8 @@
       "faction": "Ostral Song",
       "link": null,
       "lat": -183.59375,
-      "lng": 51.30769172093039
+      "lng": 51.30769172093039,
+      "kind": "town"
     },
     {
       "id": 6,
@@ -52,7 +57,8 @@
       "faction": "Ostral Song",
       "link": null,
       "lat": -187.3125,
-      "lng": 55.931788643135604
+      "lng": 55.931788643135604,
+      "kind": "town"
     },
     {
       "id": 7,
@@ -61,7 +67,8 @@
       "faction": "Garicco",
       "link": null,
       "lat": -166.40625,
-      "lng": 43.619727978279016
+      "lng": 43.619727978279016,
+      "kind": "city"
     },
     {
       "id": 8,
@@ -70,7 +77,8 @@
       "faction": "Blackwater Sirens",
       "link": null,
       "lat": -153.25,
-      "lng": 42.30050370983396
+      "lng": 42.30050370983396,
+      "kind": "capital"
     },
     {
       "id": 9,
@@ -79,7 +87,8 @@
       "faction": "Blackwater Sirens",
       "link": null,
       "lat": -158.4375,
-      "lng": 56.98513582764778
+      "lng": 56.98513582764778,
+      "kind": "city"
     },
     {
       "id": 10,
@@ -88,7 +97,8 @@
       "faction": "Navy of the Republic",
       "link": "?map=redalia",
       "lat": -189.6875,
-      "lng": 91.47839935544874
+      "lng": 91.47839935544874,
+      "kind": "town"
     },
     {
       "id": 11,
@@ -97,7 +107,8 @@
       "faction": "Amaranta",
       "link": null,
       "lat": -118.5625,
-      "lng": 44.42845701829803
+      "lng": 44.42845701829803,
+      "kind": "capital"
     },
     {
       "id": 12,
@@ -106,7 +117,8 @@
       "faction": "Newlinn Protectorate",
       "link": null,
       "lat": -118.8125,
-      "lng": 63.862161650809085
+      "lng": 63.862161650809085,
+      "kind": "town"
     },
     {
       "id": 13,
@@ -115,7 +127,8 @@
       "faction": "Gionotti League",
       "link": null,
       "lat": -88.75,
-      "lng": 61.30016200472242
+      "lng": 61.30016200472242,
+      "kind": "capital"
     },
     {
       "id": 14,
@@ -124,7 +137,8 @@
       "faction": "Barony of Evenstorm",
       "link": null,
       "lat": -38.5,
-      "lng": 85.86136840680014
+      "lng": 85.86136840680014,
+      "kind": "capital"
     },
     {
       "id": 15,
@@ -133,7 +147,8 @@
       "faction": "Penitence",
       "link": null,
       "lat": -17.5,
-      "lng": 48.92749292173332
+      "lng": 48.92749292173332,
+      "kind": "city"
     },
     {
       "id": 19,
@@ -142,7 +157,8 @@
       "faction": "Alastria",
       "link": "?map=alastria",
       "lat": -3.5,
-      "lng": 29.24575309361365
+      "lng": 29.24575309361365,
+      "kind": "capital"
     },
     {
       "id": 20,
@@ -151,7 +167,8 @@
       "faction": "Port Cyrus",
       "link": null,
       "lat": -38.5,
-      "lng": 30.85718251918371
+      "lng": 30.85718251918371,
+      "kind": "town"
     },
     {
       "id": 21,
@@ -160,7 +177,8 @@
       "faction": "Gionotti League",
       "link": null,
       "lat": -148.8125,
-      "lng": 53.08762981737714
+      "lng": 53.08762981737714,
+      "kind": "town"
     },
     {
       "id": 22,
@@ -169,7 +187,8 @@
       "faction": "Purple Lotus Guild",
       "link": null,
       "lat": -196.8125,
-      "lng": 39.495106294652516
+      "lng": 39.495106294652516,
+      "kind": "town"
     },
     {
       "id": 23,
@@ -178,7 +197,8 @@
       "faction": "Druids of Athela",
       "link": null,
       "lat": -176.3125,
-      "lng": 13.118373361586826
+      "lng": 13.118373361586826,
+      "kind": "village"
     },
     {
       "id": 24,
@@ -187,7 +207,8 @@
       "faction": "Druids of Athela",
       "link": null,
       "lat": -3,
-      "lng": 22.929726208712346
+      "lng": 22.929726208712346,
+      "kind": "village"
     },
     {
       "id": 25,
@@ -196,7 +217,8 @@
       "faction": null,
       "link": null,
       "lat": -191.0625,
-      "lng": 57.4031685521191
+      "lng": 57.4031685521191,
+      "kind": "village"
     },
     {
       "id": 26,
@@ -205,7 +227,8 @@
       "faction": "Blackwater Sirens",
       "link": null,
       "lat": -181,
-      "lng": 80.7384918599933
+      "lng": 80.7384918599933,
+      "kind": "village"
     },
     {
       "id": 29,
@@ -250,7 +273,8 @@
       "faction": "Gionotti League",
       "link": null,
       "lat": -64.25,
-      "lng": 64.73414732357509
+      "lng": 64.73414732357509,
+      "kind": "town"
     },
     {
       "id": 34,
@@ -268,7 +292,8 @@
       "faction": "Silbridge",
       "link": null,
       "lat": -93.0625,
-      "lng": 39.21355120080292
+      "lng": 39.21355120080292,
+      "kind": "city"
     },
     {
       "id": 36,
@@ -286,7 +311,8 @@
       "faction": "Blackwater Sirens",
       "link": null,
       "lat": -150,
-      "lng": 21.746021576201294
+      "lng": 21.746021576201294,
+      "kind": "town"
     },
     {
       "id": 38,
@@ -295,7 +321,8 @@
       "faction": "Barony of Evenstorm",
       "link": null,
       "lat": -45.9375,
-      "lng": 62.24111566709982
+      "lng": 62.24111566709982,
+      "kind": "town"
     },
     {
       "id": 39,
@@ -313,7 +340,8 @@
       "faction": "Amaranta",
       "link": null,
       "lat": -131.5,
-      "lng": 35.74469136701707
+      "lng": 35.74469136701707,
+      "kind": "town"
     },
     {
       "id": 41,
@@ -322,7 +350,8 @@
       "faction": "Amaranta",
       "link": null,
       "lat": -111.125,
-      "lng": 34.307472053358694
+      "lng": 34.307472053358694,
+      "kind": "town"
     },
     {
       "id": 42,
@@ -331,7 +360,8 @@
       "faction": "Amaranta",
       "link": null,
       "lat": -104.3125,
-      "lng": 39.993861511746175
+      "lng": 39.993861511746175,
+      "kind": "town"
     },
     {
       "id": 43,
@@ -340,7 +370,8 @@
       "faction": "Church of Alastor",
       "link": null,
       "lat": -106.6875,
-      "lng": 64.23912645520048
+      "lng": 64.23912645520048,
+      "kind": "village"
     },
     {
       "id": 44,
@@ -349,7 +380,8 @@
       "faction": "Gionotti League",
       "link": null,
       "lat": -14.75,
-      "lng": 52.866347538425515
+      "lng": 52.866347538425515,
+      "kind": "town"
     },
     {
       "id": 45,
@@ -358,7 +390,8 @@
       "faction": "Erethmoor",
       "link": null,
       "lat": -5.5,
-      "lng": 35.99464255200113
+      "lng": 35.99464255200113,
+      "kind": "village"
     },
     {
       "id": 46,
@@ -367,7 +400,8 @@
       "faction": "Calefar Republic",
       "link": null,
       "lat": -9.3125,
-      "lng": 6.625378316373503
+      "lng": 6.625378316373503,
+      "kind": "town"
     },
     {
       "id": 47,
@@ -376,7 +410,8 @@
       "faction": "Gionotti League",
       "link": null,
       "lat": -221.1875,
-      "lng": 19.68243544209674
+      "lng": 19.68243544209674,
+      "kind": "town"
     },
     {
       "id": 48,
@@ -385,7 +420,8 @@
       "faction": "Barony of Evenstorm",
       "link": null,
       "lat": -41.875,
-      "lng": 76.23716165080909
+      "lng": 76.23716165080909,
+      "kind": "village"
     },
     {
       "id": 49,
@@ -394,7 +430,8 @@
       "faction": "Kingdom of Culcain",
       "link": null,
       "lat": -1.6875,
-      "lng": 3.7513180054302424
+      "lng": 3.7513180054302424,
+      "kind": "village"
     },
     {
       "id": 50,
@@ -403,7 +440,8 @@
       "faction": "Guild of St Gregor",
       "link": null,
       "lat": -191.84375,
-      "lng": 64.42934789233885
+      "lng": 64.42934789233885,
+      "kind": "village"
     },
     {
       "id": 51,
@@ -412,7 +450,8 @@
       "faction": "Republic of Velaria",
       "link": null,
       "lat": -211.5625,
-      "lng": 63.68132490048421
+      "lng": 63.68132490048421,
+      "kind": "village"
     },
     {
       "id": 52,
@@ -421,7 +460,8 @@
       "faction": "Republic of Velaria",
       "link": null,
       "lat": -211.3125,
-      "lng": 70.18005571006991
+      "lng": 70.18005571006991,
+      "kind": "village"
     },
     {
       "id": 53,
@@ -430,7 +470,8 @@
       "faction": "Republic of Velaria",
       "link": null,
       "lat": -201.78125,
-      "lng": 52.49600937244731
+      "lng": 52.49600937244731,
+      "kind": "village"
     },
     {
       "id": 54,
@@ -439,7 +480,8 @@
       "faction": "Republic of Velaria",
       "link": null,
       "lat": -197.28125,
-      "lng": 42.99786434305284
+      "lng": 42.99786434305284,
+      "kind": "village"
     },
     {
       "id": 55,
@@ -448,7 +490,8 @@
       "faction": "Republic of Velaria",
       "link": null,
       "lat": -194.46875,
-      "lng": 56.245277147208284
+      "lng": 56.245277147208284,
+      "kind": "village"
     },
     {
       "id": 56,
@@ -466,7 +509,8 @@
       "faction": "Republic of Velaria",
       "link": null,
       "lat": -188.25,
-      "lng": 40.27767430008276
+      "lng": 40.27767430008276,
+      "kind": "village"
     },
     {
       "id": 58,
@@ -475,7 +519,8 @@
       "faction": "Republic of Velaria",
       "link": null,
       "lat": -186.34375,
-      "lng": 36.24721144221471
+      "lng": 36.24721144221471,
+      "kind": "town"
     },
     {
       "id": 59,
@@ -484,7 +529,8 @@
       "faction": "Republic of Velaria",
       "link": null,
       "lat": -185.59375,
-      "lng": 46.93262460028349
+      "lng": 46.93262460028349,
+      "kind": "village"
     },
     {
       "id": 60,
@@ -493,7 +539,8 @@
       "faction": "Republic of Velaria",
       "link": null,
       "lat": -183.78125,
-      "lng": 40.027723115098695
+      "lng": 40.027723115098695,
+      "kind": "village"
     },
     {
       "id": 61,
@@ -502,7 +549,8 @@
       "faction": "Star Sea Trading Company",
       "link": null,
       "lat": -183,
-      "lng": 44.99404456805593
+      "lng": 44.99404456805593,
+      "kind": "town"
     },
     {
       "id": 62,
@@ -520,7 +568,8 @@
       "faction": "Republic of Velaria",
       "link": null,
       "lat": -180.1875,
-      "lng": 35.681459141778035
+      "lng": 35.681459141778035,
+      "kind": "village"
     },
     {
       "id": 64,
@@ -529,7 +578,8 @@
       "faction": "Republic of Velaria",
       "link": null,
       "lat": -193.6875,
-      "lng": 45.93062318463015
+      "lng": 45.93062318463015,
+      "kind": "village"
     },
     {
       "id": 65,
@@ -538,7 +588,8 @@
       "faction": "Blackwater Sirens",
       "link": null,
       "lat": -157.125,
-      "lng": 40.807093736985195
+      "lng": 40.807093736985195,
+      "kind": "village"
     },
     {
       "id": 66,
@@ -547,7 +598,8 @@
       "faction": "Blackwater Sirens",
       "link": null,
       "lat": -151.375,
-      "lng": 40.27594746889406
+      "lng": 40.27594746889406,
+      "kind": "town"
     },
     {
       "id": 67,
@@ -565,7 +617,8 @@
       "faction": "Blackwater Sirens",
       "link": null,
       "lat": -140.9375,
-      "lng": 37.027424123126096
+      "lng": 37.027424123126096,
+      "kind": "village"
     },
     {
       "id": 69,
@@ -574,7 +627,8 @@
       "faction": "Amaranta",
       "link": null,
       "lat": -121.75,
-      "lng": 40.400721699445356
+      "lng": 40.400721699445356,
+      "kind": "town"
     },
     {
       "id": 70,
@@ -583,7 +637,8 @@
       "faction": "Garicco",
       "link": null,
       "lat": -172.34375,
-      "lng": 42.18264290591446
+      "lng": 42.18264290591446,
+      "kind": "village"
     },
     {
       "id": 71,
@@ -592,7 +647,8 @@
       "faction": "Garicco",
       "link": null,
       "lat": -165.3125,
-      "lng": 41.74522833219235
+      "lng": 41.74522833219235,
+      "kind": "town"
     },
     {
       "id": 72,
@@ -601,7 +657,8 @@
       "faction": "Garicco",
       "link": null,
       "lat": -167.625,
-      "lng": 35.121521930114625
+      "lng": 35.121521930114625,
+      "kind": "village"
     },
     {
       "id": 73,
@@ -619,7 +676,8 @@
       "faction": "Garicco",
       "link": null,
       "lat": -165.625,
-      "lng": 38.52710682552251
+      "lng": 38.52710682552251,
+      "kind": "village"
     },
     {
       "id": 75,
@@ -628,7 +686,8 @@
       "faction": "Garicco",
       "link": null,
       "lat": -163.4375,
-      "lng": 30.247473822925357
+      "lng": 30.247473822925357,
+      "kind": "village"
     },
     {
       "id": 76,
@@ -637,7 +696,8 @@
       "faction": "Garicco",
       "link": null,
       "lat": -169.71875,
-      "lng": 40.77737530811015
+      "lng": 40.77737530811015,
+      "kind": "village"
     },
     {
       "id": 77,
@@ -646,7 +706,8 @@
       "faction": "Gionotti League",
       "link": null,
       "lat": -86.78125,
-      "lng": 41.77609391394186
+      "lng": 41.77609391394186,
+      "kind": "village"
     },
     {
       "id": 78,
@@ -655,7 +716,8 @@
       "faction": "Gionotti League",
       "link": null,
       "lat": -87.125,
-      "lng": 48.83721488974169
+      "lng": 48.83721488974169,
+      "kind": "village"
     },
     {
       "id": 79,
@@ -664,7 +726,8 @@
       "faction": "Gionotti League",
       "link": null,
       "lat": -82.6875,
-      "lng": 61.99089599952811
+      "lng": 61.99089599952811,
+      "kind": "village"
     },
     {
       "id": 80,
@@ -673,7 +736,8 @@
       "faction": "Penitence",
       "link": null,
       "lat": -14.46875,
-      "lng": 45.7768139354269
+      "lng": 45.7768139354269,
+      "kind": "village"
     },
     {
       "id": 81,
@@ -682,7 +746,8 @@
       "faction": "Ardil Canton",
       "link": null,
       "lat": -12.40625,
-      "lng": 23.874841351198206
+      "lng": 23.874841351198206,
+      "kind": "village"
     },
     {
       "id": 82,
@@ -691,7 +756,8 @@
       "faction": "Ardil Canton",
       "link": null,
       "lat": -9.125,
-      "lng": 27.124206755991054
+      "lng": 27.124206755991054,
+      "kind": "village"
     },
     {
       "id": 83,
@@ -700,7 +766,8 @@
       "faction": "Ardil Canton",
       "link": null,
       "lat": -15.46875,
-      "lng": 28.56142606964943
+      "lng": 28.56142606964943,
+      "kind": "town"
     },
     {
       "id": 84,
@@ -709,7 +776,8 @@
       "faction": "Shield Canton",
       "link": null,
       "lat": -6.15625,
-      "lng": 23.593646268091135
+      "lng": 23.593646268091135,
+      "kind": "village"
     },
     {
       "id": 85,
@@ -718,7 +786,8 @@
       "faction": "Calefar Republic",
       "link": null,
       "lat": -13.53125,
-      "lng": 6.249078616574227
+      "lng": 6.249078616574227,
+      "kind": "village"
     },
     {
       "id": 86,
@@ -727,7 +796,8 @@
       "faction": "Port Cyrus",
       "link": null,
       "lat": -28.34375,
-      "lng": 25.683710734388043
+      "lng": 25.683710734388043,
+      "kind": "town"
     },
     {
       "id": 87,
@@ -736,7 +806,8 @@
       "faction": "Port Cyrus",
       "link": null,
       "lat": -50.5625,
-      "lng": 35.46305084688959
+      "lng": 35.46305084688959,
+      "kind": "village"
     },
     {
       "id": 88,
@@ -745,7 +816,8 @@
       "faction": "Gionotti League",
       "link": null,
       "lat": -94.25,
-      "lng": 51.86737875563714
+      "lng": 51.86737875563714,
+      "kind": "village"
     },
     {
       "id": 89,
@@ -754,7 +826,8 @@
       "faction": "Amaranta",
       "link": null,
       "lat": -98.15625,
-      "lng": 35.5591195601465
+      "lng": 35.5591195601465,
+      "kind": "village"
     },
     {
       "id": 90,
@@ -763,7 +836,8 @@
       "faction": "Amaranta",
       "link": null,
       "lat": -114,
-      "lng": 46.4321669595091
+      "lng": 46.4321669595091,
+      "kind": "village"
     },
     {
       "id": 91,
@@ -772,7 +846,8 @@
       "faction": "Amaranta",
       "link": null,
       "lat": -114.78125,
-      "lng": 42.68289918474812
+      "lng": 42.68289918474812,
+      "kind": "village"
     },
     {
       "id": 92,
@@ -781,7 +856,8 @@
       "faction": "Newlinn Protectorate",
       "link": null,
       "lat": -117.03125,
-      "lng": 52.74343438035674
+      "lng": 52.74343438035674,
+      "kind": "village"
     },
     {
       "id": 93,
@@ -790,7 +866,8 @@
       "faction": "Newlinn Protectorate",
       "link": null,
       "lat": -113.0625,
-      "lng": 53.21209285220186
+      "lng": 53.21209285220186,
+      "kind": "village"
     },
     {
       "id": 94,
@@ -799,7 +876,8 @@
       "faction": "Newlinn Protectorate",
       "link": null,
       "lat": -109.75,
-      "lng": 56.11777537764161
+      "lng": 56.11777537764161,
+      "kind": "village"
     },
     {
       "id": 95,
@@ -808,16 +886,8 @@
       "faction": "Amaranta",
       "link": null,
       "lat": -124.90625,
-      "lng": 35.621778208948285
-    },
-    {
-      "id": 96,
-      "name": "Ording",
-      "notes": "",
-      "faction": "Amaranta",
-      "link": null,
-      "lat": -133.09375,
-      "lng": 29.372998584346668
+      "lng": 35.621778208948285,
+      "kind": "village"
     },
     {
       "id": 97,
@@ -826,7 +896,8 @@
       "faction": "Amaranta",
       "link": null,
       "lat": -135.21875,
-      "lng": 44.62002086837463
+      "lng": 44.62002086837463,
+      "kind": "village"
     },
     {
       "id": 98,
@@ -835,7 +906,8 @@
       "faction": "Amaranta",
       "link": null,
       "lat": -138.3125,
-      "lng": 36.93402193011463
+      "lng": 36.93402193011463,
+      "kind": "village"
     },
     {
       "id": 99,
@@ -844,7 +916,8 @@
       "faction": null,
       "link": null,
       "lat": -94.5625,
-      "lng": 18.059070745130562
+      "lng": 18.059070745130562,
+      "kind": "village"
     },
     {
       "id": 100,
@@ -853,7 +926,8 @@
       "faction": null,
       "link": null,
       "lat": -99.25,
-      "lng": 20.121168021249098
+      "lng": 20.121168021249098,
+      "kind": "village"
     },
     {
       "id": 101,
@@ -862,7 +936,8 @@
       "faction": null,
       "link": null,
       "lat": -99.25,
-      "lng": 12.65387636985016
+      "lng": 12.65387636985016,
+      "kind": "village"
     },
     {
       "id": 102,
@@ -871,7 +946,8 @@
       "faction": "Barla Territories",
       "link": null,
       "lat": -130.75,
-      "lng": 17.527411919372106
+      "lng": 17.527411919372106,
+      "kind": "village"
     },
     {
       "id": 103,
@@ -880,7 +956,8 @@
       "faction": "Barla Territories",
       "link": null,
       "lat": -137.125,
-      "lng": 20.683045629795927
+      "lng": 20.683045629795927,
+      "kind": "town"
     },
     {
       "id": 104,
@@ -889,7 +966,8 @@
       "faction": "Barla Territories",
       "link": null,
       "lat": -129.65625,
-      "lng": 25.08817288442942
+      "lng": 25.08817288442942,
+      "kind": "village"
     },
     {
       "id": 105,
@@ -899,6 +977,16 @@
       "link": null,
       "lat": -3.90625,
       "lng": 12.775990182032999
+    },
+    {
+      "id": 106,
+      "name": "Ording",
+      "notes": "",
+      "faction": "Amaranta",
+      "link": null,
+      "kind": "village",
+      "lat": -133.125,
+      "lng": 29.306422530516087
     }
   ],
   "factions": {

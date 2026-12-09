@@ -1003,7 +1003,7 @@
   }
 
   // Place types: how big the pin is drawn, and whether it carries a crown.
-  const PLACE_TYPES = { capital: { label: 'Capital', k: 1.4 }, city: { label: 'City', k: 1.15 }, town: { label: 'Town', k: 0.9 }, village: { label: 'Village', k: 0.72 }, other: { label: 'Other', k: 1 } };
+  const PLACE_TYPES = { capital: { label: 'Capital', k: 1.4 }, city: { label: 'City', k: 1.15 }, town: { label: 'Town', k: 0.9 }, village: { label: 'Village', k: 0.72 }, other: { label: 'Other', k: 0.72 } };
   function pinIcon(faction, name, linked, kind) {
     const color = (faction && factionColors[faction]) || NO_FACTION_COLOR;
     const letter = faction ? faction.charAt(0).toUpperCase() : '';
