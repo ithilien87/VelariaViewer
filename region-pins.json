@@ -890,6 +890,15 @@
       "link": null,
       "lat": -129.65625,
       "lng": 25.08817288442942
+    },
+    {
+      "id": 105,
+      "name": "Abbey of Eyes",
+      "notes": "",
+      "faction": null,
+      "link": null,
+      "lat": -3.90625,
+      "lng": 12.775990182032999
     }
   ],
   "factions": {
