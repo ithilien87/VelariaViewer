@@ -404,7 +404,9 @@
     width: 34px; height: 43px;
     display: flex; align-items: flex-start; justify-content: center;
     position: relative;
+    transform: scale(var(--k, 1)); transform-origin: 50% 100%;   /* place-type size; the pin's tip stays on the spot */
   }
+  .map-pin .pin-crown { position: absolute; left: 50%; top: -12px; width: 20px; height: 12px; transform: translateX(-50%); filter: none; z-index: 6; }
   /* Leaflet's own CSS gives every <svg> inside the map z-index 200, which
      would paint the pin's teardrop over its badge — so set explicit
      stacking: teardrop at 0, badge above it. */
@@ -426,7 +428,7 @@
     box-shadow:0 2px 5px rgba(0,0,0,.5); pointer-events:none; }
   .map-pin .label {
     position: absolute;
-    top: 45px; left: 50%; transform: translateX(-50%);
+    top: 45px; left: 50%; transform: translateX(-50%) scale(calc(1 / var(--k, 1))); transform-origin: 50% 0;
     white-space: nowrap;
     font-size: 11px; font-weight: 600;
     color: var(--parchment);
@@ -1000,17 +1002,22 @@
     return `<img class="${cls}" src="${logoSrc(faction)}" alt="" draggable="false" onerror="logoMissing(this)">`;
   }
 
-  function pinIcon(faction, name, linked) {
+  // Place types: how big the pin is drawn, and whether it carries a crown.
+  const PLACE_TYPES = { capital: { label: 'Capital', k: 1.4 }, city: { label: 'City', k: 1.15 }, town: { label: 'Town', k: 0.9 }, village: { label: 'Village', k: 0.72 }, other: { label: 'Other', k: 1 } };
+  function pinIcon(faction, name, linked, kind) {
     const color = (faction && factionColors[faction]) || NO_FACTION_COLOR;
     const letter = faction ? faction.charAt(0).toUpperCase() : '';
     // Pins with a faction get a cream badge in the head for the logo.
     const badge = faction ? `<circle cx="15" cy="14.8" r="10.2" fill="#f3ead2" stroke="#14171f" stroke-width="1"/>` : '';
+    const pt = PLACE_TYPES[kind] || PLACE_TYPES.other, isCap = kind === 'capital';
+    const ring = isCap ? '#e6c25a' : '#14171f', ringW = isCap ? 2.6 : 1.5;
     return L.divIcon({
       className: '',
-      html: `<div class="map-pin">
-               <svg viewBox="0 0 30 38"><path fill="${color}" stroke="#14171f" stroke-width="1.5"
+      html: `<div class="map-pin pt-${kind || 'other'}" style="--k:${pt.k}">
+               <svg viewBox="0 0 30 38"><path fill="${color}" stroke="${ring}" stroke-width="${ringW}"
                  d="M15 1C7.3 1 1 7.2 1 14.8 1 25 15 37 15 37s14-12 14-22.2C29 7.2 22.7 1 15 1z"/>${badge}</svg>
                ${faction ? `<div class="pin-badge"><span class="pin-letter">${escapeHtml(letter)}</span>${logoImg(faction, 'pin-logo')}</div>` : ''}
+               ${isCap ? '<svg class="pin-crown" viewBox="0 0 24 14"><path d="M2 13L1 3l6 4.6L12 1l5 6.6L23 3l-1 10z" fill="#e6c25a" stroke="#14171f" stroke-width="1.4" stroke-linejoin="round"/></svg>' : ''}
                ${linked ? '<div class="pin-link" title="Links to another map">↗</div>' : ''}
                <div class="label">${escapeHtml(name)}</div>
              </div>`,
@@ -1293,8 +1300,8 @@
   });
 
   function addMarker(pin) {
-    const m = L.marker([pin.lat, pin.lng], { icon: pinIcon(pin.faction, pin.name, !!resolveMapId(pin.link)) });
-    m.bindPopup(popupHtml(pin));
+    const m = L.marker([pin.lat, pin.lng], { icon: pinIcon(pin.faction, pin.name, !!resolveMapId(pin.link), pin.kind) });
+    m.bindPopup(popupHtml(pin), popupOpts(pin));
     m.on('popupopen', () => {
       const editBtn = document.querySelector(`.popup-edit[data-id="${pin.id}"]`);
       if (editBtn) editBtn.onclick = () => { map.closePopup(); openPinModal(pin); };
@@ -1306,10 +1313,18 @@
     return m;
   }
 
+  // Popup width: Leaflet's default caps it at 300px, which turns long notes into a tall thin column.
+  // Long notes get a wide box (up to 560px, or the screen width on phones) and scroll if still too tall.
+  function popupOpts(pin) {
+    const vw = window.innerWidth, long = (pin.notes || '').length;
+    const maxW = Math.max(240, Math.min(560, vw - 56));
+    const minW = Math.min(maxW, long > 600 ? 460 : long > 250 ? 360 : 220);
+    return { maxWidth: maxW, minWidth: minW, maxHeight: Math.max(220, Math.round(window.innerHeight * 0.55)), autoPanPaddingTopLeft: [16, 96], autoPanPaddingBottomRight: [16, 20] };
+  }
   function popupHtml(pin) {
     const color = (pin.faction && factionColors[pin.faction]) || NO_FACTION_COLOR;
     return `<div class="popup-title">${escapeHtml(pin.name)}</div>
-            <div class="popup-cat">${pin.faction ? `${logoImg(pin.faction, 'popup-logo')}<span class="dot" style="background:${color};"></span> ${escapeHtml(pin.faction)}` : 'No faction'}</div>
+            <div class="popup-cat">${pin.kind && PLACE_TYPES[pin.kind] && pin.kind !== 'other' ? `<b>${PLACE_TYPES[pin.kind].label}</b> · ` : ''}${pin.faction ? `${logoImg(pin.faction, 'popup-logo')}<span class="dot" style="background:${color};"></span> ${escapeHtml(pin.faction)}` : 'No faction'}</div>
             ${pin.notes ? `<div class="popup-notes">${escapeHtml(pin.notes)}</div>` : ''}
             ${resolveMapId(pin.link) ? `<a class="popup-link" href="?map=${resolveMapId(pin.link)}">Open ${escapeHtml(MAPS[resolveMapId(pin.link)].title)} →</a>` : ''}
             ${editMode ? `<div class="popup-actions">
@@ -1447,6 +1462,10 @@
           <option value="">— No faction —</option>
           ${factionOptions}
         </select>
+        <label>Type of place <span style="color:var(--parchment-dim);font-weight:400;">(sets the pin's size)</span></label>
+        <select id="pinKind">
+          ${Object.keys(PLACE_TYPES).map(k => `<option value="${k}">${PLACE_TYPES[k].label}</option>`).join('')}
+        </select>
         <label>Links to another map <span style="color:var(--parchment-dim);font-weight:400;">(optional)</span></label>
         <select id="pinLink">
           <option value="">— None —</option>
@@ -1467,6 +1486,7 @@
     if (existingPin) {
       nameInput.value = existingPin.name;
       factionSelect.value = existingPin.faction || '';
+      backdrop.querySelector('#pinKind').value = existingPin.kind || 'other';
       notesInput.value = existingPin.notes || '';
       { const rid = resolveMapId(existingPin.link); backdrop.querySelector('#pinLink').value = rid ? '?map=' + rid : ''; }
     }
@@ -1477,19 +1497,21 @@
       const notes = notesInput.value.trim();
       const faction = factionSelect.value || null;
       const link = backdrop.querySelector('#pinLink').value || null;
+      const kind = backdrop.querySelector('#pinKind').value || 'other';
 
       if (existingPin) {
         existingPin.name = name;
         existingPin.notes = notes;
         existingPin.faction = faction;
         existingPin.link = link;
+        existingPin.kind = kind;
         map.closePopup();
         save();
         renderAll();
       } else {
         const pin = {
           id: nextId++,
-          name, notes, faction, link,
+          name, notes, faction, link, kind,
           lat: pendingLatLng.lat, lng: pendingLatLng.lng,
         };
         pins.push(pin);
