@@ -13,7 +13,7 @@
     {
       "id": 2,
       "name": "Culcain",
-      "notes": "",
+      "notes": "Built on the remains of the seat of Zelethani Iltan Temell, Culcain is has been ruled by the Mondhalith family for centuries. In 4E 396, King Llethri Mondhalith took the Alabaster Throne succeeding his mother, Aeda. Culcain is home to the Arcaneum, the premier seat of magic outside of Zant.",
       "faction": "Kingdom of Culcain",
       "link": "?map=culcain",
       "lat": -14.375,
@@ -431,7 +431,7 @@
     {
       "id": 45,
       "name": "Ald Karth",
-      "notes": "",
+      "notes": "Lost to the orcs a century ago, as of 4E 402 Karth had been liberated by Culcain and was in the process of resettlement. Several thousand now call Ald Karth home.",
       "faction": "Kingdom of Culcain",
       "link": null,
       "lat": -10.1875,
