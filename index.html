@@ -1298,7 +1298,7 @@
      All numbers are "zoom steps above the view where the whole map fits". Tweak to taste. */
   const PIN_SETTINGS = {
     desktop: { full: 2, min: 0.3,  labels: { capital: 0,   city: 0.65, town: 0.5, village: 0.4, other: 0.4 } },
-    mobile:  { full: 2.5, min: 0.25, labels: { capital: 1, city: 2,  town: 2.6,  village: 2.6,  other: 2.6  } },
+    mobile:  { full: 2.5, min: 0.25, labels: { capital: 1, city: 2,  town: 2.4,  village: 2.4,  other: 2.4  } },
   };
   function updatePinScale() {
     const cfg = (window.innerWidth < 700) ? PIN_SETTINGS.mobile : PIN_SETTINGS.desktop;
