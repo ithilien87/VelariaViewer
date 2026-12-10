@@ -406,7 +406,10 @@
     position: relative;
     transform: scale(calc(var(--k, 1) * var(--zs, 1))); transform-origin: 50% 100%;   /* place-type size; the pin's tip stays on the spot */
   }
-  .pins-tiny .map-pin .label { display: none; }
+  /* Labels are shown per place type depending on zoom (see updatePinScale); hovering a pin always shows its name. */
+  .map-pin .label { display: none; }
+  .lbl-capital .pt-capital .label, .lbl-city .pt-city .label, .lbl-town .pt-town .label,
+  .lbl-village .pt-village .label, .lbl-other .pt-other .label, .map-pin:hover .label { display: block; }
   .map-pin .pin-crown { position: absolute; left: 50%; top: -12px; width: 20px; height: 12px; transform: translateX(-50%); filter: none; z-index: 6; }
   /* Leaflet's own CSS gives every <svg> inside the map z-index 200, which
      would paint the pin's teardrop over its badge — so set explicit
@@ -1289,15 +1292,22 @@
   }
   /* Pins keep their normal size once you are zoomed in a little, but shrink along with the map
      when you zoom further out, so they never swamp it. Tweak these two numbers to taste. */
-  const PIN_FULL_ABOVE_FIT = 1.5;   // pins are full size from this many zoom steps above "whole map fits"
-  const PIN_MIN_SCALE = 0.3;        // ...and never get smaller than this fraction of full size
+  /* Pins keep their normal size once you are zoomed in a little, and shrink with the map when you zoom out.
+     Labels appear progressively as you zoom in: capitals first, then cities, then everything else.
+     On phones everything comes in later (pins shrink sooner, labels wait for a closer zoom).
+     All numbers are "zoom steps above the view where the whole map fits". Tweak to taste. */
+  const PIN_SETTINGS = {
+    desktop: { full: 1.5, min: 0.3,  labels: { capital: 0,   city: 0.65, town: 0.65, village: 0.65, other: 0.65 } },
+    mobile:  { full: 2.5, min: 0.25, labels: { capital: 0.8, city: 1.8,  town: 2.4,  village: 2.4,  other: 2.4  } },
+  };
   function updatePinScale() {
-    const full = map.getBoundsZoom(bounds) + PIN_FULL_ABOVE_FIT;
-    const z = map.getZoom();
-    const zs = z >= full ? 1 : Math.max(PIN_MIN_SCALE, Math.pow(2, z - full));
+    const cfg = (window.innerWidth < 700) ? PIN_SETTINGS.mobile : PIN_SETTINGS.desktop;
+    const fit = map.getBoundsZoom(bounds), z = map.getZoom();
+    const full = fit + cfg.full;
+    const zs = z >= full ? 1 : Math.max(cfg.min, Math.pow(2, z - full));
     const c = map.getContainer();
     c.style.setProperty('--zs', zs.toFixed(3));
-    c.classList.toggle('pins-tiny', zs < 0.55);   // hide labels when pins are tiny
+    Object.keys(cfg.labels).forEach(k => c.classList.toggle('lbl-' + k, z >= fit + cfg.labels[k] - 0.001));
   }
   map.on('zoom zoomend resize', updatePinScale);
   map.whenReady(updatePinScale);
