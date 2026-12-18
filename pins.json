@@ -148,9 +148,11 @@
       "id": 22,
       "name": "The Sixth Ledger",
       "notes": "Legal offices",
-      "faction": null,
+      "faction": "Scriveners",
       "lat": -78.5625,
-      "lng": 149.213877651222
+      "lng": 149.213877651222,
+      "link": null,
+      "kind": "other"
     },
     {
       "id": 23,
@@ -503,6 +505,36 @@
       "kind": "other",
       "lat": -74.921875,
       "lng": 165.8713114153584
+    },
+    {
+      "id": 63,
+      "name": "Velarian Commercial Court",
+      "notes": "The binding authority on all matters of commercial law in Velaria.",
+      "faction": "Guilds Mercantile",
+      "link": null,
+      "kind": "other",
+      "lat": -81.09375,
+      "lng": 155.54376304273416
+    },
+    {
+      "id": 64,
+      "name": "Velarian Criminal Court",
+      "notes": "High court for the most serious crimes in Velaria.",
+      "faction": "Fort Izle Prison",
+      "link": null,
+      "kind": "other",
+      "lat": -81.671875,
+      "lng": 181.52670410164106
+    },
+    {
+      "id": 65,
+      "name": "Velarian Civil Court",
+      "notes": "Highest Velarian court for all non-criminal disputes between individuals.",
+      "faction": "Scriveners",
+      "link": null,
+      "kind": "other",
+      "lat": -59.609375,
+      "lng": 114.5774537935309
     }
   ],
   "factions": {
